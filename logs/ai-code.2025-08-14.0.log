@@ -1,0 +1,1511 @@
+2025-08-14 16:36:45.695 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 17.0.15 with PID 37196 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:36:45.696 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:36:45.697 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:36:45.724 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:36:45.724 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:36:46.624 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:36:46.633 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:36:46.634 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:36:46.635 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:36:46.668 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:36:46.669 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 944 ms
+2025-08-14 16:36:47.079 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:36:47.346 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:36:47.356 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:36:47.368 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:36:47.374 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 2.073 seconds (process running for 2.358)
+2025-08-14 16:36:47.376 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:36:47.376 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:36:47.378 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:36:47.378 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:36:47.378 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:36:47.379 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:36:47.380 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:36:47.380 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:36:47.380 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:36:47.380 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:36:47.380 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:36:47.380 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 17.0.15
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:36:47.381 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:36:47.382 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:36:47.382 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:36:47.382 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:37:54.503 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:37:54.503 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:37:54.504 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2025-08-14 16:38:03.974 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 34 class path changes (0 additions, 29 deletions, 5 modifications)
+2025-08-14 16:38:03.976 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:38:03.977 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:04.864 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:38:04.865 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:04.975 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 17.0.15 with PID 37196 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:38:04.975 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:38:04.976 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:38:05.327 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:38:05.329 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:05.329 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:38:05.330 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:38:05.361 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:38:05.362 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 384 ms
+2025-08-14 16:38:05.596 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:38:05.805 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:38:05.813 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:05.818 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:38:05.825 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.894 seconds (process running for 80.808)
+2025-08-14 16:38:05.826 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:05.826 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:38:05.827 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:05.827 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:38:05.827 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:38:05.827 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:38:05.828 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:38:05.828 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:38:05.828 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:38:05.829 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:05.829 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:38:05.829 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:38:05.830 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:38:05.830 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:38:05.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:05.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:38:05.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:38:05.832 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:38:05.833 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:05.834 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:38:05.835 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 17.0.15
+2025-08-14 16:38:05.836 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:38:05.836 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:38:05.837 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:38:05.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:05.840 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:38:05.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:38:05.842 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:38:05.843 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:05.845 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:38:07.020 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 37780 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:38:07.021 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:38:07.021 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:38:07.067 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:38:07.067 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:38:07.258 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 31 class path changes (29 additions, 0 deletions, 2 modifications)
+2025-08-14 16:38:07.260 [Thread-7] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:38:07.260 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:08.258 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:38:08.259 [Thread-7] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:08.352 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 17.0.15 with PID 37196 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:38:08.352 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:38:08.353 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:38:08.460 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:38:08.479 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:08.481 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:38:08.481 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:38:08.531 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:38:08.533 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1466 ms
+2025-08-14 16:38:08.703 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:38:08.704 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:08.705 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:38:08.705 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:38:08.732 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:38:08.733 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 378 ms
+2025-08-14 16:38:08.957 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:38:09.196 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:38:09.207 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:09.213 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:38:09.220 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.909 seconds (process running for 84.204)
+2025-08-14 16:38:09.221 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:09.221 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:38:09.222 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:09.222 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:38:09.223 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:38:09.223 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:38:09.224 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:38:09.224 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:38:09.225 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:38:09.225 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:09.225 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:38:09.226 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:38:09.226 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:38:09.227 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:38:09.228 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:09.228 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:38:09.229 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:38:09.229 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:38:09.229 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:09.229 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:38:09.230 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 17.0.15
+2025-08-14 16:38:09.230 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:38:09.231 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:38:09.231 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:38:09.231 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:09.232 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:38:09.232 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:38:09.233 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:38:09.233 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:09.234 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:38:09.293 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:38:10.002 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-08-14 16:38:10.032 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:10.042 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2025-08-14 16:38:10.069 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-08-14 16:38:10.102 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8123 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8123 or configure this application to listen on another port.
+
+2025-08-14 16:38:35.294 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:38:35.295 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:38:35.295 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:38:35.347 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:38:35.347 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:38:36.712 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:38:36.725 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:36.727 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:38:36.728 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:38:36.768 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:38:36.769 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1421 ms
+2025-08-14 16:38:37.496 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:38:38.197 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:38:38.222 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:38:38.253 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:38:38.265 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 3.464 seconds (process running for 3.968)
+2025-08-14 16:38:38.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:38.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:38:38.273 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:38:38.274 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:38.274 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:38:38.274 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:38:38.274 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:38:38.274 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:38.274 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:38:38.275 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:38:38.276 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:38:38.276 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:39:46.899 [http-nio-8123-exec-3] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:39:46.899 [http-nio-8123-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:39:46.900 [http-nio-8123-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-08-14 16:39:54.595 [http-nio-8123-exec-5] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 408 ms
+2025-08-14 16:39:57.433 [http-nio-8123-exec-4] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 95 ms
+2025-08-14 16:46:47.464 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:46:47.471 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:46:47.473 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:46:47.488 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:46:47.489 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:46:47.574 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:46:47.575 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:46:47.575 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:46:47.852 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:46:47.853 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:46:47.854 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:46:47.854 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:46:47.870 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:46:47.870 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 294 ms
+2025-08-14 16:46:47.927 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userController': Lookup method resolution failed
+2025-08-14 16:46:47.928 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-08-14 16:46:47.937 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-08-14 16:46:47.974 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userController': Lookup method resolution failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:498)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:368)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1334)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1229)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1222)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1188)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.xue.aicode.AiCodeApplication.main(AiCodeApplication.java:20)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.xue.aicode.controller.UserController] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@28704ec5]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:320)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:476)
+	... 24 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: BaseResponse
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3578)
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2676)
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
+	... 26 common frames omitted
+Caused by: java.lang.ClassNotFoundException: BaseResponse
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:534)
+	at java.base/java.lang.Class.forName(Class.java:513)
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	... 30 common frames omitted
+2025-08-14 16:47:01.672 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:47:01.672 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:47:01.672 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:47:01.961 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:47:01.961 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:01.962 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:47:01.962 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:47:01.976 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:47:01.976 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 303 ms
+2025-08-14 16:47:02.026 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userController' defined in file [D:\Java Project\langChain4j-Project\ai-code\target\classes\com\xue\aicode\controller\UserController.class]: Failed to instantiate [com.xue.aicode.controller.UserController]: Constructor threw exception
+2025-08-14 16:47:02.026 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-08-14 16:47:02.031 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-08-14 16:47:02.039 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userController' defined in file [D:\Java Project\langChain4j-Project\ai-code\target\classes\com\xue\aicode\controller\UserController.class]: Failed to instantiate [com.xue.aicode.controller.UserController]: Constructor threw exception
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateBean(AbstractAutowireCapableBeanFactory.java:1357)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1242)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1222)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1188)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.xue.aicode.AiCodeApplication.main(AiCodeApplication.java:20)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.xue.aicode.controller.UserController]: Constructor threw exception
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:223)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:123)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateBean(AbstractAutowireCapableBeanFactory.java:1351)
+	... 22 common frames omitted
+Caused by: java.lang.Error: Unresolved compilation problem: 
+	Syntax error, insert "Type VariableDeclaratorId" to complete FormalParameterList
+
+	at com.xue.aicode.controller.UserController.<init>(UserController.java:38)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:197)
+	... 24 common frames omitted
+2025-08-14 16:47:12.697 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:47:12.697 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:47:12.697 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:47:12.936 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:47:12.937 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:12.937 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:47:12.937 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:47:12.950 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:47:12.950 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 251 ms
+2025-08-14 16:47:12.994 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userController' defined in file [D:\Java Project\langChain4j-Project\ai-code\target\classes\com\xue\aicode\controller\UserController.class]: Failed to instantiate [com.xue.aicode.controller.UserController]: Constructor threw exception
+2025-08-14 16:47:12.995 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-08-14 16:47:13.000 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-08-14 16:47:13.003 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userController' defined in file [D:\Java Project\langChain4j-Project\ai-code\target\classes\com\xue\aicode\controller\UserController.class]: Failed to instantiate [com.xue.aicode.controller.UserController]: Constructor threw exception
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateBean(AbstractAutowireCapableBeanFactory.java:1357)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1242)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1222)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1188)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1123)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:987)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350)
+	at com.xue.aicode.AiCodeApplication.main(AiCodeApplication.java:20)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.xue.aicode.controller.UserController]: Constructor threw exception
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:223)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:123)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateBean(AbstractAutowireCapableBeanFactory.java:1351)
+	... 22 common frames omitted
+Caused by: java.lang.Error: Unresolved compilation problem: 
+	Syntax error, insert "... VariableDeclaratorId" to complete FormalParameterList
+
+	at com.xue.aicode.controller.UserController.<init>(UserController.java:38)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.springframework.beans.BeanUtils.instantiateClass(BeanUtils.java:197)
+	... 24 common frames omitted
+2025-08-14 16:47:25.681 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:47:25.681 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:47:25.681 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:47:25.892 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:47:25.893 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:25.893 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:47:25.893 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:47:25.907 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:47:25.907 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 224 ms
+2025-08-14 16:47:26.044 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:47:26.253 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:47:26.259 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:26.263 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:47:26.265 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.602 seconds (process running for 531.968)
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:26.266 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:47:26.267 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:47:26.267 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:47:26.267 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:26.267 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:47:26.267 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:47:26.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:47:26.272 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:47:52.191 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:47:52.192 [Thread-7] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:47:52.193 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:52.204 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:47:52.204 [Thread-7] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:52.274 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:47:52.274 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:47:52.274 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:47:52.454 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:47:52.454 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:52.454 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:47:52.454 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:47:52.466 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:47:52.467 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 191 ms
+2025-08-14 16:47:52.550 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:47:52.616 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:47:52.619 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:47:52.621 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:47:52.622 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.367 seconds (process running for 558.325)
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:52.623 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:47:52.624 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:47:52.625 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:48:11.413 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:48:11.415 [Thread-20] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:48:11.416 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:11.434 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:48:11.434 [Thread-20] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:11.494 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:48:11.495 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:48:11.495 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:48:11.652 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:48:11.652 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:11.653 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:48:11.653 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:48:11.665 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:48:11.665 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 169 ms
+2025-08-14 16:48:11.760 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:48:11.824 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:48:11.827 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:11.829 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:48:11.830 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.353 seconds (process running for 577.533)
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:48:11.831 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:48:11.832 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:48:40.817 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:48:40.818 [Thread-24] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:48:40.818 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:40.827 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:48:40.827 [Thread-24] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:40.888 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:48:40.888 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:48:40.888 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:48:41.049 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:48:41.049 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:41.049 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:48:41.050 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:48:41.063 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:48:41.063 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 174 ms
+2025-08-14 16:48:41.157 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:48:41.226 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:48:41.228 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:48:41.231 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:48:41.235 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.368 seconds (process running for 606.937)
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:48:41.236 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:48:41.237 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:48:41.237 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:48:41.237 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:48:41.237 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:48:41.237 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:48:41.237 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:48:41.237 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:49:31.541 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:49:31.543 [Thread-28] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:49:31.544 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:49:31.554 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:49:31.554 [Thread-28] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:49:31.612 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:49:31.612 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:49:31.613 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:49:31.760 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:49:31.760 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:49:31.760 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:49:31.761 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:49:31.771 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:49:31.771 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 157 ms
+2025-08-14 16:49:31.865 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:49:31.938 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:49:31.942 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:49:31.945 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:49:31.946 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.351 seconds (process running for 657.648)
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:49:31.947 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:49:31.948 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:50:15.255 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:50:15.256 [Thread-32] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:50:15.256 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:50:15.268 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:50:15.269 [Thread-32] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:50:15.334 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 28748 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:50:15.335 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:50:15.335 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:50:15.480 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:50:15.480 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:50:15.480 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:50:15.480 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:50:15.493 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:50:15.493 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 157 ms
+2025-08-14 16:50:15.579 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:50:15.644 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:50:15.646 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:50:15.649 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:50:15.650 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.333 seconds (process running for 701.353)
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:15.650 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:50:15.651 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:50:15.651 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:50:25.075 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:50:25.075 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:50:25.076 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-08-14 16:50:25.384 [http-nio-8123-exec-2] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 111 ms
+2025-08-14 16:50:43.716 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 40940 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:50:43.717 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:50:43.718 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:50:43.760 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:50:43.760 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:50:45.018 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:50:45.030 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:50:45.033 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:50:45.034 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:50:45.074 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:50:45.075 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1313 ms
+2025-08-14 16:50:45.754 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:50:46.471 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:50:46.494 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:50:46.526 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:50:46.538 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 3.318 seconds (process running for 3.78)
+2025-08-14 16:50:46.544 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:50:46.544 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:46.546 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:50:46.547 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:50:46.547 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:50:46.547 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:46.547 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:50:46.547 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:50:46.548 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:50:49.739 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:50:49.739 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:50:49.740 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-08-14 16:50:50.482 [http-nio-8123-exec-7] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 388 ms
+2025-08-14 16:51:41.912 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2025-08-14 16:51:41.919 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:51:41.920 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:51:41.936 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:51:41.937 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:51:42.017 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 40940 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:51:42.017 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:51:42.017 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:51:42.354 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:51:42.355 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:51:42.356 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:51:42.356 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:51:42.372 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:51:42.372 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 352 ms
+2025-08-14 16:51:42.683 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:51:42.827 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:51:42.833 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:51:42.836 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:51:42.838 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.85 seconds (process running for 60.08)
+2025-08-14 16:51:42.838 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:42.839 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:51:42.840 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:51:42.840 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:51:42.840 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:42.840 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:51:42.840 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:51:42.841 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:51:42.844 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:51:52.837 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 37276 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:51:52.839 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:51:52.839 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:51:52.890 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:51:52.890 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:51:54.180 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:51:54.194 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:51:54.197 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:51:54.197 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:51:54.244 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:51:54.245 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1354 ms
+2025-08-14 16:51:54.941 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:51:55.632 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:51:55.654 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:51:55.694 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:51:55.707 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 3.4 seconds (process running for 3.844)
+2025-08-14 16:51:55.712 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:51:55.713 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:51:55.715 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:55.716 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:51:55.717 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:51:55.718 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:51:57.961 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:51:57.961 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:51:57.962 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2025-08-14 16:51:58.623 [http-nio-8123-exec-4] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 312 ms
+2025-08-14 16:52:30.098 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 29416 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:52:30.099 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:52:30.099 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:52:30.151 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:52:30.152 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:52:31.462 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:52:31.477 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:52:31.480 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:52:31.480 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:52:31.526 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:52:31.527 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1374 ms
+2025-08-14 16:52:32.229 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:52:32.875 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:52:32.897 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:52:32.932 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:52:32.944 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 3.372 seconds (process running for 3.826)
+2025-08-14 16:52:32.950 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:52:32.950 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:52:32.952 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:52:32.952 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:52:32.953 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:52:32.954 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:52:32.954 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:52:32.955 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:52:44.036 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:52:44.036 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:52:44.036 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2025-08-14 16:52:45.577 [http-nio-8123-exec-10] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 820 ms
+2025-08-14 16:53:34.136 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 32520 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:53:34.137 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:53:34.138 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:53:34.189 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:53:34.189 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:53:35.570 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:53:35.589 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:53:35.593 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:53:35.593 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:53:35.647 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:53:35.648 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1458 ms
+2025-08-14 16:53:36.473 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:53:37.128 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:53:37.148 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:53:37.179 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:53:37.190 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 3.567 seconds (process running for 4.029)
+2025-08-14 16:53:37.195 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:53:37.195 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:53:37.197 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:53:37.198 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:53:37.199 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:53:40.419 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:53:40.420 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:53:40.420 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2025-08-14 16:53:41.078 [http-nio-8123-exec-2] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 327 ms
+2025-08-14 16:59:12.335 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 17.0.15 with PID 21684 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:59:12.336 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:59:12.337 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:59:12.363 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:59:12.363 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:59:13.257 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:59:13.265 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:13.266 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:59:13.267 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:59:13.298 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:59:13.299 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 934 ms
+2025-08-14 16:59:13.632 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:59:13.885 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:59:13.895 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:13.908 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:59:13.915 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 1.946 seconds (process running for 2.223)
+2025-08-14 16:59:13.917 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:59:13.917 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:59:13.918 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:59:13.918 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:59:13.918 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:59:13.919 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:59:13.919 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:59:13.919 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:59:13.919 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:59:13.919 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:59:13.920 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 17.0.15
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:59:13.921 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:59:13.922 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:59:13.922 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:59:25.871 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 16:59:25.872 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 16:59:25.872 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2025-08-14 16:59:43.562 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 3 class path changes (0 additions, 0 deletions, 3 modifications)
+2025-08-14 16:59:43.564 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 16:59:43.565 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:44.085 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 16:59:44.086 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:44.149 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 17.0.15 with PID 21684 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:59:44.149 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:59:44.149 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:59:44.221 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 35248 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:59:44.223 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:59:44.223 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:59:44.285 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:59:44.286 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 16:59:44.430 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:59:44.433 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:44.433 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:59:44.433 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:59:44.447 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:59:44.448 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 297 ms
+2025-08-14 16:59:44.577 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:59:44.708 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 16:59:44.716 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:44.719 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 16:59:44.723 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 0.605 seconds (process running for 33.031)
+2025-08-14 16:59:44.724 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:59:44.724 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 16:59:44.724 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:59:44.724 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:44.725 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 16:59:44.726 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 16:59:44.726 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 16:59:44.726 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 16:59:44.726 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:44.726 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 16:59:44.726 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 16:59:44.727 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 16:59:44.727 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:44.727 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 16:59:44.727 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 17.0.15
+2025-08-14 16:59:44.727 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 16:59:44.728 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 16:59:44.728 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 16:59:44.728 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 16:59:44.728 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 16:59:44.729 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 16:59:44.729 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 16:59:44.729 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 16:59:44.730 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 16:59:45.923 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 16:59:45.939 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:45.941 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 16:59:45.942 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 16:59:45.993 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 16:59:45.995 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1708 ms
+2025-08-14 16:59:46.839 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 16:59:47.655 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-08-14 16:59:47.681 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 16:59:47.691 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2025-08-14 16:59:47.719 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-08-14 16:59:47.762 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8123 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8123 or configure this application to listen on another port.
+
+2025-08-14 16:59:58.668 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 4884 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 16:59:58.670 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 16:59:58.671 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 16:59:58.738 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-08-14 16:59:58.738 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-08-14 17:00:00.306 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 17:00:00.320 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 17:00:00.322 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 17:00:00.322 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 17:00:00.370 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 17:00:00.371 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1632 ms
+2025-08-14 17:00:01.191 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 17:00:02.180 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 17:00:02.222 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 17:00:02.246 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 17:00:02.259 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 4.247 seconds (process running for 4.791)
+2025-08-14 17:00:02.265 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 17:00:02.265 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 17:00:02.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 17:00:02.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 17:00:02.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 17:00:02.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 17:00:02.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 17:00:02.268 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:02.269 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 17:00:02.270 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 17:00:02.270 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 17:00:02.270 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:02.270 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 17:00:02.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 17:00:02.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 17:00:02.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 17:00:02.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 17:00:02.271 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:02.272 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 17:00:02.272 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 17:00:02.272 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 17:00:02.272 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 17:00:08.651 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 3 class path changes (0 additions, 0 deletions, 3 modifications)
+2025-08-14 17:00:08.653 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-08-14 17:00:08.654 [tomcat-shutdown] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8123"]
+2025-08-14 17:00:08.666 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-08-14 17:00:08.666 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8123"]
+2025-08-14 17:00:08.729 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Starting AiCodeApplication using Java 21.0.7 with PID 4884 (D:\Java Project\langChain4j-Project\ai-code\target\classes started by xue28 in D:\Java Project\langChain4j-Project\ai-code)
+2025-08-14 17:00:08.730 [restartedMain] DEBUG com.xue.aicode.AiCodeApplication - Running with Spring Boot v3.5.4, Spring v6.2.9
+2025-08-14 17:00:08.730 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - The following 1 profile is active: "dev"
+2025-08-14 17:00:09.139 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8123 (http)
+2025-08-14 17:00:09.139 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8123"]
+2025-08-14 17:00:09.140 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-08-14 17:00:09.141 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.43]
+2025-08-14 17:00:09.157 [restartedMain] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring embedded WebApplicationContext
+2025-08-14 17:00:09.158 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 427 ms
+2025-08-14 17:00:09.445 [restartedMain] INFO  o.s.v.b.OptionalValidatorFactoryBean - Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Bean Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2025-08-14 17:00:09.747 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-08-14 17:00:09.754 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8123"]
+2025-08-14 17:00:09.759 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8123 (http) with context path '/api'
+2025-08-14 17:00:09.762 [restartedMain] INFO  com.xue.aicode.AiCodeApplication - Started AiCodeApplication in 1.061 seconds (process running for 12.294)
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🚀 ai-code 启动成功!
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📍 应用信息:
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    应用名称: ai-code
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    运行环境: dev
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    服务端口: 8123
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    上下文路径: /api
+2025-08-14 17:00:09.763 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    基础URL: http://localhost:8123/api
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 📚 API文档:
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Knife4j文档地址: http://localhost:8123/api/doc.html
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI JSON: http://localhost:8123/api/v3/api-docs
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    OpenAPI YAML: http://localhost:8123/api/v3/api-docs.yaml
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🗄️ 数据库信息:
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库URL: jdbc:mysql://127.0.0.1:3306/ai_code?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&allowPublicKeyRetrieval=true
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    数据库用户: root
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:09.764 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🔧 系统信息:
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    Java版本: 21.0.7
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    JVM内存: 8128MB
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    操作系统: Windows 11 10.0
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    用户目录: D:\Java Project\langChain4j-Project\ai-code
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - 🎯 快速访问:
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    健康检查: http://localhost:8123/api/health
+2025-08-14 17:00:09.765 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener -    测试接口: http://localhost:8123/api/test/hello
+2025-08-14 17:00:09.766 [restartedMain] INFO  c.x.a.c.ApplicationStartupListener - ==================================================
+2025-08-14 17:00:09.767 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-08-14 17:00:09.878 [http-nio-8123-exec-1] INFO  o.a.c.c.C.[.[localhost].[/api] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-08-14 17:00:09.879 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-08-14 17:00:09.879 [http-nio-8123-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2025-08-14 17:00:10.552 [http-nio-8123-exec-2] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 306 ms
+2025-08-14 17:00:38.507 [http-nio-8123-exec-10] ERROR c.x.a.e.GlobalExceptionHandler - BusinessException
+com.xue.aicode.exception.BusinessException: 用户密码过短
+	at com.xue.aicode.service.impl.UserServiceImpl.userRegister(UserServiceImpl.java:38)
+	at com.xue.aicode.controller.UserController.userRegister(UserController.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-08-14 17:00:38.514 [http-nio-8123-exec-10] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.xue.aicode.exception.BusinessException: 用户密码过短]
+2025-08-14 17:02:49.301 [http-nio-8123-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-08-14 17:02:49.987 [http-nio-8123-exec-4] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3dd0c544
+2025-08-14 17:02:49.999 [http-nio-8123-exec-4] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-08-14 17:02:50.029 [http-nio-8123-exec-4] DEBUG c.x.a.m.U.selectObjectListByQuery - ==>  Preparing: SELECT COUNT(*) FROM `user` WHERE (userAccount = ?) AND `isDelete` = ?
+2025-08-14 17:02:50.121 [http-nio-8123-exec-4] DEBUG c.x.a.m.U.selectObjectListByQuery - ==> Parameters: admin(String), 0(Integer)
+2025-08-14 17:02:50.236 [http-nio-8123-exec-4] DEBUG c.x.a.m.U.selectObjectListByQuery - <==      Total: 1
+2025-08-14 17:02:50.326 [http-nio-8123-exec-4] DEBUG c.x.aicode.mapper.UserMapper.insert - ==>  Preparing: INSERT INTO `user`(`id`, `userAccount`, `userPassword`, `userName`, `userRole`, `isDelete`) VALUES (?, ?, ?, ?, ?, ?)
+2025-08-14 17:02:50.338 [http-nio-8123-exec-4] DEBUG c.x.aicode.mapper.UserMapper.insert - ==> Parameters: 313526364332425216(Long), admin(String), 283e2bcb243cda664467f16093847776(String), 无名(String), user(String), 0(Integer)
+2025-08-14 17:02:50.347 [http-nio-8123-exec-4] DEBUG c.x.aicode.mapper.UserMapper.insert - <==    Updates: 1
+2025-08-14 17:07:02.758 [http-nio-8123-exec-9] DEBUG c.x.a.m.U.selectObjectListByQuery - ==>  Preparing: SELECT COUNT(*) FROM `user` WHERE (userAccount = ?) AND `isDelete` = ?
+2025-08-14 17:07:02.758 [http-nio-8123-exec-9] DEBUG c.x.a.m.U.selectObjectListByQuery - ==> Parameters: admin123(String), 0(Integer)
+2025-08-14 17:07:02.760 [http-nio-8123-exec-9] DEBUG c.x.a.m.U.selectObjectListByQuery - <==      Total: 1
+2025-08-14 17:07:02.762 [http-nio-8123-exec-9] DEBUG c.x.aicode.mapper.UserMapper.insert - ==>  Preparing: INSERT INTO `user`(`id`, `userAccount`, `userPassword`, `userName`, `userRole`, `isDelete`) VALUES (?, ?, ?, ?, ?, ?)
+2025-08-14 17:07:02.763 [http-nio-8123-exec-9] DEBUG c.x.aicode.mapper.UserMapper.insert - ==> Parameters: 313527423251578880(Long), admin123(String), 283e2bcb243cda664467f16093847776(String), 无名(String), user(String), 0(Integer)
+2025-08-14 17:07:02.772 [http-nio-8123-exec-9] DEBUG c.x.aicode.mapper.UserMapper.insert - <==    Updates: 1
+2025-08-14 17:07:38.187 [http-nio-8123-exec-10] DEBUG c.x.a.m.U.selectObjectListByQuery - ==>  Preparing: SELECT COUNT(*) FROM `user` WHERE (userAccount = ?) AND `isDelete` = ?
+2025-08-14 17:07:38.187 [http-nio-8123-exec-10] DEBUG c.x.a.m.U.selectObjectListByQuery - ==> Parameters: admin1234(String), 0(Integer)
+2025-08-14 17:07:38.188 [http-nio-8123-exec-10] DEBUG c.x.a.m.U.selectObjectListByQuery - <==      Total: 1
+2025-08-14 17:07:38.188 [http-nio-8123-exec-10] DEBUG c.x.aicode.mapper.UserMapper.insert - ==>  Preparing: INSERT INTO `user`(`id`, `userAccount`, `userPassword`, `userName`, `userRole`, `isDelete`) VALUES (?, ?, ?, ?, ?, ?)
+2025-08-14 17:07:38.189 [http-nio-8123-exec-10] DEBUG c.x.aicode.mapper.UserMapper.insert - ==> Parameters: 313527571843186688(Long), admin1234(String), 283e2bcb243cda664467f16093847776(String), 无名(String), user(String), 0(Integer)
+2025-08-14 17:07:38.199 [http-nio-8123-exec-10] DEBUG c.x.aicode.mapper.UserMapper.insert - <==    Updates: 1
+2025-08-14 17:10:26.264 [http-nio-8123-exec-3] DEBUG c.x.a.m.UserMapper.selectListByQuery - ==>  Preparing: SELECT `id`, `userAccount`, `userPassword`, `userName`, `userAvatar`, `userProfile`, `userRole`, `editTime`, `createTime`, `updateTime`, `isDelete` FROM `user` WHERE (userAccount = ? AND userPassword = ?) AND `isDelete` = ? LIMIT 1
+2025-08-14 17:10:26.265 [http-nio-8123-exec-3] DEBUG c.x.a.m.UserMapper.selectListByQuery - ==> Parameters: admin(String), 283e2bcb243cda664467f16093847776(String), 0(Integer)
+2025-08-14 17:10:26.279 [http-nio-8123-exec-3] DEBUG c.x.a.m.UserMapper.selectListByQuery - <==      Total: 1
+2025-08-14 17:10:32.391 [http-nio-8123-exec-3] WARN  o.a.c.util.SessionIdGeneratorBase - Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [106] milliseconds.
+2025-08-14 17:11:32.148 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m11s955ms359µs100ns).
+2025-08-14 17:17:27.125 [HikariPool-1:housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m54s728ms272µs200ns).
+2025-08-14 17:18:30.989 [http-nio-8123-exec-2] ERROR c.x.a.e.GlobalExceptionHandler - BusinessException
+com.xue.aicode.exception.BusinessException: 未登录
+	at com.xue.aicode.service.impl.UserServiceImpl.getLoginUser(UserServiceImpl.java:113)
+	at com.xue.aicode.controller.UserController.getLoginUser(UserController.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-08-14 17:18:30.991 [http-nio-8123-exec-2] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.xue.aicode.exception.BusinessException: 未登录]
+2025-08-14 17:18:37.534 [http-nio-8123-exec-6] ERROR c.x.a.e.GlobalExceptionHandler - BusinessException
+com.xue.aicode.exception.BusinessException: 未登录
+	at com.xue.aicode.service.impl.UserServiceImpl.getLoginUser(UserServiceImpl.java:113)
+	at com.xue.aicode.controller.UserController.getLoginUser(UserController.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-08-14 17:18:37.535 [http-nio-8123-exec-6] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.xue.aicode.exception.BusinessException: 未登录]
+2025-08-14 17:18:37.710 [http-nio-8123-exec-4] ERROR c.x.a.e.GlobalExceptionHandler - BusinessException
+com.xue.aicode.exception.BusinessException: 未登录
+	at com.xue.aicode.service.impl.UserServiceImpl.getLoginUser(UserServiceImpl.java:113)
+	at com.xue.aicode.controller.UserController.getLoginUser(UserController.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-08-14 17:18:37.712 [http-nio-8123-exec-4] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.xue.aicode.exception.BusinessException: 未登录]
+2025-08-14 17:18:37.820 [http-nio-8123-exec-1] ERROR c.x.a.e.GlobalExceptionHandler - BusinessException
+com.xue.aicode.exception.BusinessException: 未登录
+	at com.xue.aicode.service.impl.UserServiceImpl.getLoginUser(UserServiceImpl.java:113)
+	at com.xue.aicode.controller.UserController.getLoginUser(UserController.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-08-14 17:18:37.821 [http-nio-8123-exec-1] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.xue.aicode.exception.BusinessException: 未登录]
+2025-08-14 17:18:37.953 [http-nio-8123-exec-5] ERROR c.x.a.e.GlobalExceptionHandler - BusinessException
+com.xue.aicode.exception.BusinessException: 未登录
+	at com.xue.aicode.service.impl.UserServiceImpl.getLoginUser(UserServiceImpl.java:113)
+	at com.xue.aicode.controller.UserController.getLoginUser(UserController.java:63)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1769)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1189)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:658)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-08-14 17:18:37.955 [http-nio-8123-exec-5] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [com.xue.aicode.exception.BusinessException: 未登录]
