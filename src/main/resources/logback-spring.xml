@@ -10,12 +10,8 @@
 
     <!-- 文件输出 -->
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/ai-code.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>logs/ai-code.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
-            <timeBasedFileNamingAndTriggeringPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
-                <maxFileSize>100MB</maxFileSize>
-            </timeBasedFileNamingAndTriggeringPolicy>
+            <fileNamePattern>logs/ai-code.%d{yyyy-MM-dd}.log</fileNamePattern>
             <maxHistory>30</maxHistory>
         </rollingPolicy>
         <encoder>
@@ -24,8 +20,8 @@
         </encoder>
     </appender>
 
-    <!-- 开发环境 -->
-    <springProfile name="dev">
+    <!-- 本地环境 -->
+    <springProfile name="local">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
             <appender-ref ref="FILE"/>
@@ -42,7 +38,7 @@
     </springProfile>
 
     <!-- 默认环境 -->
-    <springProfile name="!dev,!prod">
+    <springProfile name="!local,!prod">
         <root level="INFO">
             <appender-ref ref="CONSOLE"/>
         </root>

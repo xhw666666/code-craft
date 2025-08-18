@@ -1,15 +1,13 @@
 package com.xue.aicode.aop;
 
 import com.xue.aicode.annotation.AuthCheck;
-import com.xue.aicode.common.ResultUtils;
 import com.xue.aicode.entity.User;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
-import com.xue.aicode.model.UserRoleEnum;
+import com.xue.aicode.model.enums.UserRoleEnum;
 import com.xue.aicode.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;

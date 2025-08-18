@@ -17,7 +17,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
-import com.xue.aicode.model.UserRoleEnum;
+import com.xue.aicode.model.enums.UserRoleEnum;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,21 +1,27 @@
-╔════════════════════════════════════════════════════╗
-║                                                    ║
-║               ██████╗ ███████╗██████╗              ║
-║               ██╔══██╗██╔════╝██╔══██╗             ║
-║               ██████╔╝█████╗  ██████╔╝             ║
-║               ██╔══██╗██╔══╝  ██╔══██╗             ║
-║               ██████╔╝███████╗██║  ██║             ║
-║               ╚═════╝ ╚══════╝╚═╝  ╚═╝             ║
-║                                                    ║
-║     ╔════════════════════════════════════════╗     ║
-║     ║  System Booting... [□□□□□□□□□□] 100%   ║     ║
-║     ║  ┌───────────────┬───────────────────┐  ║     ║
-║     ║  │ Spring Boot   │ ${spring-boot.version} │  ║     ║
-║     ║  │ JVM Version   │ ${java.version}        │  ║     ║
-║     ║  │ Mode          │ ${spring.profiles.active:default} │  ║     ║
-║     ║  └───────────────┴───────────────────┘  ║     ║
-║     ╚════════════════════════════════════════╝     ║
-║                                                    ║
-║               "代码即诗，运行即美"                  ║
-║                                                    ║
-╚════════════════════════════════════════════════════╝
+${AnsiColor.BRIGHT_CYAN}
+╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
+║                                                                                                    ║
+║  ${AnsiColor.BRIGHT_GREEN}██╗      █████╗ ███╗   ██╗ ██████╗     ██████╗ ██████╗ ██████╗ ███████╗${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_GREEN}██║     ██╔══██╗████╗  ██║██╔════╝    ██╔════╝██╔═══██╗██╔══██╗██╔════╝${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_GREEN}██║     ███████║██╔██╗ ██║██║  ███╗   ██║     ██║   ██║██████╔╝███████╗${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_GREEN}██║     ██╔══██║██║╚██╗██║██║   ██║   ██║     ██║   ██║██╔══██╗╚════██║${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_GREEN}███████╗██║  ██║██║ ╚████║╚██████╔╝   ╚██████╗╚██████╔╝██║  ██║███████║${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_GREEN}╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝${AnsiColor.BRIGHT_CYAN}  ║
+║                                                                                                    ║
+║  ${AnsiColor.BRIGHT_YELLOW}╔══════════════════════════════════════════════════════════════════════════╗${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_YELLOW}║                    🚀 AI Code Platform Starting... 🚀                  ║${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_YELLOW}╚══════════════════════════════════════════════════════════════════════════╝${AnsiColor.BRIGHT_CYAN}  ║
+║                                                                                                    ║
+║  ${AnsiColor.BRIGHT_MAGENTA}┌────────────────────────────────────────────────────────────────────────┐${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_MAGENTA}│  ${AnsiColor.BRIGHT_GREEN}Spring Boot${AnsiColor.BRIGHT_MAGENTA}    │  ${AnsiColor.BRIGHT_CYAN}${spring-boot.version}${AnsiColor.BRIGHT_MAGENTA}                    │${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_MAGENTA}│  ${AnsiColor.BRIGHT_GREEN}Java Version${AnsiColor.BRIGHT_MAGENTA}   │  ${AnsiColor.BRIGHT_CYAN}${java.version}${AnsiColor.BRIGHT_MAGENTA}                    │${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_MAGENTA}│  ${AnsiColor.BRIGHT_GREEN}Profile${AnsiColor.BRIGHT_MAGENTA}         │  ${AnsiColor.BRIGHT_CYAN}${spring.profiles.active:default}${AnsiColor.BRIGHT_MAGENTA}                    │${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_MAGENTA}│  ${AnsiColor.BRIGHT_GREEN}Port${AnsiColor.BRIGHT_MAGENTA}            │  ${AnsiColor.BRIGHT_CYAN}8123${AnsiColor.BRIGHT_MAGENTA}                    │${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_MAGENTA}└────────────────────────────────────────────────────────────────────────┘${AnsiColor.BRIGHT_CYAN}  ║
+║                                                                                                    ║
+║  ${AnsiColor.BRIGHT_RED}╔══════════════════════════════════════════════════════════════════════════╗${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_RED}║                    💻 "Code is Poetry, Runtime is Beauty" 💻              ║${AnsiColor.BRIGHT_CYAN}  ║
+║  ${AnsiColor.BRIGHT_RED}╚══════════════════════════════════════════════════════════════════════════╝${AnsiColor.BRIGHT_CYAN}  ║
+║                                                                                                    ║
+╚══════════════════════════════════════════════════════════════════════════════════════════════════════╝
+${AnsiColor.DEFAULT}
