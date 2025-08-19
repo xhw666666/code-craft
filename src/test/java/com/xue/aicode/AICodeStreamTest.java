@@ -4,7 +4,6 @@ import com.xue.aicode.core.AiCodeGeneratorFacade;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import reactor.core.publisher.Flux;
@@ -34,13 +33,15 @@ public class AICodeStreamTest {
 //    }
     @Test
     public void testGenerateStreamMultiFile(){
-        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.MULTI_FILE);
+        Long appId = 1L;
+        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.MULTI_FILE,appId);
         // 阻塞等待所有数据收集完成
         List<String> result = codeStream.collectList().block();
     }
     @Test
     public void testGenerateStreamFile(){
-        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.HTML);
+        Long appId = 2L;
+        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.HTML,appId);
         // 阻塞等待所有数据收集完成
         List<String> result = codeStream.collectList().block();
     }

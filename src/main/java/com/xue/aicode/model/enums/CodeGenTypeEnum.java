@@ -23,7 +23,7 @@ public enum CodeGenTypeEnum {
         this.value = value;
     }
 
-    public CodeGenTypeEnum getCodeGenTypeEnumByValue(String value){
+    public static CodeGenTypeEnum getCodeGenTypeEnumByValue(String value){
         if (ObjUtil.isEmpty(value)) {
             return null;
         }

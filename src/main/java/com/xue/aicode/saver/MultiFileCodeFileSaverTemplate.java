@@ -1,6 +1,5 @@
 package com.xue.aicode.saver;
 
-import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
@@ -8,7 +7,6 @@ import com.xue.aicode.model.dto.llm.MultiFileCodeResult;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 
 import java.io.File;
-import java.time.LocalDate;
 
 /**
  * 多文件代码保存器
@@ -23,11 +21,8 @@ public class MultiFileCodeFileSaverTemplate extends CodeFileSaverTemplate<MultiF
     }
 
     @Override
-    protected File saveFiles(MultiFileCodeResult result) {
-        String currentDate = String.valueOf(LocalDate.now());
-        String uniqueDirName = StrUtil.format("{}_{}", CodeGenTypeEnum.MULTI_FILE.getValue(), IdUtil.getSnowflakeNextIdStr());
-        String dirPath = FILE_SAVE_ROOT_DIR + File.separator + currentDate + File.separator + CodeGenTypeEnum.MULTI_FILE.getValue() + File.separator + uniqueDirName;
-
+    protected File saveFiles(MultiFileCodeResult result,Long appId) {
+        String dirPath = buildPath(CodeGenTypeEnum.MULTI_FILE.getValue(), appId);
         // 保存 HTML 文件
         writeToFile(dirPath, "index.html", result.getHtmlCode());
         // 保存 CSS 文件

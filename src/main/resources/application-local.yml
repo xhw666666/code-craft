@@ -8,7 +8,6 @@ langchain4j:
       base-url: https://api.deepseek.com
       max-tokens: 8192
       strict-json-schema: true
-      response-format: json_object
       max-retries: 3
     streaming-chat-model:
       api-key: ${AI_DEEPSEEK_API_KEY}

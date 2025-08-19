@@ -3,12 +3,15 @@ package com.xue.aicode.saver;
 import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.StrUtil;
+import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 
 import java.io.File;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.LocalTime;
 
 /**
  * 抽象代码文件保存器 - 模板方法模式
@@ -17,7 +20,9 @@ import java.nio.charset.StandardCharsets;
 public abstract class CodeFileSaverTemplate<T> {
 
     // 文件保存根目录
-    protected static final String FILE_SAVE_ROOT_DIR = System.getProperty("user.dir") + "/tmp/code_output";
+//    protected static final String FILE_SAVE_ROOT_DIR = System.getProperty("user.dir") + "/tmp/code_output";
+    // 文件保存根目录
+    protected static final String FILE_SAVE_ROOT_DIR = AppConstant.CODE_OUTPUT_ROOT_DIR;
 
     /**
      * 模板方法：保存代码的标准流程
@@ -25,11 +30,15 @@ public abstract class CodeFileSaverTemplate<T> {
      * @param result 代码结果对象
      * @return 保存的目录
      */
-    public final File saveCode(T result) {
+    public final File saveCode(T result,Long appId) {
         // 1. 验证输入
         validateInput(result);
+        //校验appId
+        if(appId ==  null){
+            throw new BusinessException(ErrorCode.PARAMS_ERROR,"appId不能为空");
+        }
         // 2. 保存文件（具体实现由子类提供）
-        return saveFiles(result);
+        return saveFiles(result,appId);
     }
 
     /**
@@ -83,5 +92,15 @@ public abstract class CodeFileSaverTemplate<T> {
      *
      * @param result      代码结果对象
      */
-    protected abstract File saveFiles(T result);
+    protected abstract File saveFiles(T result,Long appId);
+
+    public static String buildPath(String buzType, Long appId){
+        return FILE_SAVE_ROOT_DIR
+                + File.separator
+                + buzType
+                + File.separator
+                + buzType
+                + "_"
+                + appId;
+    }
 }

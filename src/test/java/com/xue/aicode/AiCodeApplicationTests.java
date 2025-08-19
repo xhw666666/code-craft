@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.io.File;
+import java.util.UUID;
 
 @Slf4j
 @SpringBootTest
@@ -58,7 +59,8 @@ class AiCodeApplicationTests {
 
     @Test
     void generateAndSaveCode() {
-        File file = aiCodeGeneratorFacade.generateAndSaveCode("任务记录网站", CodeGenTypeEnum.MULTI_FILE);
+        Long appId = Long.parseLong(UUID.randomUUID().toString());
+        File file = aiCodeGeneratorFacade.generateAndSaveCode("任务记录网站", CodeGenTypeEnum.MULTI_FILE,appId);
         Assertions.assertNotNull(file);
     }
 

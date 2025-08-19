@@ -1,0 +1,315 @@
+package com.xue.aicode.service.impl;
+
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.core.util.RandomUtil;
+import cn.hutool.core.util.StrUtil;
+import com.mybatisflex.core.paginate.Page;
+import com.mybatisflex.core.query.QueryWrapper;
+import com.mybatisflex.spring.service.impl.ServiceImpl;
+import com.xue.aicode.constant.AppConstant;
+import com.xue.aicode.constant.UserConstant;
+import com.xue.aicode.core.AiCodeGeneratorFacade;
+import com.xue.aicode.entity.App;
+import com.xue.aicode.entity.User;
+import com.xue.aicode.exception.BusinessException;
+import com.xue.aicode.exception.ErrorCode;
+import com.xue.aicode.exception.ThrowUtils;
+import com.xue.aicode.mapper.AppMapper;
+import com.xue.aicode.model.dto.app.AppAddRequest;
+import com.xue.aicode.model.dto.app.AppQueryRequest;
+import com.xue.aicode.model.dto.app.AppUpdateRequest;
+import com.xue.aicode.model.enums.CodeGenTypeEnum;
+import com.xue.aicode.model.vo.AppVO;
+import com.xue.aicode.saver.CodeFileSaverTemplate;
+import com.xue.aicode.service.AiCodeGeneratorService;
+import com.xue.aicode.service.AppService;
+import com.xue.aicode.service.UserService;
+import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import reactor.core.publisher.Flux;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * 应用 服务实现类。
+ *
+ * @author xuehw
+ * @since 2025-08-13
+ */
+@Slf4j
+@Service
+public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppService {
+
+    @Autowired
+    private UserService userService;
+
+    @Resource
+    AiCodeGeneratorFacade aiCodeGeneratorFacade;
+
+    protected static final String FILE_SAVE_ROOT_DIR = AppConstant.CODE_OUTPUT_ROOT_DIR;
+    @Resource
+    AiCodeGeneratorService aiCodeGeneratorService;
+    @Override
+    public long addApp(AppAddRequest appAddRequest, HttpServletRequest request) {
+        ThrowUtils.throwIf(appAddRequest == null, ErrorCode.PARAMS_ERROR);
+        ThrowUtils.throwIf(StrUtil.isBlank(appAddRequest.getInitPrompt()), ErrorCode.PARAMS_ERROR, "初始化提示词不能为空");
+        
+        User loginUser = userService.getLoginUser(request);
+        App app = new App();
+        app.setCodeGenType(CodeGenTypeEnum.HTML.getValue());
+        BeanUtil.copyProperties(appAddRequest, app);
+        app.setUserId(loginUser.getId());
+        boolean result = this.save(app);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        return app.getId();
+    }
+
+    @Override
+    public App getAppById(Long id) {
+        ThrowUtils.throwIf(id == null || id <= 0, ErrorCode.PARAMS_ERROR);
+        App app = this.getById(id);
+        ThrowUtils.throwIf(app == null, ErrorCode.NOT_FOUND_ERROR);
+        return app;
+    }
+
+    @Override
+    public AppVO getAppVOById(Long id) {
+        App app = getAppById(id);
+        return getAppVO(app);
+    }
+
+    @Override
+    public boolean updateApp(AppUpdateRequest appUpdateRequest, HttpServletRequest request) {
+        ThrowUtils.throwIf(appUpdateRequest == null || appUpdateRequest.getId() == null, ErrorCode.PARAMS_ERROR);
+        ThrowUtils.throwIf(StrUtil.isBlank(appUpdateRequest.getAppName()), ErrorCode.PARAMS_ERROR, "应用名称不能为空");
+        
+        App oldApp = getAppById(appUpdateRequest.getId());
+        User loginUser = userService.getLoginUser(request);
+        
+        // 只有管理员或者应用创建者可以修改
+        if (!UserConstant.ADMIN_ROLE.equals(loginUser.getUserRole()) && !isAppBelongToUser(oldApp, loginUser.getId())) {
+            throw new BusinessException(ErrorCode.NO_AUTH_ERROR);
+        }
+        
+        App app = new App();
+        BeanUtil.copyProperties(appUpdateRequest, app);
+        boolean result = this.updateById(app);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        return true;
+    }
+
+    @Override
+    public boolean deleteApp(Long id, HttpServletRequest request) {
+        ThrowUtils.throwIf(id == null || id <= 0, ErrorCode.PARAMS_ERROR);
+        
+        App app = getAppById(id);
+        User loginUser = userService.getLoginUser(request);
+        
+        // 只有管理员或者应用创建者可以删除
+        if (!UserConstant.ADMIN_ROLE.equals(loginUser.getUserRole()) && !isAppBelongToUser(app, loginUser.getId())) {
+            throw new BusinessException(ErrorCode.NO_AUTH_ERROR);
+        }
+        
+        boolean result = this.removeById(id);
+        ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        return true;
+    }
+
+    @Override
+    public Page<AppVO> listMyAppByPage(AppQueryRequest appQueryRequest, HttpServletRequest request) {
+        ThrowUtils.throwIf(appQueryRequest == null, ErrorCode.PARAMS_ERROR);
+        
+        User loginUser = userService.getLoginUser(request);
+        appQueryRequest.setUserId(loginUser.getId());
+        
+        // 限制每页最多20个
+        int pageSize = (int) Math.min(appQueryRequest.getPageSize(), 20);
+        appQueryRequest.setPageSize(pageSize);
+        
+        long pageNum = appQueryRequest.getPageNum();
+        Page<App> appPage = this.page(Page.of(pageNum, pageSize),
+                getQueryWrapper(appQueryRequest));
+        
+        Page<AppVO> appVOPage = new Page<>(pageNum, pageSize, appPage.getTotalRow());
+        List<AppVO> appVOList = getAppVOList(appPage.getRecords());
+        appVOPage.setRecords(appVOList);
+        return appVOPage;
+    }
+
+    @Override
+    public Page<AppVO> listFeaturedAppByPage(AppQueryRequest appQueryRequest) {
+        ThrowUtils.throwIf(appQueryRequest == null, ErrorCode.PARAMS_ERROR);
+        
+        // 限制每页最多20个
+        int pageSize = (int) Math.min(appQueryRequest.getPageSize(), 20);
+        appQueryRequest.setPageSize(pageSize);
+        appQueryRequest.setPriority(AppConstant.GOOD_APP_PRIORITY);
+        long pageNum = appQueryRequest.getPageNum();
+        QueryWrapper queryWrapper = getQueryWrapper(appQueryRequest);
+        // 精选应用按优先级排序
+        queryWrapper.orderBy("priority desc");
+        
+        Page<App> appPage = this.page(Page.of(pageNum, pageSize), queryWrapper);
+        
+        Page<AppVO> appVOPage = new Page<>(pageNum, pageSize, appPage.getTotalRow());
+        List<AppVO> appVOList = getAppVOList(appPage.getRecords());
+        appVOPage.setRecords(appVOList);
+        return appVOPage;
+    }
+
+    @Override
+    public Page<AppVO> listAppByPage(AppQueryRequest appQueryRequest) {
+        ThrowUtils.throwIf(appQueryRequest == null, ErrorCode.PARAMS_ERROR);
+        
+        long pageNum = appQueryRequest.getPageNum();
+        long pageSize = appQueryRequest.getPageSize();
+        Page<App> appPage = this.page(Page.of(pageNum, pageSize),
+                getQueryWrapper(appQueryRequest));
+        
+        Page<AppVO> appVOPage = new Page<>(pageNum, pageSize, appPage.getTotalRow());
+        List<AppVO> appVOList = getAppVOList(appPage.getRecords());
+        appVOPage.setRecords(appVOList);
+        return appVOPage;
+    }
+
+    @Override
+    public AppVO getAppVO(App app) {
+        if (app == null) {
+            return null;
+        }
+        AppVO appVO = new AppVO();
+        BeanUtil.copyProperties(app, appVO);
+        return appVO;
+    }
+
+    @Override
+    public List<AppVO> getAppVOList(List<App> appList) {
+        if (appList == null) {
+            return null;
+        }
+        return appList.stream().map(this::getAppVO).toList();
+    }
+
+    @Override
+    public QueryWrapper getQueryWrapper(AppQueryRequest appQueryRequest) {
+        QueryWrapper queryWrapper = QueryWrapper.create();
+        
+        String appName = appQueryRequest.getAppName();
+        String codeGenType = appQueryRequest.getCodeGenType();
+        Long userId = appQueryRequest.getUserId();
+        Integer priority = appQueryRequest.getPriority();
+        // 拼接查询条件
+        if (StrUtil.isNotBlank(appName)) {
+            queryWrapper.like("appName", appName );
+        }
+        if (StrUtil.isNotBlank(codeGenType)) {
+            queryWrapper.like("codeGenType", codeGenType);
+        }
+        if (userId != null && userId > 0) {
+            queryWrapper.eq("userId", userId);
+        }
+        if (priority != null && priority > 0) {
+            queryWrapper.eq("priority", priority);
+        }
+        return queryWrapper;
+    }
+
+    @Override
+    public boolean isAppBelongToUser(App app, Long userId) {
+        return app != null && app.getUserId() != null && app.getUserId().equals(userId);
+    }
+
+    @Override
+    public Flux<String> chatToGenCode(Long appId, String message, User loginUser) {
+        // 1. 参数校验
+        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用 ID 不能为空");
+        ThrowUtils.throwIf(StrUtil.isBlank(message), ErrorCode.PARAMS_ERROR, "用户消息不能为空");
+        // 2. 查询应用信息
+        App app = this.getById(appId);
+        ThrowUtils.throwIf(app == null, ErrorCode.NOT_FOUND_ERROR, "应用不存在");
+        
+        // 3. 验证用户是否有权限访问该应用，仅本人可以生成代码
+        if (!app.getUserId().equals(loginUser.getId())) {
+            throw new BusinessException(ErrorCode.NO_AUTH_ERROR, "无权限访问该应用");
+        }
+        
+        // 4. 获取应用的代码生成类型
+        String codeGenTypeStr = app.getCodeGenType();
+        CodeGenTypeEnum codeGenTypeEnum = CodeGenTypeEnum.getCodeGenTypeEnumByValue(codeGenTypeStr);
+        if (codeGenTypeEnum == null) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "不支持的代码生成类型");
+        }
+        
+        // 5. 异步更新应用名称（在权限验证通过后执行）
+        CompletableFuture.runAsync(() -> {
+            try {
+                String appName = aiCodeGeneratorService.generateNameByPrompt(message);
+                if (StrUtil.isNotBlank(appName)) {
+                    App updateApp = new App();
+                    updateApp.setId(appId);
+                    updateApp.setAppName(appName);
+                    this.updateById(updateApp);
+                }
+            } catch (Exception e) {
+                log.error("异步更新应用名称失败，appId: {}, error: {}", appId, e.getMessage(), e);
+            }
+        });
+        
+        // 6. 调用 AI 生成代码
+        return aiCodeGeneratorFacade.generateAndSaveCodeStream(message, codeGenTypeEnum, appId);
+    }
+
+
+    public String deployApp(Long appId, User loginUser){
+        //1.先校验参数
+        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用 ID 不能为空");
+        App app = this.getById(appId);
+        //2.校验App权限
+        ThrowUtils.throwIf(app == null, ErrorCode.NOT_FOUND_ERROR, "应用不存在");
+        //3.校验用户权限
+        ThrowUtils.throwIf(!app.getUserId().equals(loginUser.getId()), ErrorCode.NO_AUTH_ERROR, "无权限访问该应用");
+        //4.检查是否已有deployKey
+        String deployKey = app.getDeployKey();
+        if(StrUtil.isBlank(deployKey)){
+            deployKey = RandomUtil.randomString(6);
+        }
+        CodeGenTypeEnum codeGenTypeEnumByValue = CodeGenTypeEnum.getCodeGenTypeEnumByValue(app.getCodeGenType());
+        ThrowUtils.throwIf(codeGenTypeEnumByValue == null, ErrorCode.SYSTEM_ERROR, "不支持的代码生成类型");
+        String dirPath = CodeFileSaverTemplate.buildPath(codeGenTypeEnumByValue.getValue(), appId);
+        File sourceFile = new File(dirPath);
+        if(!sourceFile.exists()){
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "源代码不存在！请先生成代码");
+        }
+        String currentDate = String.valueOf(LocalDate.now());
+        String buzType = CodeGenTypeEnum.getCodeGenTypeEnumByValue(app.getCodeGenType()).getValue();
+        String deployPath = AppConstant.CODE_DEPLOY_ROOT_DIR
+                + File.separator
+                + deployKey;
+
+        File deployFile = new File(deployPath);
+        try {
+            FileUtil.copyContent(sourceFile, deployFile, true);
+        }catch (Exception e){
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "复制源代码到部署路径失败");
+        }
+        App app1 = new App();
+        app1.setId(appId);
+        app.setDeployKey(deployKey);
+        app1.setDeployedTime(LocalDateTime.now());
+        boolean result = this.updateById(app1);
+        ThrowUtils.throwIf(!result, ErrorCode.SYSTEM_ERROR, "更新应用信息失败");
+        return String.format("%s/%s", AppConstant.CODE_DEPLOY_HOST, deployKey);
+    }
+}

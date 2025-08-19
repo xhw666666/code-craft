@@ -43,4 +43,6 @@ public interface AiCodeGeneratorService {
     @SystemMessage(fromResource = "prompt/codegen-multi-file-system-prompt.txt")
     Flux<String> generateMultiFileCodeStream(String userMessage);
 
+    @SystemMessage("输入的提示词为应用的初始提示词，你需要根据提示词，生成一个概括性的名称,要求：仅仅返回一个你认为最合适的名称，不要返回其他的内容。")
+    String generateNameByPrompt(String  prompt);
 }
