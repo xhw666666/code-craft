@@ -48,13 +48,10 @@ public class StaticResourceController {
                 resourcePath = "/index.html";
             }
             // 解析类型前缀（如 html_123 -> html, multi_file_123 -> multi_file）
-            String typePrefix = deployKey.contains("_") ? deployKey.substring(0, deployKey.indexOf('_')) : "";
             // 规范化资源路径，去掉开头的斜杠，防止 File 将其视为绝对路径
             String normalizedResourcePath = resourcePath.startsWith("/") ? resourcePath.substring(1) : resourcePath;
-            // 构建基础目录：{ROOT}/{typePrefix}/{deployKey}
-            File baseDir = typePrefix.isEmpty()
-                    ? new File(PREVIEW_ROOT_DIR, deployKey)
-                    : new File(new File(PREVIEW_ROOT_DIR, typePrefix), deployKey);
+            // 构建基础目录：{ROOT}/{typePrefix}_{deployKey}
+            File baseDir = new File(new File(PREVIEW_ROOT_DIR), deployKey);
             File file = new File(baseDir, normalizedResourcePath);
             // 路径穿越安全检查
             String baseCanonical = baseDir.getCanonicalPath();

@@ -1,4 +1,4 @@
-package com.xue.aicode.config;
+package com.xue.aicode.config.cors;
 
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;

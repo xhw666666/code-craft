@@ -98,8 +98,6 @@ public abstract class CodeFileSaverTemplate<T> {
         return FILE_SAVE_ROOT_DIR
                 + File.separator
                 + buzType
-                + File.separator
-                + buzType
                 + "_"
                 + appId;
     }

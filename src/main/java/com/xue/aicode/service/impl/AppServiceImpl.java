@@ -2,7 +2,6 @@ package com.xue.aicode.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.io.FileUtil;
-import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.paginate.Page;
@@ -11,8 +10,9 @@ import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.constant.UserConstant;
 import com.xue.aicode.core.AiCodeGeneratorFacade;
-import com.xue.aicode.entity.App;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.core.StreamHandlerExecutor;
+import com.xue.aicode.entity.app.App;
+import com.xue.aicode.entity.user.User;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.exception.ThrowUtils;
@@ -23,9 +23,7 @@ import com.xue.aicode.model.dto.app.AppUpdateRequest;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import com.xue.aicode.model.vo.AppVO;
 import com.xue.aicode.saver.CodeFileSaverTemplate;
-import com.xue.aicode.service.AiCodeGeneratorService;
-import com.xue.aicode.service.AppService;
-import com.xue.aicode.service.UserService;
+import com.xue.aicode.service.*;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -34,11 +32,7 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -58,21 +52,34 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
     @Resource
     AiCodeGeneratorFacade aiCodeGeneratorFacade;
 
-    protected static final String FILE_SAVE_ROOT_DIR = AppConstant.CODE_OUTPUT_ROOT_DIR;
     @Resource
-    AiCodeGeneratorService aiCodeGeneratorService;
+    AiCodeGeneratorService aiCodeNameGeneratorService;
+
+    @Resource
+    private ChatHistoryService chatHistoryService;
+
+    @Resource
+    StreamHandlerExecutor streamHandlerExecutor;
+
+    @Resource
+    ScreenshotService screenshotService;
+
+    @Resource
+    AiCodeGenTypeRoutingService aiCodeGenTypeRoutingService;
     @Override
     public long addApp(AppAddRequest appAddRequest, HttpServletRequest request) {
         ThrowUtils.throwIf(appAddRequest == null, ErrorCode.PARAMS_ERROR);
         ThrowUtils.throwIf(StrUtil.isBlank(appAddRequest.getInitPrompt()), ErrorCode.PARAMS_ERROR, "初始化提示词不能为空");
-        
         User loginUser = userService.getLoginUser(request);
         App app = new App();
-        app.setCodeGenType(CodeGenTypeEnum.HTML.getValue());
+        app.setCodeGenType(CodeGenTypeEnum.VUE_PROJECT.getValue());
         BeanUtil.copyProperties(appAddRequest, app);
         app.setUserId(loginUser.getId());
+        CodeGenTypeEnum codeGenTypeEnum = aiCodeGenTypeRoutingService.routeCodeGenType(app.getInitPrompt());
+        app.setCodeGenType(codeGenTypeEnum.getValue());
         boolean result = this.save(app);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
+        log.info("应用创建成功！Id：{},类型：{}", app.getId(), app.getCodeGenType());
         return app.getId();
     }
 
@@ -121,6 +128,9 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         if (!UserConstant.ADMIN_ROLE.equals(loginUser.getUserRole()) && !isAppBelongToUser(app, loginUser.getId())) {
             throw new BusinessException(ErrorCode.NO_AUTH_ERROR);
         }
+        
+        // 先删除应用相关的对话历史
+        chatHistoryService.deleteChatHistoryByAppId(id);
         
         boolean result = this.removeById(id);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
@@ -210,6 +220,8 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         String codeGenType = appQueryRequest.getCodeGenType();
         Long userId = appQueryRequest.getUserId();
         Integer priority = appQueryRequest.getPriority();
+        String sortedField = appQueryRequest.getSortField();
+        String sortedOrder = appQueryRequest.getSortOrder();
         // 拼接查询条件
         if (StrUtil.isNotBlank(appName)) {
             queryWrapper.like("appName", appName );
@@ -222,6 +234,11 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         }
         if (priority != null && priority > 0) {
             queryWrapper.eq("priority", priority);
+        }
+        if(StrUtil.isNotBlank(sortedField)){
+            queryWrapper.orderBy(sortedField, "asc".equals(sortedOrder));
+        }else {
+            queryWrapper.orderBy("createTime desc");
         }
         return queryWrapper;
     }
@@ -244,31 +261,37 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         if (!app.getUserId().equals(loginUser.getId())) {
             throw new BusinessException(ErrorCode.NO_AUTH_ERROR, "无权限访问该应用");
         }
-        
         // 4. 获取应用的代码生成类型
         String codeGenTypeStr = app.getCodeGenType();
+
         CodeGenTypeEnum codeGenTypeEnum = CodeGenTypeEnum.getCodeGenTypeEnumByValue(codeGenTypeStr);
         if (codeGenTypeEnum == null) {
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "不支持的代码生成类型");
         }
-        
-        // 5. 异步更新应用名称（在权限验证通过后执行）
-        CompletableFuture.runAsync(() -> {
-            try {
-                String appName = aiCodeGeneratorService.generateNameByPrompt(message);
-                if (StrUtil.isNotBlank(appName)) {
-                    App updateApp = new App();
-                    updateApp.setId(appId);
-                    updateApp.setAppName(appName);
-                    this.updateById(updateApp);
+        // 5. 如果应用名称为空，则异步生成应用名称
+        if(StrUtil.isBlank(app.getAppName())){
+            // 5.1 异步更新应用名称（在权限验证通过后执行）
+            CompletableFuture.runAsync(() -> {
+                try {
+                    String appName = aiCodeNameGeneratorService.generateNameByPrompt(message);
+                    if (StrUtil.isNotBlank(appName)) {
+                        App updateApp = new App();
+                        updateApp.setId(appId);
+                        updateApp.setAppName(appName);
+                        this.updateById(updateApp);
+                    }
+                } catch (Exception e) {
+                    log.error("异步更新应用名称失败，appId: {}, error: {}", appId, e.getMessage(), e);
                 }
-            } catch (Exception e) {
-                log.error("异步更新应用名称失败，appId: {}, error: {}", appId, e.getMessage(), e);
-            }
-        });
-        
-        // 6. 调用 AI 生成代码
-        return aiCodeGeneratorFacade.generateAndSaveCodeStream(message, codeGenTypeEnum, appId);
+            });
+        }
+        //6. 保存用户消息到对话历史
+        chatHistoryService.saveUserMessage(appId, message, loginUser.getId());
+
+        // 7. 调用 AI 生成代码并收集完整响应
+        Flux<String> contentFlux = aiCodeGeneratorFacade.generateAndSaveCodeStream(message, codeGenTypeEnum, appId);
+        // 8. 处理流数据
+        return streamHandlerExecutor.doExecute(contentFlux, chatHistoryService, appId, loginUser, codeGenTypeEnum);
     }
 
 
@@ -292,13 +315,22 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         if(!sourceFile.exists()){
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "源代码不存在！请先生成代码");
         }
-        String currentDate = String.valueOf(LocalDate.now());
-        String buzType = CodeGenTypeEnum.getCodeGenTypeEnumByValue(app.getCodeGenType()).getValue();
+
         String deployPath = AppConstant.CODE_DEPLOY_ROOT_DIR
                 + File.separator
                 + deployKey;
 
         File deployFile = new File(deployPath);
+        //若是Vue项目，则进行特殊处理
+        if(codeGenTypeEnumByValue == CodeGenTypeEnum.VUE_PROJECT){
+            //判断是否需要构建
+            // 检查 dist 目录是否存在
+            File distDir = new File(sourceFile, "dist");
+            ThrowUtils.throwIf(!distDir.exists(), ErrorCode.SYSTEM_ERROR, "Vue 项目构建完成但未生成 dist 目录");
+            // 将 dist 目录作为部署源
+            sourceFile = distDir;
+            log.info("Vue 项目构建成功，将部署 dist 目录: {}", distDir.getAbsolutePath());
+        }
         try {
             FileUtil.copyContent(sourceFile, deployFile, true);
         }catch (Exception e){
@@ -310,6 +342,31 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         app1.setDeployedTime(LocalDateTime.now());
         boolean result = this.updateById(app1);
         ThrowUtils.throwIf(!result, ErrorCode.SYSTEM_ERROR, "更新应用信息失败");
-        return String.format("%s/%s", AppConstant.CODE_DEPLOY_HOST, deployKey);
+        //4.生成部署的URL
+        String appDeployUrl = String.format("%s/%s", AppConstant.CODE_DEPLOY_HOST, deployKey);
+        //5.异步生成截图并更新应用封面
+        generateAppScreenshotAsync(appId, appDeployUrl);
+        //5.返回部署地址
+        return appDeployUrl;
+    }
+    /**
+     * 异步生成应用截图并更新封面
+     *
+     * @param appId  应用ID
+     * @param appUrl 应用访问URL
+     */
+    @Override
+    public void generateAppScreenshotAsync(Long appId, String appUrl) {
+        // 使用虚拟线程异步执行
+        Thread.startVirtualThread(() -> {
+            // 调用截图服务生成截图并上传
+            String screenshotUrl = screenshotService.generateAndUploadScreenshot(appUrl);
+            // 更新应用封面字段
+            App updateApp = new App();
+            updateApp.setId(appId);
+            updateApp.setCover(screenshotUrl);
+            boolean updated = this.updateById(updateApp);
+            ThrowUtils.throwIf(!updated, ErrorCode.OPERATION_ERROR, "更新应用封面字段失败");
+        });
     }
 }

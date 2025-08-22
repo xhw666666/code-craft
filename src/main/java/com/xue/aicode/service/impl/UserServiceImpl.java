@@ -4,7 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
 import com.xue.aicode.constant.UserConstant;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.entity.user.User;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.mapper.UserMapper;

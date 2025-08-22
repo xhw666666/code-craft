@@ -3,8 +3,8 @@ package com.xue.aicode.service;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;
-import com.xue.aicode.entity.App;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.entity.app.App;
+import com.xue.aicode.entity.user.User;
 import com.xue.aicode.model.dto.app.AppAddRequest;
 import com.xue.aicode.model.dto.app.AppQueryRequest;
 import com.xue.aicode.model.dto.app.AppUpdateRequest;
@@ -126,4 +126,6 @@ public interface AppService extends IService<App> {
     Flux<String> chatToGenCode(Long appId, String message, User loginUser);
 
     String deployApp(Long appId, User loginUser);
+
+    void generateAppScreenshotAsync(Long appId, String appUrl);
 }

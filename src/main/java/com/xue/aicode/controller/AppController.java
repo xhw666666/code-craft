@@ -8,15 +8,15 @@ import com.xue.aicode.annotation.AuthCheck;
 import com.xue.aicode.common.BaseResponse;
 import com.xue.aicode.common.DeleteRequest;
 import com.xue.aicode.common.ResultUtils;
+import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.constant.UserConstant;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.entity.user.User;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.exception.ThrowUtils;
 import com.xue.aicode.model.dto.app.*;
 import com.xue.aicode.model.vo.AppVO;
-import com.xue.aicode.service.AiCodeGeneratorService;
-import com.xue.aicode.service.UserService;
+import com.xue.aicode.service.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -24,17 +24,18 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.MediaType;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import com.xue.aicode.entity.App;
-import com.xue.aicode.service.AppService;
+import com.xue.aicode.entity.app.App;
 import reactor.core.publisher.Flux;
 
+import java.io.File;
+import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * 应用 控制层。
@@ -47,10 +48,12 @@ import java.util.concurrent.CompletableFuture;
 @RequestMapping("/app")
 public class AppController {
 
-    @Autowired
+    @Resource
     private AppService appService;
-    @Autowired
+    @Resource
     private UserService userService;
+    @Resource
+    private ProjectDownloadService projectDownloadService;
 
     /**
      * 创建应用
@@ -220,14 +223,15 @@ public class AppController {
     public Flux<ServerSentEvent<String>> chatToGenCode(@RequestParam Long appId,
                                                        @RequestParam String message,
                                                        HttpServletRequest request) {
-        // 参数校验
+        //1.参数校验
         ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用ID无效");
         ThrowUtils.throwIf(StrUtil.isBlank(message), ErrorCode.PARAMS_ERROR, "用户消息不能为空");
-        // 获取当前登录用户
+
+        //2.获取当前登录用户
         User loginUser = userService.getLoginUser(request);
-        // 调用服务生成代码（流式）
+
+        //3.调用服务生成代码（流式）
         Flux<String> contentFlux = appService.chatToGenCode(appId, message, loginUser);
-        // 转换为 ServerSentEvent 格式
 
         return contentFlux
                 .map(chunk -> {
@@ -243,6 +247,22 @@ public class AppController {
                         .data("")
                         .build()));
     }
+//    /**
+//     * 获取应用的对话历史
+//     */
+//    @Operation(summary = "获取应用的对话历史", description = "获取指定应用的对话历史，仅应用创建者和管理员可见")
+//    @ApiResponse(responseCode = "200", description = "获取成功",
+//                content = @Content(schema = @Schema(implementation = Page.class)))
+//    @PostMapping("/{appId}/chat/history")
+//    public BaseResponse<Page<ChatHistoryVO>> getAppChatHistory(@PathVariable Long appId,
+//                                                              @RequestBody ChatHistoryQueryRequest chatHistoryQueryRequest,
+//                                                              HttpServletRequest request) {
+//        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR);
+//        ThrowUtils.throwIf(chatHistoryQueryRequest == null, ErrorCode.PARAMS_ERROR);
+//        Page<ChatHistoryVO> chatHistoryVOPage = chatHistoryService.listAppChatHistoryByPage(appId,pageSize,chatHistoryQueryRequest, request);
+//        return ResultUtils.success(chatHistoryVOPage);
+//    }
+
     /**
      * 应用部署
      *
@@ -261,6 +281,34 @@ public class AppController {
         // 调用服务部署应用
         String deployUrl = appService.deployApp(appId, loginUser);
         return ResultUtils.success(deployUrl);
+    }
+
+
+    /**
+     * 下载应用代码
+     *
+     * @param appId    应用ID
+     * @param request  请求
+     * @param response 响应
+     */
+    @GetMapping("/download/{appId}")
+    public void downloadAppCode(@PathVariable Long appId,
+                                HttpServletRequest request,
+                                HttpServletResponse response) {
+        //1.基础校验
+        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用ID不能为空");
+        //2.查询应用信息
+        App app = appService.getAppById(appId);
+        ThrowUtils.throwIf(app == null, ErrorCode.NOT_FOUND_ERROR, "应用不存在");
+        //3.权限校验
+        if (!appService.isAppBelongToUser(app, userService.getLoginUser(request).getId())) {
+            throw new BusinessException(ErrorCode.NO_AUTH_ERROR);
+        }
+        //4.获取项目类型并拼接项目所在的路径
+        String codeGenType = app.getCodeGenType();
+        String projectDirPath = AppConstant.CODE_OUTPUT_ROOT_DIR + File.separator + codeGenType +"_" + appId;;
+        //5.调用下载服务
+        projectDownloadService.projectCodeDownload(projectDirPath, app.getAppName(),response);
     }
 
 }

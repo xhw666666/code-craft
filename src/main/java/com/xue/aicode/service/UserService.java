@@ -2,7 +2,7 @@ package com.xue.aicode.service;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.entity.user.User;
 import com.xue.aicode.model.dto.user.UserQueryRequest;
 import com.xue.aicode.model.vo.LoginUserVO;
 import com.xue.aicode.model.vo.UserVO;

@@ -1,7 +1,7 @@
 package com.xue.aicode.aop;
 
 import com.xue.aicode.annotation.AuthCheck;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.entity.user.User;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.model.enums.UserRoleEnum;

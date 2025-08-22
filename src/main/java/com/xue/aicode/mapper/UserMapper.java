@@ -1,7 +1,7 @@
 package com.xue.aicode.mapper;
 
 import com.mybatisflex.core.BaseMapper;
-import com.xue.aicode.entity.User;
+import com.xue.aicode.entity.user.User;
 import org.apache.ibatis.annotations.Mapper;
 
 /**
