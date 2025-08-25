@@ -98,7 +98,7 @@ public class TestController {
     @ApiResponse(responseCode = "200", description = "测试成功")
     @GetMapping("/rate-limit")
     @LogOperation(value = "限流测试", type = "测试")
-    @RateLimit(count = 3, time = 10, timeUnit = java.util.concurrent.TimeUnit.SECONDS, message = "10秒内只能调用3次")
+    @RateLimit(count = 3, time = 10, message = "10秒内只能调用3次")
     public Map<String, Object> rateLimitTest() {
         Map<String, Object> result = new HashMap<>();
         result.put("message", "限流测试成功");

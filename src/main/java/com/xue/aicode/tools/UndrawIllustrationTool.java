@@ -11,6 +11,7 @@ import com.xue.aicode.langgraph4j.model.ImageResource;
 import dev.langchain4j.agent.tool.P;
 import dev.langchain4j.agent.tool.Tool;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -22,10 +23,13 @@ public class UndrawIllustrationTool {
 
     private static final String UNDRAW_API_URL = "https://undraw.co/_next/data/_FTM2d-THILOVilGvbqjc/search/social_friends.json?term=social_friends";
 
+
+    @Value("${undrawIllustrationTool.search-count}")
+    private int searchCount;
     @Tool("搜索插画图片，用于网站美化和装饰")
     public List<ImageResource> searchIllustrations(@P("搜索关键词") String query) {
         List<ImageResource> imageList = new ArrayList<>();
-        int searchCount = 12;
+
         String apiUrl = String.format(UNDRAW_API_URL, query, query);
 
         // 使用 try-with-resources 自动释放 HTTP 资源

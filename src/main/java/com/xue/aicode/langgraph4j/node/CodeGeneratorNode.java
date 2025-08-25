@@ -1,5 +1,7 @@
 package com.xue.aicode.langgraph4j.node;
 
+import cn.hutool.core.lang.Snowflake;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import com.xue.aicode.config.aiServiceFactory.AiCodeGeneratorServiceFactory;
 import com.xue.aicode.constant.AppConstant;
@@ -38,7 +40,7 @@ public class CodeGeneratorNode {
             AiCodeGeneratorFacade aiCodeGeneratorFacade = SpringContextUtil.getBean(AiCodeGeneratorFacade.class);
             //获取工厂
             AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory = SpringContextUtil.getBean(AiCodeGeneratorServiceFactory.class);
-            long appId = RandomUtil.randomLong();
+            long appId = IdUtil.getSnowflake().nextId();
             AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId, generationType);
             log.info("开始生成代码，类型: {}", generationType.getText());
             //生成代码

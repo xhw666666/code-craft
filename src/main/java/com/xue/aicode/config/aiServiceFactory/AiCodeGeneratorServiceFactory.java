@@ -4,6 +4,7 @@ import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
+import com.xue.aicode.guardrail.PromptSafetyInputGuardrail;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import com.xue.aicode.service.AiCodeGeneratorService;
 import com.xue.aicode.service.ChatHistoryService;
@@ -86,6 +87,7 @@ public class AiCodeGeneratorServiceFactory {
                     .hallucinatedToolNameStrategy(toolExecutionRequest -> ToolExecutionResultMessage.from(
                             toolExecutionRequest, "Error: there is no tool called " + toolExecutionRequest.name()
                     ))
+                    .inputGuardrails(new PromptSafetyInputGuardrail())  // 添加输入护轨
                     .build();
             }
             // HTML 和多文件生成使用默认模型
@@ -96,6 +98,7 @@ public class AiCodeGeneratorServiceFactory {
                     .chatModel(openAiChatModel)
                     .streamingChatModel(openAiStreamingChatModel)
                     .chatMemory(chatMemory)
+                    .inputGuardrails(new PromptSafetyInputGuardrail())  // 添加输入护轨
                     .build();
             }
             default -> throw new BusinessException(ErrorCode.SYSTEM_ERROR,

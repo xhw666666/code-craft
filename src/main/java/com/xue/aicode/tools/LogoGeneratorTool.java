@@ -25,7 +25,6 @@ public class LogoGeneratorTool {
 
     @Value("${dashscope.image-model:wan2.2-t2i-flash}")
     private String imageModel;
-
     @Tool("根据描述生成 Logo 设计图片，用于网站品牌标识")
     public List<ImageResource> generateLogos(@P("Logo 设计描述，如名称、行业、风格等，尽量详细") String description) {
         List<ImageResource> logoList = new ArrayList<>();

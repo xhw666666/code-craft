@@ -5,9 +5,11 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONUtil;
 import com.mybatisflex.core.paginate.Page;
 import com.xue.aicode.annotation.AuthCheck;
+import com.xue.aicode.annotation.RateLimit;
 import com.xue.aicode.common.BaseResponse;
 import com.xue.aicode.common.DeleteRequest;
 import com.xue.aicode.common.ResultUtils;
+import com.xue.aicode.config.ratelimit.RateLimitType;
 import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.constant.UserConstant;
 import com.xue.aicode.entity.user.User;
@@ -226,6 +228,7 @@ public class AppController {
     }
     @Operation(summary = "生成网站", description = "根据提示词生成网站")
     @GetMapping(value = "/chat/gen/code", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @RateLimit(limitType = RateLimitType.USER, count = 5, time = 60, message = "AI 对话请求过于频繁，请稍后再试")
     public Flux<ServerSentEvent<String>> chatToGenCode(@RequestParam Long appId,
                                                        @RequestParam String message,
                                                        HttpServletRequest request) {
@@ -253,21 +256,6 @@ public class AppController {
                         .data("")
                         .build()));
     }
-//    /**
-//     * 获取应用的对话历史
-//     */
-//    @Operation(summary = "获取应用的对话历史", description = "获取指定应用的对话历史，仅应用创建者和管理员可见")
-//    @ApiResponse(responseCode = "200", description = "获取成功",
-//                content = @Content(schema = @Schema(implementation = Page.class)))
-//    @PostMapping("/{appId}/chat/history")
-//    public BaseResponse<Page<ChatHistoryVO>> getAppChatHistory(@PathVariable Long appId,
-//                                                              @RequestBody ChatHistoryQueryRequest chatHistoryQueryRequest,
-//                                                              HttpServletRequest request) {
-//        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR);
-//        ThrowUtils.throwIf(chatHistoryQueryRequest == null, ErrorCode.PARAMS_ERROR);
-//        Page<ChatHistoryVO> chatHistoryVOPage = chatHistoryService.listAppChatHistoryByPage(appId,pageSize,chatHistoryQueryRequest, request);
-//        return ResultUtils.success(chatHistoryVOPage);
-//    }
 
     /**
      * 应用部署

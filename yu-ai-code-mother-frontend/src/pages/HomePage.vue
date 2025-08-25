@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { message } from 'ant-design-vue'
+import { message, Modal } from 'ant-design-vue'
 import { useLoginUserStore } from '@/stores/loginUser'
 import { addApp, listMyAppVoByPage, listGoodAppVoByPage } from '@/api/appController'
 import { getDeployUrl } from '@/config/env'
@@ -30,12 +30,16 @@ const featuredAppsPage = reactive({
   total: 0,
 })
 
+// 判断用户是否已登录
+const isUserLoggedIn = computed(() => {
+  const user = loginUserStore.loginUser;
+  return user && user.id && user.userName && user.userName !== '未登录';
+});
+
 // 设置提示词
 const setPrompt = (prompt: string) => {
   userPrompt.value = prompt
 }
-
-// 优化提示词功能已移除
 
 // 创建应用
 const createApp = async () => {
@@ -44,9 +48,8 @@ const createApp = async () => {
     return
   }
 
-  if (!loginUserStore.loginUser.id) {
-    message.warning('请先登录')
-    await router.push('/user/login')
+  if (!isUserLoggedIn.value) {
+    showLoginModal()
     return
   }
 
@@ -72,9 +75,23 @@ const createApp = async () => {
   }
 }
 
+// 显示登录弹窗
+const showLoginModal = () => {
+  Modal.confirm({
+    title: '需要登录',
+    content: '您需要先登录才能使用此功能。是否现在前往登录页面？',
+    okText: '去登录',
+    cancelText: '取消',
+    centered: true,
+    onOk: () => {
+      router.push('/user/login')
+    }
+  })
+}
+
 // 加载我的应用
 const loadMyApps = async () => {
-  if (!loginUserStore.loginUser.id) {
+  if (!isUserLoggedIn.value) {
     return
   }
 
@@ -116,6 +133,11 @@ const loadFeaturedApps = async () => {
 
 // 查看对话
 const viewChat = (appId: string | number | undefined) => {
+  if (!isUserLoggedIn.value) {
+    showLoginModal()
+    return
+  }
+  
   if (appId) {
     router.push(`/app/chat/${appId}?view=1`)
   }
@@ -133,7 +155,10 @@ const viewWork = (app: API.AppVO) => {
 
 // 页面加载时获取数据
 onMounted(() => {
-  loadMyApps()
+  // 检查用户登录状态
+  if (isUserLoggedIn.value) {
+    loadMyApps()
+  }
   loadFeaturedApps()
 
   // 鼠标跟随光效
@@ -175,7 +200,13 @@ onMounted(() => {
           class="prompt-input"
         />
         <div class="input-actions">
-          <a-button type="primary" size="large" @click="createApp" :loading="creating">
+          <a-button 
+            type="primary" 
+            size="small" 
+            @click="createApp" 
+            :loading="creating"
+            class="submit-btn"
+          >
             <template #icon>
               <span>↑</span>
             </template>
@@ -226,7 +257,7 @@ onMounted(() => {
       <!-- 我的作品 -->
       <div class="section">
         <h2 class="section-title">我的作品</h2>
-        <div class="app-grid">
+        <div v-if="isUserLoggedIn" class="app-grid">
           <AppCard
             v-for="app in myApps"
             :key="app.id"
@@ -235,7 +266,17 @@ onMounted(() => {
             @view-work="viewWork"
           />
         </div>
-        <div class="pagination-wrapper">
+        <div v-else class="login-prompt">
+          <div class="login-prompt-content">
+            <div class="login-prompt-icon">🔐</div>
+            <h3>登录后查看您的作品</h3>
+            <p>登录账号后，您可以创建和管理自己的AI应用</p>
+            <a-button type="primary" size="large" @click="showLoginModal" class="login-prompt-btn">
+              立即登录
+            </a-button>
+          </div>
+        </div>
+        <div v-if="isUserLoggedIn && myAppsPage.total > 0" class="pagination-wrapper">
           <a-pagination
             v-model:current="myAppsPage.current"
             v-model:page-size="myAppsPage.pageSize"
@@ -453,7 +494,7 @@ onMounted(() => {
   border-radius: 16px;
   border: none;
   font-size: 16px;
-  padding: 20px 60px 20px 20px;
+  padding: 20px 50px 20px 20px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
@@ -472,6 +513,31 @@ onMounted(() => {
   display: flex;
   gap: 8px;
   align-items: center;
+}
+
+/* 提交按钮样式 - 与导航按钮保持一致 */
+.submit-btn {
+  height: 32px !important;
+  border-radius: 16px !important;
+  padding: 0 12px !important;
+  font-size: 13px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  border: none !important;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.15) !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 32px !important;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 3px 12px rgba(99, 102, 241, 0.25) !important;
+}
+
+.submit-btn:focus {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
 }
 
 /* 快捷按钮 */
@@ -572,5 +638,121 @@ onMounted(() => {
   .quick-actions {
     justify-content: center;
   }
+}
+
+/* 登录弹窗样式优化 */
+:deep(.ant-modal-confirm) {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+:deep(.ant-modal-confirm-title) {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+:deep(.ant-modal-confirm-content) {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: var(--leading-relaxed);
+  margin: var(--spacing-lg) 0;
+}
+
+:deep(.ant-modal-confirm-btns) {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-top: var(--spacing-xl);
+}
+
+:deep(.ant-modal-confirm-btns .ant-btn) {
+  height: 40px;
+  padding: 0 var(--spacing-xl);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: var(--text-base);
+  transition: all var(--transition-normal);
+}
+
+:deep(.ant-modal-confirm-btns .ant-btn-primary) {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+:deep(.ant-modal-confirm-btns .ant-btn-primary:hover) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-dark) 100%);
+}
+
+:deep(.ant-modal-confirm-btns .ant-btn-default) {
+  border: 2px solid var(--border-color);
+  color: var(--text-secondary);
+  background: transparent;
+}
+
+:deep(.ant-modal-confirm-btns .ant-btn-default:hover) {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 登录提示区域样式 */
+.login-prompt {
+  text-align: center;
+  padding: var(--spacing-3xl);
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: var(--spacing-lg) 0;
+}
+
+.login-prompt-content {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.login-prompt-icon {
+  font-size: var(--text-5xl);
+  margin-bottom: var(--spacing-lg);
+  animation: bounce 2s infinite;
+}
+
+.login-prompt h3 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.login-prompt p {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+  line-height: var(--leading-relaxed);
+}
+
+.login-prompt-btn {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  border: none;
+  border-radius: var(--radius-full);
+  height: 48px;
+  padding: 0 var(--spacing-2xl);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-normal);
+}
+
+.login-prompt-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl);
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-dark) 100%);
 }
 </style>

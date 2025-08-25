@@ -25,11 +25,6 @@ public @interface RateLimit {
     long time() default 1;
     
     /**
-     * 时间单位
-     */
-    TimeUnit timeUnit() default TimeUnit.SECONDS;
-    
-    /**
      * 允许的请求次数
      */
     int count() default 10;

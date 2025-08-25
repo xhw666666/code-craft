@@ -1,17 +1,29 @@
 package com.xue.aicode.aspect;
 
 import com.xue.aicode.annotation.RateLimit;
+import com.xue.aicode.entity.user.User;
+import com.xue.aicode.exception.BusinessException;
+import com.xue.aicode.exception.ErrorCode;
+import com.xue.aicode.service.UserService;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.reflect.MethodSignature;
+import org.redisson.api.RRateLimiter;
+import org.redisson.api.RateIntervalUnit;
+import org.redisson.api.RateType;
+import org.redisson.api.RedissonClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.lang.reflect.Method;
+import java.time.Duration;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -23,127 +35,84 @@ import java.util.concurrent.atomic.AtomicInteger;
 @Component
 @Slf4j
 public class RateLimitAspect {
-
-    // 使用内存存储限流计数器（生产环境建议使用Redis）
-    private final ConcurrentHashMap<String, RateLimitCounter> counters = new ConcurrentHashMap<>();
-
-    /**
-     * 环绕通知，处理带有@RateLimit注解的方法
-     */
-    @Around("@annotation(com.xue.aicode.annotation.RateLimit)")
-    public Object around(ProceedingJoinPoint joinPoint) throws Throwable {
-        // 获取方法签名
-        MethodSignature signature = (MethodSignature) joinPoint.getSignature();
-        Method method = signature.getMethod();
-        
-        // 获取注解信息
-        RateLimit rateLimit = method.getAnnotation(RateLimit.class);
-        
-        // 生成限流key
-        String key = generateKey(rateLimit, method, joinPoint);
-        
-        // 检查限流
-        if (!checkRateLimit(key, rateLimit)) {
-            throw new RuntimeException(rateLimit.message());
+    @Resource
+    private RedissonClient redissonClient;
+    @Resource
+    private UserService userService;
+    @Before("@annotation(rateLimit)")
+    public void doBefore(JoinPoint point, RateLimit rateLimit) {
+        String key = generateRateLimitKey(point, rateLimit);
+        // 使用Redisson的分布式限流器
+        RRateLimiter rateLimiter = redissonClient.getRateLimiter(key);
+        rateLimiter.expire(Duration.ofHours(1)); // 1 小时后过期
+        // 设置限流器参数：每个时间窗口允许的请求数和时间窗口
+        rateLimiter.trySetRate(RateType.OVERALL, rateLimit.count(), rateLimit.time(), RateIntervalUnit.SECONDS);
+        // 尝试获取令牌，如果获取失败则限流
+        if (!rateLimiter.tryAcquire(1)) {
+            throw new BusinessException(ErrorCode.TOO_MANY_REQUEST, rateLimit.message());
         }
-        
-        // 执行原方法
-        return joinPoint.proceed();
     }
-    
-    /**
-     * 生成限流key
-     */
-    private String generateKey(RateLimit rateLimit, Method method, ProceedingJoinPoint joinPoint) {
-        String key = rateLimit.key();
-        
-        // 如果key为空，使用默认key
-        if (key.isEmpty()) {
-            key = method.getDeclaringClass().getSimpleName() + ":" + method.getName();
+
+    private String generateRateLimitKey(JoinPoint point, RateLimit rateLimit) {
+        StringBuilder keyBuilder = new StringBuilder();
+        keyBuilder.append("rate_limit:");
+        // 添加自定义前缀
+        if (!rateLimit.key().isEmpty()) {
+            keyBuilder.append(rateLimit.key()).append(":");
         }
-        
-        // 获取请求IP作为key的一部分
+        // 根据限流类型生成不同的key
+        switch (rateLimit.limitType()) {
+            case API:
+                // 接口级别：方法名
+                MethodSignature signature = (MethodSignature) point.getSignature();
+                Method method = signature.getMethod();
+                keyBuilder.append("api:").append(method.getDeclaringClass().getSimpleName())
+                        .append(".").append(method.getName());
+                break;
+            case USER:
+                // 用户级别：用户ID
+                try {
+                    ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+                    if (attributes != null) {
+                        HttpServletRequest request = attributes.getRequest();
+                        User loginUser = userService.getLoginUser(request);
+                        keyBuilder.append("user:").append(loginUser.getId());
+                    } else {
+                        // 无法获取请求上下文，使用IP限流
+                        keyBuilder.append("ip:").append(getClientIP());
+                    }
+                } catch (BusinessException e) {
+                    // 未登录用户使用IP限流
+                    keyBuilder.append("ip:").append(getClientIP());
+                }
+                break;
+            case IP:
+                // IP级别：客户端IP
+                keyBuilder.append("ip:").append(getClientIP());
+                break;
+            default:
+                throw new BusinessException(ErrorCode.SYSTEM_ERROR, "不支持的限流类型");
+        }
+        return keyBuilder.toString();
+    }
+    private String getClientIP() {
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        if (attributes != null) {
-            HttpServletRequest request = attributes.getRequest();
-            String ip = getClientIp(request);
-            key = key + ":" + ip;
+        if (attributes == null) {
+            return "unknown";
         }
-        
-        return key;
-    }
-    
-    /**
-     * 检查限流
-     */
-    private boolean checkRateLimit(String key, RateLimit rateLimit) {
-        long currentTime = System.currentTimeMillis();
-        long windowTime = rateLimit.timeUnit().toMillis(rateLimit.time());
-        
-        RateLimitCounter counter = counters.computeIfAbsent(key, k -> new RateLimitCounter());
-        
-        // 检查是否需要重置计数器
-        if (currentTime - counter.getStartTime() > windowTime) {
-            counter.reset(currentTime);
-        }
-        
-        // 检查是否超过限制
-        if (counter.getCount().get() >= rateLimit.count()) {
-            log.warn("限流触发 - Key: {}, 限制: {}/{}", key, rateLimit.count(), rateLimit.timeUnit());
-            return false;
-        }
-        
-        // 增加计数
-        counter.getCount().incrementAndGet();
-        return true;
-    }
-    
-    /**
-     * 获取客户端IP地址
-     */
-    private String getClientIp(HttpServletRequest request) {
+        HttpServletRequest request = attributes.getRequest();
         String ip = request.getHeader("X-Forwarded-For");
-        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getHeader("Proxy-Client-IP");
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
+            ip = request.getHeader("X-Real-IP");
         }
-        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getHeader("WL-Proxy-Client-IP");
-        }
-        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getHeader("HTTP_CLIENT_IP");
-        }
-        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
-            ip = request.getHeader("HTTP_X_FORWARDED_FOR");
-        }
-        if (ip == null || ip.length() == 0 || "unknown".equalsIgnoreCase(ip)) {
+        if (ip == null || ip.isEmpty() || "unknown".equalsIgnoreCase(ip)) {
             ip = request.getRemoteAddr();
         }
-        return ip;
+        // 处理多级代理的情况
+        if (ip != null && ip.contains(",")) {
+            ip = ip.split(",")[0].trim();
+        }
+        return ip != null ? ip : "unknown";
     }
-    
-    /**
-     * 限流计数器内部类
-     */
-    private static class RateLimitCounter {
-        private long startTime;
-        private final AtomicInteger count;
-        
-        public RateLimitCounter() {
-            this.startTime = System.currentTimeMillis();
-            this.count = new AtomicInteger(0);
-        }
-        
-        public void reset(long newStartTime) {
-            this.startTime = newStartTime;
-            this.count.set(0);
-        }
-        
-        public long getStartTime() {
-            return startTime;
-        }
-        
-        public AtomicInteger getCount() {
-            return count;
-        }
-    }
+
 }
