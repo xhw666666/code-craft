@@ -1,4 +1,4 @@
-package com.xue.aicode.config;
+package com.xue.aicode.config.aiServiceFactory;
 
 import com.xue.aicode.service.AiCodeGenTypeRoutingService;
 import dev.langchain4j.model.chat.ChatModel;
@@ -10,15 +10,13 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * AI代码生成类型路由服务工厂
- *
- * @author yupi
  */
 @Slf4j
 @Configuration
 public class AiCodeGenTypeRoutingServiceFactory {
 
     @Resource
-    private ChatModel chatModel;
+    private ChatModel routingChatModelPrototype;
 
     /**
      * 创建AI代码生成类型路由服务实例
@@ -26,7 +24,7 @@ public class AiCodeGenTypeRoutingServiceFactory {
     @Bean
     public AiCodeGenTypeRoutingService aiCodeGenTypeRoutingService() {
         return AiServices.builder(AiCodeGenTypeRoutingService.class)
-                .chatModel(chatModel)
+                .chatModel(routingChatModelPrototype)
                 .build();
     }
 }

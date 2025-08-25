@@ -1,7 +1,9 @@
 package com.xue.aicode.core;
 
 import cn.hutool.json.JSONUtil;
-import com.xue.aicode.config.AiCodeGeneratorServiceFactory;
+import com.xue.aicode.config.aiServiceFactory.AiCodeGeneratorServiceFactory;
+import com.xue.aicode.constant.AppConstant;
+import com.xue.aicode.core.projectBuilder.VueProjectBuilder;
 import com.xue.aicode.entity.aiResponse.AiResponseMessage;
 import com.xue.aicode.entity.aiResponse.ToolExecutedMessage;
 import com.xue.aicode.entity.aiResponse.ToolRequestMessage;
@@ -35,9 +37,8 @@ import java.io.File;
 @Slf4j
 @Service
 public class AiCodeGeneratorFacade {
-
     @Resource
-    private AiCodeGeneratorService aiCodeGeneratorServiceDefault;
+    VueProjectBuilder vueProjectBuilder;
     @Resource
     private AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory;
     /**
@@ -71,7 +72,7 @@ public class AiCodeGeneratorFacade {
      * @param tokenStream TokenStream 对象
      * @return Flux<String> 流式响应
      */
-    private Flux<String> processTokenStream(TokenStream tokenStream) {
+    private Flux<String> processTokenStream(TokenStream tokenStream,Long appId) {
         return Flux.create(sink -> {
             tokenStream.onPartialResponse((String partialResponse) -> {
                         AiResponseMessage aiResponseMessage = new AiResponseMessage(partialResponse);
@@ -100,6 +101,9 @@ public class AiCodeGeneratorFacade {
                         sink.next(JSONUtil.toJsonStr(toolExecutedMessage));
                     })
                     .onCompleteResponse((ChatResponse response) -> {
+                        String buildProjectPath = AppConstant.CODE_OUTPUT_ROOT_DIR +"/vue_project_" + appId ;
+                        //异步构建项目
+                        vueProjectBuilder.buildProjectAsync(buildProjectPath);
                         sink.complete();
                     })
                     .onError((Throwable error) -> {
@@ -146,8 +150,8 @@ public class AiCodeGeneratorFacade {
      * @param userMessage     用户提示词
      * @param codeGenTypeEnum 生成类型
      */
-    public Flux<String> generateAndSaveCodeStream(String userMessage, CodeGenTypeEnum codeGenTypeEnum,Long appId) {
-        AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId, codeGenTypeEnum);
+    public Flux<String> generateAndSaveCodeStream(AiCodeGeneratorService aiCodeGeneratorService,String userMessage, CodeGenTypeEnum codeGenTypeEnum,Long appId) {
+//        AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId, codeGenTypeEnum);
         if (codeGenTypeEnum == null) {
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "生成类型为空");
         }
@@ -162,7 +166,7 @@ public class AiCodeGeneratorFacade {
             }
             case VUE_PROJECT -> {
                 TokenStream tokenStream = aiCodeGeneratorService.generateVueProjectCodeStream(appId, userMessage);
-                yield processTokenStream(tokenStream);
+                yield processTokenStream(tokenStream,appId);
             }
             default -> {
                 String errorMessage = "不支持的生成类型：" + codeGenTypeEnum.getValue();
@@ -172,74 +176,74 @@ public class AiCodeGeneratorFacade {
     }
 
 
-    /**
-     * 生成 HTML 模式的代码并保存
-     *
-     * @param userMessage 用户提示词
-     * @return 保存的目录
-     */
-    private File generateAndSaveHtmlCode(String userMessage) {
-        HtmlCodeResult result = aiCodeGeneratorServiceDefault.generateHtmlCode(userMessage);
-        return CodeFileSaver.saveHtmlCodeResult(result);
-    }
+//    /**
+//     * 生成 HTML 模式的代码并保存
+//     *
+//     * @param userMessage 用户提示词
+//     * @return 保存的目录
+//     */
+//    private File generateAndSaveHtmlCode(String userMessage) {
+//        HtmlCodeResult result = aiCodeGeneratorServiceDefault.generateHtmlCode(userMessage);
+//        return CodeFileSaver.saveHtmlCodeResult(result);
+//    }
 
-    /**
-     * 生成多文件模式的代码并保存
-     *
-     * @param userMessage 用户提示词
-     * @return 保存的目录
-     */
-    private File generateAndSaveMultiFileCode(String userMessage) {
-        MultiFileCodeResult result = aiCodeGeneratorServiceDefault.generateMultiFileCode(userMessage);
-        return CodeFileSaver.saveMultiFileCodeResult(result);
-    }
+//    /**
+//     * 生成多文件模式的代码并保存
+//     *
+//     * @param userMessage 用户提示词
+//     * @return 保存的目录
+//     */
+//    private File generateAndSaveMultiFileCode(String userMessage) {
+//        MultiFileCodeResult result = aiCodeGeneratorServiceDefault.generateMultiFileCode(userMessage);
+//        return CodeFileSaver.saveMultiFileCodeResult(result);
+//    }
 
-    private Flux<String> generateAndSaveHtmlCodeStream(String userMessage){
-        Flux<String> htmlCodeStream = aiCodeGeneratorServiceDefault.generateHtmlCodeStream(userMessage);
-        // 当流式返回生成代码完成后，再保存代码
-        StringBuilder codeBuilder = new StringBuilder();
-        return htmlCodeStream
-                .doOnNext(codeBuilder::append)
-                .doOnComplete(() -> {
-                    try {
-                        String completeHtmlCode = codeBuilder.toString();
-                        //解析Html代码
-                        HtmlCodeResult htmlCodeResult = CodeParser.parseHtmlCode(completeHtmlCode);
-                        File file = CodeFileSaver.saveHtmlCodeResult(htmlCodeResult);
-                        log.info("保存的目录：{}", file.getAbsolutePath());
-                    }catch (Exception e){
-                        log.error("保存代码出错：{}", e.getMessage());
-                    }
-                });
-    }
-    /**
-     * 生成多文件模式的代码并保存（流式）
-     *
-     * @param userMessage 用户提示词
-     * @return 保存的目录
-     */
-    private Flux<String> generateAndSaveMultiFileCodeStream(String userMessage) {
-        Flux<String> result = aiCodeGeneratorServiceDefault.generateMultiFileCodeStream(userMessage);
-        // 当流式返回生成代码完成后，再保存代码
-        StringBuilder codeBuilder = new StringBuilder();
-        // 实时收集代码片段
-        return result
-                .doOnNext(chunk ->{
-                    codeBuilder.append(chunk);
-                    log.info("接收到代码片段：{}\n", chunk);
-                })
-                .doOnComplete(() -> {
-                    // 流式返回完成后保存代码
-                    try {
-                        String completeMultiFileCode = codeBuilder.toString();
-                        MultiFileCodeResult multiFileResult = CodeParser.parseMultiFileCode(completeMultiFileCode);
-                        // 保存代码到文件
-                        File savedDir = CodeFileSaver.saveMultiFileCodeResult(multiFileResult);
-                        log.info("保存成功，路径为：{}", savedDir.getAbsolutePath());
-                    } catch (Exception e) {
-                        log.error("保存失败: {}", e.getMessage());
-                    }
-                });
-    }
+//    private Flux<String> generateAndSaveHtmlCodeStream(String userMessage){
+//        Flux<String> htmlCodeStream = aiCodeGeneratorServiceDefault.generateHtmlCodeStream(userMessage);
+//        // 当流式返回生成代码完成后，再保存代码
+//        StringBuilder codeBuilder = new StringBuilder();
+//        return htmlCodeStream
+//                .doOnNext(codeBuilder::append)
+//                .doOnComplete(() -> {
+//                    try {
+//                        String completeHtmlCode = codeBuilder.toString();
+//                        //解析Html代码
+//                        HtmlCodeResult htmlCodeResult = CodeParser.parseHtmlCode(completeHtmlCode);
+//                        File file = CodeFileSaver.saveHtmlCodeResult(htmlCodeResult);
+//                        log.info("保存的目录：{}", file.getAbsolutePath());
+//                    }catch (Exception e){
+//                        log.error("保存代码出错：{}", e.getMessage());
+//                    }
+//                });
+//    }
+//    /**
+//     * 生成多文件模式的代码并保存（流式）
+//     *
+//     * @param userMessage 用户提示词
+//     * @return 保存的目录
+//     */
+//    private Flux<String> generateAndSaveMultiFileCodeStream(String userMessage) {
+//        Flux<String> result = aiCodeGeneratorServiceDefault.generateMultiFileCodeStream(userMessage);
+//        // 当流式返回生成代码完成后，再保存代码
+//        StringBuilder codeBuilder = new StringBuilder();
+//        // 实时收集代码片段
+//        return result
+//                .doOnNext(chunk ->{
+//                    codeBuilder.append(chunk);
+//                    log.info("接收到代码片段：{}\n", chunk);
+//                })
+//                .doOnComplete(() -> {
+//                    // 流式返回完成后保存代码
+//                    try {
+//                        String completeMultiFileCode = codeBuilder.toString();
+//                        MultiFileCodeResult multiFileResult = CodeParser.parseMultiFileCode(completeMultiFileCode);
+//                        // 保存代码到文件
+//                        File savedDir = CodeFileSaver.saveMultiFileCodeResult(multiFileResult);
+//                        log.info("保存成功，路径为：{}", savedDir.getAbsolutePath());
+//                    } catch (Exception e) {
+//                        log.error("保存失败: {}", e.getMessage());
+//                    }
+//                });
+//    }
 
 }

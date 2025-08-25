@@ -37,8 +37,6 @@ public class JsonMessageStreamHandler {
 
     private final View error;
 
-    @Resource
-    VueProjectBuilder vueProjectBuilder;
     public JsonMessageStreamHandler(View error) {
         this.error = error;
     }
@@ -66,9 +64,6 @@ public class JsonMessageStreamHandler {
                 .doOnComplete(() -> {
                     //将收集到的消息存储到数据库中
                     chatHistoryService.saveAiMessage(appId, chatHistoryStringBuilder.toString(), loginUser.getId());
-                    //异步构建项目
-                    String buildProjectPath = AppConstant.CODE_OUTPUT_ROOT_DIR +"/vue_project_" + appId ;
-                    vueProjectBuilder.buildProjectAsync(buildProjectPath);
                 })
                 .doOnError(error ->{
                     String errMessage = "AI回复失败" + error.getMessage();

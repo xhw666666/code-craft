@@ -7,6 +7,8 @@ import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
+import com.xue.aicode.config.aiServiceFactory.AICodeGenAppNameServiceFactory;
+import com.xue.aicode.config.aiServiceFactory.AiCodeGeneratorServiceFactory;
 import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.constant.UserConstant;
 import com.xue.aicode.core.AiCodeGeneratorFacade;
@@ -24,6 +26,7 @@ import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import com.xue.aicode.model.vo.AppVO;
 import com.xue.aicode.saver.CodeFileSaverTemplate;
 import com.xue.aicode.service.*;
+import com.xue.aicode.utils.SpringContextUtil;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
@@ -53,8 +56,7 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
     AiCodeGeneratorFacade aiCodeGeneratorFacade;
 
     @Resource
-    AiCodeGeneratorService aiCodeNameGeneratorService;
-
+    AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory;
     @Resource
     private ChatHistoryService chatHistoryService;
 
@@ -72,11 +74,8 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         ThrowUtils.throwIf(StrUtil.isBlank(appAddRequest.getInitPrompt()), ErrorCode.PARAMS_ERROR, "初始化提示词不能为空");
         User loginUser = userService.getLoginUser(request);
         App app = new App();
-        app.setCodeGenType(CodeGenTypeEnum.VUE_PROJECT.getValue());
         BeanUtil.copyProperties(appAddRequest, app);
         app.setUserId(loginUser.getId());
-        CodeGenTypeEnum codeGenTypeEnum = aiCodeGenTypeRoutingService.routeCodeGenType(app.getInitPrompt());
-        app.setCodeGenType(codeGenTypeEnum.getValue());
         boolean result = this.save(app);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
         log.info("应用创建成功！Id：{},类型：{}", app.getId(), app.getCodeGenType());
@@ -261,19 +260,19 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         if (!app.getUserId().equals(loginUser.getId())) {
             throw new BusinessException(ErrorCode.NO_AUTH_ERROR, "无权限访问该应用");
         }
-        // 4. 获取应用的代码生成类型
-        String codeGenTypeStr = app.getCodeGenType();
 
-        CodeGenTypeEnum codeGenTypeEnum = CodeGenTypeEnum.getCodeGenTypeEnumByValue(codeGenTypeStr);
-        if (codeGenTypeEnum == null) {
-            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "不支持的代码生成类型");
-        }
+        CodeGenTypeEnum codeGenTypeEnum = aiCodeGenTypeRoutingService.routeCodeGenType(app.getInitPrompt());
+        // 4. 设置模式
+        app.setCodeGenType(codeGenTypeEnum.getValue());
+        this.updateById(app);
         // 5. 如果应用名称为空，则异步生成应用名称
         if(StrUtil.isBlank(app.getAppName())){
             // 5.1 异步更新应用名称（在权限验证通过后执行）
             CompletableFuture.runAsync(() -> {
                 try {
-                    String appName = aiCodeNameGeneratorService.generateNameByPrompt(message);
+                    AiCodeGenAppNameService genAppNameService = SpringContextUtil.getBean(AiCodeGenAppNameService.class);
+                    String appName = genAppNameService.generateNameByPrompt(message);
+                    log.info("应用名称生成成功，appId: {}, appName: {}", appId, appName);
                     if (StrUtil.isNotBlank(appName)) {
                         App updateApp = new App();
                         updateApp.setId(appId);
@@ -287,9 +286,10 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         }
         //6. 保存用户消息到对话历史
         chatHistoryService.saveUserMessage(appId, message, loginUser.getId());
-
+        //整体链路使用 aiCodeGeneratorService
+        AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId, codeGenTypeEnum);
         // 7. 调用 AI 生成代码并收集完整响应
-        Flux<String> contentFlux = aiCodeGeneratorFacade.generateAndSaveCodeStream(message, codeGenTypeEnum, appId);
+        Flux<String> contentFlux = aiCodeGeneratorFacade.generateAndSaveCodeStream(aiCodeGeneratorService,message, codeGenTypeEnum, appId);
         // 8. 处理流数据
         return streamHandlerExecutor.doExecute(contentFlux, chatHistoryService, appId, loginUser, codeGenTypeEnum);
     }
@@ -354,7 +354,7 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
      *
      * @param appId  应用ID
      * @param appUrl 应用访问URL
-     */
+     **/
     @Override
     public void generateAppScreenshotAsync(Long appId, String appUrl) {
         // 使用虚拟线程异步执行

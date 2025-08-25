@@ -1,4 +1,4 @@
-package com.xue.aicode;
+package com.xue.aicode.AIService;
 
 import com.xue.aicode.core.AiCodeGeneratorFacade;
 import com.xue.aicode.core.CodeFileSaver;

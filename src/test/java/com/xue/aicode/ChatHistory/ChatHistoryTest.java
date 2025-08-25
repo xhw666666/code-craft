@@ -1,6 +1,5 @@
-package com.xue.aicode;
+package com.xue.aicode.ChatHistory;
 
-import com.mybatisflex.core.paginate.Page;
 import com.xue.aicode.entity.ChatHistory;
 import com.xue.aicode.model.dto.chat.ChatHistoryQueryRequest;
 import com.xue.aicode.model.enums.MessageTypeEnum;

@@ -1,4 +1,4 @@
-package com.xue.aicode.langgraph4j.workflow;
+package com.xue.aicode.langgraph4j.enums;
 
 import cn.hutool.core.util.ObjUtil;
 import lombok.Getter;

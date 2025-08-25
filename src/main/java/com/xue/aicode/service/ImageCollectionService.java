@@ -1,10 +1,7 @@
 package com.xue.aicode.service;
 
-import com.xue.aicode.langgraph4j.workflow.ImageResource;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
-
-import java.util.List;
 
 /**
  * 图片收集 AI 服务接口
@@ -17,5 +14,5 @@ public interface ImageCollectionService {
      * AI 会根据需求自主选择调用相应的工具
      */
     @SystemMessage(fromResource = "prompt/image-collection-system-prompt.txt")
-    List<ImageResource> collectImages(@UserMessage String userPrompt);
+    String collectImages(@UserMessage String userPrompt);
 }

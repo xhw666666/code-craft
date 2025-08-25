@@ -1,4 +1,4 @@
-package com.xue.aicode.config;
+package com.xue.aicode.config.redis;
 
 import dev.langchain4j.community.store.memory.chat.redis.RedisChatMemoryStore;
 import lombok.Data;

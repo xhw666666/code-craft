@@ -1,7 +1,10 @@
-package com.xue.aicode;
+package com.xue.aicode.AIService;
 
+import cn.hutool.core.util.RandomUtil;
+import com.xue.aicode.config.aiServiceFactory.AiCodeGeneratorServiceFactory;
 import com.xue.aicode.core.AiCodeGeneratorFacade;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
+import com.xue.aicode.service.AiCodeGeneratorService;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -21,6 +24,9 @@ import java.util.List;
 public class AICodeStreamTest {
     @Resource
     AiCodeGeneratorFacade aiCodeGeneratorFacade;
+
+    @Resource
+    AiCodeGeneratorServiceFactory codeGeneratorServiceFactory;
 //    @Test
 //    public void testGenerateAndSaveCodeStream() {
 //        Flux<String> codeStream  = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.MULTI_FILE);
@@ -33,15 +39,17 @@ public class AICodeStreamTest {
 //    }
     @Test
     public void testGenerateStreamMultiFile(){
-        Long appId = 1L;
-        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.MULTI_FILE,appId);
+        long appId = RandomUtil.randomLong();
+        AiCodeGeneratorService aiCodeGeneratorService = codeGeneratorServiceFactory.getAiCodeGeneratorService(appId, CodeGenTypeEnum.MULTI_FILE);
+        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream(aiCodeGeneratorService,"企业打卡网站", CodeGenTypeEnum.MULTI_FILE,appId);
         // 阻塞等待所有数据收集完成
         List<String> result = codeStream.collectList().block();
     }
     @Test
     public void testGenerateStreamFile(){
-        Long appId = 2L;
-        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream("企业打卡网站", CodeGenTypeEnum.HTML,appId);
+        long appId = RandomUtil.randomLong();
+        AiCodeGeneratorService aiCodeGeneratorService = codeGeneratorServiceFactory.getAiCodeGeneratorService(appId, CodeGenTypeEnum.MULTI_FILE);
+        Flux<String> codeStream = aiCodeGeneratorFacade.generateAndSaveCodeStream(aiCodeGeneratorService,"企业打卡网站", CodeGenTypeEnum.HTML,appId);
         // 阻塞等待所有数据收集完成
         List<String> result = codeStream.collectList().block();
     }

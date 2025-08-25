@@ -1,7 +1,7 @@
 package com.xue.aicode.langgraph4j;
 
 import com.xue.aicode.langgraph4j.node.*;
-import com.xue.aicode.langgraph4j.workflow.WorkflowContext;
+import com.xue.aicode.langgraph4j.model.WorkflowContext;
 import lombok.extern.slf4j.Slf4j;
 import org.bsc.langgraph4j.CompiledGraph;
 import org.bsc.langgraph4j.GraphRepresentation;

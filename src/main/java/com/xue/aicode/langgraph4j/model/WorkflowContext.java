@@ -1,4 +1,4 @@
-package com.xue.aicode.langgraph4j.workflow;
+package com.xue.aicode.langgraph4j.model;
 
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import lombok.AllArgsConstructor;
@@ -71,6 +71,18 @@ public class WorkflowContext implements Serializable {
      */
     private String errorMessage;
 
+    /**
+     * 图片资源字符串
+     */
+    /**
+     * 质量检查结果
+     */
+    private QualityResult qualityResult;
+
+    /**
+     * 当前的步数
+     */
+    private int countStep;
     @Serial
     private static final long serialVersionUID = 1L;
 

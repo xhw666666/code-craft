@@ -1,4 +1,4 @@
-package com.xue.aicode;
+package com.xue.aicode.AIService;
 
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import com.xue.aicode.service.AiCodeGenTypeRoutingService;

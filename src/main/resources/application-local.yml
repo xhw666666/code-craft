@@ -16,6 +16,38 @@ langchain4j:
       base-url: https://api.deepseek.com
       max-tokens: 8192
       max-retries: 3
+    reasoning-streaming-chat-model:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+      base-url: https://api.deepseek.com
+      max-tokens: 8192
+      max-retries: 3
+    chat-model-gen-app-name:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+      base-url: https://api.deepseek.com
+      max-tokens: 8192
+      max-retries: 3
+    routing-chat-model:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+      base-url: https://api.deepseek.com
+      max-tokens: 8192
+      max-retries: 3
+    gen-name-chat-model:
+      api-key: ${AI_DEEPSEEK_API_KEY}
+      model-name: deepseek-chat
+      log-requests: true
+      log-responses: true
+      base-url: https://api.deepseek.com
+      max-tokens: 8192
+      max-retries: 3
 spring:
   # redis
   data:

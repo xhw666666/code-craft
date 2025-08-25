@@ -1,7 +1,7 @@
-package com.xue.aicode;
+package com.xue.aicode.tool;
 
-import com.xue.aicode.langgraph4j.workflow.ImageCategoryEnum;
-import com.xue.aicode.langgraph4j.workflow.ImageResource;
+import com.xue.aicode.langgraph4j.enums.ImageCategoryEnum;
+import com.xue.aicode.langgraph4j.model.ImageResource;
 import com.xue.aicode.tools.UndrawIllustrationTool;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;

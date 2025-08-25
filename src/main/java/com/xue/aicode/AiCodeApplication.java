@@ -6,6 +6,7 @@ import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 import jakarta.annotation.PostConstruct;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 
 /**
@@ -19,15 +20,9 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
  */
 @EnableAspectJAutoProxy(exposeProxy = true)
 @SpringBootApplication(exclude = {RedisEmbeddingStoreAutoConfiguration.class})
+@EnableCaching
 public class AiCodeApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(AiCodeApplication.class, args);
-    }
-    @PostConstruct
-    public void debug() {
-        System.out.println("StreamingChatModel class loader: " + StreamingChatModel.class.getClassLoader());
-        System.out.println("OpenAiStreamingChatModel class loader: " + OpenAiStreamingChatModel.class.getClassLoader());
-        System.out.println("Is assignable: " + StreamingChatModel.class.isAssignableFrom(OpenAiStreamingChatModel.class));
-    }
-}
+    }}

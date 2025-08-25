@@ -1,5 +1,6 @@
-package com.xue.aicode.langgraph4j.workflow;
+package com.xue.aicode.langgraph4j.model;
 
+import com.xue.aicode.langgraph4j.enums.ImageCategoryEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

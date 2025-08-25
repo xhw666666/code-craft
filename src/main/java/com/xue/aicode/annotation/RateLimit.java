@@ -1,5 +1,7 @@
 package com.xue.aicode.annotation;
 
+import com.xue.aicode.config.ratelimit.RateLimitType;
+
 import java.lang.annotation.*;
 import java.util.concurrent.TimeUnit;
 
@@ -36,4 +38,9 @@ public @interface RateLimit {
      * 限流提示信息
      */
     String message() default "请求过于频繁，请稍后再试";
+
+    /**
+     * 限流类型
+     */
+    RateLimitType limitType() default RateLimitType.USER;
 }
