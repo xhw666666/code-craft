@@ -1,27 +1,29 @@
 langchain4j:
   open-ai:
     chat-model:
-      api-key: ${AI_DEEPSEEK_API_KEY}
-      model-name: deepseek-chat
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      model-name: qwen3-coder-flash
       log-requests: true
       log-responses: true
-      base-url: https://api.deepseek.com
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
       max-tokens: 8192
       max-retries: 3
     streaming-chat-model:
-      api-key: ${AI_DEEPSEEK_API_KEY}
-      model-name: deepseek-chat
+      api-key: ${AI_DASHSCOPE_API_KEY}
+      model-name: qwen3-coder-flash
       log-requests: true
       log-responses: true
-      base-url: https://api.deepseek.com
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
       max-tokens: 8192
       max-retries: 3
     reasoning-streaming-chat-model:
-      api-key: ${AI_DEEPSEEK_API_KEY}
-      model-name: deepseek-chat
+      api-key: ${AI_DASHSCOPE_API_KEY}
+#      model-name: deepseek-chat
+      model-name: qwen3-coder-flash
       log-requests: true
       log-responses: true
-      base-url: https://api.deepseek.com
+#      base-url: https://api.deepseek.com
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
       max-tokens: 8192
       max-retries: 3
     routing-chat-model:

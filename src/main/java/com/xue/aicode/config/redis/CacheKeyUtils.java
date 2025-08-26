@@ -24,4 +24,20 @@ public class CacheKeyUtils {
         String jsonStr = JSONUtil.toJsonStr(obj);
         return DigestUtil.md5Hex(jsonStr);
     }
+
+    /**
+     * 为BaseResponse类型的方法生成安全的缓存key
+     *
+     * @param obj 要生成key的对象
+     * @return 安全的缓存key
+     */
+    public static String generateSafeKey(Object obj) {
+        if (obj == null) {
+            return "safe_null";
+        }
+        // 使用更简单的键生成策略，避免复杂的JSON序列化
+        String className = obj.getClass().getSimpleName();
+        String hashCode = String.valueOf(obj.hashCode());
+        return "safe_" + className + "_" + hashCode;
+    }
 }

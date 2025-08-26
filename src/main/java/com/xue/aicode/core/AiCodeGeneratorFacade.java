@@ -18,8 +18,8 @@ import com.xue.aicode.service.AiCodeGeneratorService;
 import dev.langchain4j.agent.tool.ToolExecutionRequest;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.chat.response.PartialThinking;
-import dev.langchain4j.service.TokenStream;
 import dev.langchain4j.service.tool.BeforeToolExecution;
+import dev.langchain4j.service.TokenStream;
 import dev.langchain4j.service.tool.ToolExecution;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
@@ -74,40 +74,53 @@ public class AiCodeGeneratorFacade {
      */
     private Flux<String> processTokenStream(TokenStream tokenStream,Long appId) {
         return Flux.create(sink -> {
+            // 添加时间戳用于调试
+            String startTime = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
+            log.info("🚀 [{}] 开始处理 TokenStream", startTime);
+            
             tokenStream.onPartialResponse((String partialResponse) -> {
+                        String timestamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
                         AiResponseMessage aiResponseMessage = new AiResponseMessage(partialResponse);
-                        log.info("Ai response: {}", aiResponseMessage.getData());
+                        log.info("📝 [{}] Ai response: {}", timestamp, aiResponseMessage.getData().substring(0, Math.min(50, aiResponseMessage.getData().length())));
                         sink.next(JSONUtil.toJsonStr(aiResponseMessage));
                     })
                     .onPartialThinking((PartialThinking thinking) -> {
+                        String timestamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
                         AiResponseMessage aiResponseMessage = new AiResponseMessage(thinking.text());
-                        log.info("Ai thinking response: {}", aiResponseMessage.getData());
+                        log.info("💭 [{}] Ai thinking response: {}", timestamp, aiResponseMessage.getData().substring(0, Math.min(50, aiResponseMessage.getData().length())));
                         sink.next(JSONUtil.toJsonStr(aiResponseMessage));
                     })
                     .beforeToolExecution((BeforeToolExecution beforeToolExecution) -> {
+                        String timestamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
                         ToolExecutionRequest toolExecutionRequest = beforeToolExecution.request();
                         ToolRequestMessage toolRequestMessage = new ToolRequestMessage(toolExecutionRequest);
-                        log.info("Ai tool request: toolName:{},arguments:{},", toolRequestMessage.getName(), toolRequestMessage.getArguments());
+                        log.info("🔧 [{}] 工具调用开始 - toolName:{},arguments:{},", timestamp, toolRequestMessage.getName(), toolRequestMessage.getArguments());
+                        // 立即发送工具调用信息，不等待工具执行
                         sink.next(JSONUtil.toJsonStr(toolRequestMessage));
+                        log.info("🔧 [{}] 工具调用信息已发送到前端", timestamp);
                     })
 //                    .onPartialToolExecutionRequest((index, toolExecutionRequest) -> {
 //                        ToolRequestMessage toolRequestMessage = new ToolRequestMessage(toolExecutionRequest);
 //                        sink.next(JSONUtil.toJsonStr(toolRequestMessage));
 //                    })
                     .onToolExecuted((ToolExecution toolExecution) -> {
+                        String timestamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
                         ToolExecutedMessage toolExecutedMessage = new ToolExecutedMessage(toolExecution);
                         //Tool Execution details
-                        log.info("Tool Execution details: name:{},arguments:{},result:{}",toolExecutedMessage.getName(),toolExecutedMessage.getArguments(), toolExecutedMessage.getResult());
+                        log.info("✅ [{}] 工具执行完成 - name:{},arguments:{},result:{}", timestamp, toolExecutedMessage.getName(), toolExecutedMessage.getArguments(), toolExecutedMessage.getResult());
                         sink.next(JSONUtil.toJsonStr(toolExecutedMessage));
                     })
                     .onCompleteResponse((ChatResponse response) -> {
+                        String timestamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
+                        log.info("🏁 [{}] TokenStream 完成", timestamp);
                         String buildProjectPath = AppConstant.CODE_OUTPUT_ROOT_DIR +"/vue_project_" + appId ;
                         //异步构建项目
                         vueProjectBuilder.buildProjectAsync(buildProjectPath);
                         sink.complete();
                     })
                     .onError((Throwable error) -> {
-                        error.printStackTrace();
+                        String timestamp = java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
+                        log.error("❌ [{}] TokenStream 错误", timestamp, error);
                         sink.error(error);
                     })
                     .start();

@@ -19,6 +19,9 @@ import com.xue.aicode.exception.ThrowUtils;
 import com.xue.aicode.model.dto.app.*;
 import com.xue.aicode.model.vo.AppVO;
 import com.xue.aicode.service.*;
+import com.xue.aicode.core.JsonMessageStreamHandler;
+import com.xue.aicode.utils.SpringContextUtil;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -57,6 +60,7 @@ public class AppController {
     private UserService userService;
     @Resource
     private ProjectDownloadService projectDownloadService;
+
 
     /**
      * 创建应用
@@ -149,7 +153,7 @@ public class AppController {
     @PostMapping("/good/list/page/vo")
     @Cacheable(
             value = "good_app_page",
-            key = "T(com.xue.aicode.config.redis.CacheKeyUtils).generateKey(#appQueryRequest)",
+            key = "T(com.xue.aicode.config.redis.CacheKeyUtils).generateSafeKey(#appQueryRequest)",
             condition = "#appQueryRequest.pageNum <= 10"
     )
     public BaseResponse<Page<AppVO>> listFeaturedAppByPage(@RequestBody AppQueryRequest appQueryRequest) {
@@ -256,6 +260,54 @@ public class AppController {
                         .data("")
                         .build()));
     }
+
+    @Operation(summary = "停止生成", description = "停止正在进行的代码生成")
+    @PostMapping("/chat/stop/gen")
+    public BaseResponse<String> stopCodeGeneration(@RequestParam Long appId, HttpServletRequest request) {
+        //1.参数校验
+        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR, "应用ID无效");
+
+        //2.获取当前登录用户
+        User loginUser = userService.getLoginUser(request);
+
+        //3.调用服务停止生成
+        boolean stopped = appService.stopCodeGeneration(appId, loginUser);
+
+        if (stopped) {
+            return ResultUtils.success("生成已停止");
+        } else {
+            return (BaseResponse<String>) ResultUtils.error(ErrorCode.OPERATION_ERROR, "没有正在进行的生成任务");
+        }
+    }
+
+    @Operation(summary = "测试工具调用实时性", description = "测试工具调用信息是否能够实时返回")
+    @GetMapping(value = "/chat/test/tool-call", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<ServerSentEvent<String>> testToolCallRealTime(HttpServletRequest request) {
+        //1.获取当前登录用户
+        User loginUser = userService.getLoginUser(request);
+        
+        //2.获取JsonMessageStreamHandler实例
+        JsonMessageStreamHandler jsonMessageStreamHandler = SpringContextUtil.getBean(JsonMessageStreamHandler.class);
+        
+        //3.调用测试方法
+        Flux<String> testFlux = jsonMessageStreamHandler.testToolCallRealTime();
+        
+        return testFlux
+                .map(chunk -> {
+                    // 将内容包装成JSON对象
+                    Map<String, String> wrapper = Map.of("d", chunk);
+                    String jsonData = JSONUtil.toJsonStr(wrapper);
+                    return ServerSentEvent.<String>builder()
+                            .data(jsonData)
+                            .build();
+                })
+                .concatWith(Flux.just(ServerSentEvent.<String>builder()
+                        .event("done")
+                        .data("")
+                        .build()));
+    }
+
+
 
     /**
      * 应用部署

@@ -11,8 +11,8 @@
               </div>
             </div>
             <div class="brand-info">
-              <h1 class="site-title">应用生成</h1>
-              <p class="site-subtitle">AI驱动的应用开发平台</p>
+              <h1 class="site-title">NeonForge</h1>
+              <p class="site-subtitle">Forge Your AI Dreams</p>
             </div>
           </div>
         </RouterLink>
@@ -21,30 +21,30 @@
       <!-- 中间：导航菜单 -->
       <div class="header-center">
         <div class="nav-menu-container">
-          <a-menu
-            v-model:selectedKeys="selectedKeys"
-            mode="horizontal"
-            class="nav-menu"
+          <a-button
+            class="nav-btn"
+            :type="selectedKeys.includes('/') ? 'primary' : 'default'"
+            @click="() => handleMenuClick({ key: '/' } as any)"
           >
-            <a-menu-item key="/" @click="() => handleMenuClick({ key: '/' } as any)">
-              <HomeOutlined />
-              主页
-            </a-menu-item>
-            <a-menu-item 
-              v-if="loginUserStore.loginUser.userRole === 'admin'"
-              key="/admin/userManage" 
-              @click="() => handleMenuClick({ key: '/admin/userManage' } as any)"
-            >
-              用户管理
-            </a-menu-item>
-            <a-menu-item 
-              v-if="loginUserStore.loginUser.userRole === 'admin'"
-              key="/admin/appManage" 
-              @click="() => handleMenuClick({ key: '/admin/appManage' } as any)"
-            >
-              应用管理
-            </a-menu-item>
-          </a-menu>
+            <HomeOutlined />
+            主页
+          </a-button>
+          <a-button 
+            v-if="isUserLoggedIn && loginUserStore.loginUser.userRole === 'admin'"
+            class="nav-btn"
+            :type="selectedKeys.includes('/admin/userManage') ? 'primary' : 'default'"
+            @click="() => handleMenuClick({ key: '/admin/userManage' } as any)"
+          >
+            用户管理
+          </a-button>
+          <a-button 
+            v-if="isUserLoggedIn && loginUserStore.loginUser.userRole === 'admin'"
+            class="nav-btn"
+            :type="selectedKeys.includes('/admin/appManage') ? 'primary' : 'default'"
+            @click="() => handleMenuClick({ key: '/admin/appManage' } as any)"
+          >
+            应用管理
+          </a-button>
         </div>
       </div>
 
@@ -56,12 +56,12 @@
               <div class="user-profile">
                 <a-avatar 
                   :src="loginUserStore.loginUser.userAvatar" 
-                  :size="28"
+                  :size="24"
                   class="user-avatar"
                 >
                   {{ getUserInitial() }}
                 </a-avatar>
-                <span class="user-name">{{ loginUserStore.loginUser.userName }}</span>
+                <span class="user-name">{{ getDisplayUserName() }}</span>
                 <DownOutlined class="dropdown-arrow" />
               </div>
               <template #overlay>
@@ -124,7 +124,12 @@ onMounted(async () => {
   try {
     await loginUserStore.fetchLoginUser()
   } catch (error) {
-    console.log('用户未登录或获取用户信息失败')
+    // 确保用户状态为未登录
+    loginUserStore.setLoginUser({
+      userName: '未登录',
+      id: undefined,
+      userAccount: undefined
+    })
   }
 })
 
@@ -145,154 +150,150 @@ const handleMenuClick = (e: { key: string }) => {
 
 // 退出登录
 const doLogout = async () => {
-  const res = await userLogout()
-  if (res.data.code === 0) {
-    loginUserStore.setLoginUser({
-      userName: '未登录',
-    })
-    message.success('退出登录成功')
-    await router.push('/user/login')
-  } else {
-    message.error('退出登录失败，' + res.data.message)
+  try {
+    const res = await userLogout()
+    if (res.data.code === 0) {
+      // 使用新的clearUser方法清除用户状态
+      loginUserStore.clearUser()
+      message.success('退出登录成功')
+      await router.push('/user/login')
+    } else {
+      message.error('退出登录失败，' + res.data.message)
+    }
+  } catch (error) {
+    console.error('退出登录异常:', error)
+    message.error('退出登录失败，请重试')
+    // 即使API调用失败，也清除本地用户状态
+    loginUserStore.clearUser()
   }
 }
-
-// 获取用户初始字母
-const getUserInitial = () => {
-  if (loginUserStore.loginUser.userName && loginUserStore.loginUser.userName !== '未登录') {
-    return loginUserStore.loginUser.userName.charAt(0).toUpperCase();
-  }
-  return 'U'; // 默认值
-};
 
 // 判断用户是否已登录
 const isUserLoggedIn = computed(() => {
   const user = loginUserStore.loginUser;
-  console.log('用户状态:', user); // 调试信息
-  return user && user.id && user.userName && user.userName !== '未登录';
+  
+  // 简化判断逻辑：只要有用户ID且不为0，就认为已登录
+  const isLoggedIn = user && user.id && user.id > 0;
+  return isLoggedIn;
 });
+
+// 获取用户初始字母
+const getUserInitial = () => {
+  const userName = loginUserStore.loginUser.userName;
+  if (userName && 
+      userName !== '未登录' && 
+      userName !== '无名' && 
+      userName.trim() !== '') {
+    return userName.charAt(0).toUpperCase();
+  }
+  return 'U'; // 默认值
+};
+
+// 获取显示的用户名
+const getDisplayUserName = () => {
+  const user = loginUserStore.loginUser;
+  
+  // 如果用户未登录或信息不完整
+  if (!user || !user.id || user.id <= 0) {
+    return '未登录';
+  }
+  
+  // 返回用户名，如果没有用户名则返回账号
+  return user.userName || user.userAccount || '用户';
+};
 </script>
 
 <style scoped>
 .header {
-  background: var(--bg-glass);
-  backdrop-filter: blur(30px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: var(--shadow-lg);
-  position: sticky;
-  top: 0;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-neon);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+  position: relative;
   z-index: 1000;
-  transition: all var(--transition-normal);
-  overflow: hidden;
+  height: 72px;
+  display: flex;
+  align-items: center;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.05), transparent);
+  animation: headerGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes headerGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
 }
 
 .header-container {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 var(--spacing-lg);
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  gap: var(--spacing-lg);
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
   position: relative;
-  border: none;
-  outline: none;
+  z-index: 2;
 }
 
-/* 确保没有多余的边框和线条 */
-.header :deep(.ant-layout-header) {
-  border: none !important;
-  border-bottom: none !important;
-  outline: none !important;
-  background: transparent !important;
-}
-
-.header :deep(.ant-menu) {
-  border: none !important;
-  border-bottom: none !important;
-  outline: none !important;
-  background: transparent !important;
-}
-
-.header :deep(.ant-menu-horizontal) {
-  border: none !important;
-  border-bottom: none !important;
-  outline: none !important;
-  background: transparent !important;
-}
-
-/* 全局清除所有可能的边框 */
-.header :deep(*) {
-  border-bottom: none !important;
-}
-
-.header :deep(.ant-menu-item),
-.header :deep(.ant-menu-submenu),
-.header :deep(.ant-menu-submenu-title) {
-  border: none !important;
-  border-bottom: none !important;
-  outline: none !important;
-}
-
-/* 确保没有默认的Ant Design边框 */
-.header :deep(.ant-menu-horizontal > .ant-menu-item::after),
-.header :deep(.ant-menu-horizontal > .ant-menu-submenu::after) {
-  display: none !important;
-  border: none !important;
-}
-
-.header :deep(.ant-menu-horizontal > .ant-menu-item:hover::after),
-.header :deep(.ant-menu-horizontal > .ant-menu-submenu:hover::after) {
-  display: none !important;
-  border: none !important;
-}
-
-.header :deep(.ant-menu-horizontal > .ant-menu-item-selected::after),
-.header :deep(.ant-menu-horizontal > .ant-menu-submenu-selected::after) {
-  display: none !important;
-  border: none !important;
-}
-
-/* 左侧Logo区域 */
+/* Logo区域 */
 .header-left {
+  display: flex;
+  align-items: center;
   flex-shrink: 0;
-  min-width: 200px;
 }
 
 .logo-link {
   text-decoration: none;
-  color: inherit;
+  display: flex;
+  align-items: center;
   transition: all var(--transition-normal);
+  height: 100%;
+  padding: 8px 0;
 }
 
 .logo-link:hover {
-  transform: translateY(-2px);
+  transform: scale(1.02);
 }
 
 .logo-container {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: 12px;
+  height: 100%;
 }
 
 .logo-icon {
-  position: relative;
   width: 44px;
   height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
 .logo-inner {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-glow);
-  transition: all var(--transition-normal);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+  animation: logoPulse 2s ease-in-out infinite;
   position: relative;
   overflow: hidden;
 }
@@ -300,368 +301,350 @@ const isUserLoggedIn = computed(() => {
 .logo-inner::before {
   content: '';
   position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transform: rotate(45deg);
-  animation: logoShine 4s ease-in-out infinite;
+  animation: logoShine 3s ease-in-out infinite;
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes logoShine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
 }
 
 .logo-text {
-  color: white;
+  color: var(--bg-dark);
   font-weight: 700;
-  font-size: var(--text-lg);
-  letter-spacing: -0.5px;
+  font-size: 18px;
+  font-family: var(--font-mono);
   z-index: 1;
+  position: relative;
+  line-height: 1;
 }
 
 .brand-info {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-xs);
-  min-width: 0;
+  gap: 2px;
+  justify-content: center;
+  height: 100%;
 }
 
 .site-title {
+  font-size: 18px;
+  font-weight: 600;
   margin: 0;
-  font-size: var(--text-xl);
-  font-weight: 700;
   color: var(--text-primary);
-  line-height: var(--leading-tight);
-  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  line-height: 1.2;
 }
 
 .site-subtitle {
+  font-size: 12px;
   margin: 0;
-  font-size: var(--text-sm);
   color: var(--text-secondary);
   font-weight: 400;
-  line-height: var(--leading-tight);
-  white-space: nowrap;
+  line-height: 1.2;
 }
 
-/* 中间导航菜单 */
+/* 导航菜单 */
 .header-center {
-  flex: 1;
   display: flex;
-  justify-content: center;
   align-items: center;
-  min-width: 0;
-  position: relative;
+  justify-content: center;
+  flex: 1;
+  max-width: 500px;
 }
 
 .nav-menu-container {
-  width: 100%;
-  max-width: 600px;
   display: flex;
+  align-items: center;
   justify-content: center;
-  position: relative;
+  gap: 12px;
+  width: 100%;
 }
 
-.nav-menu {
-  background: transparent;
-  border: none;
+.nav-btn {
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 18px;
   font-weight: 500;
-  line-height: 72px;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  position: relative;
-}
-
-.nav-menu :deep(.ant-menu-horizontal) {
-  border-bottom: none !important;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  justify-content: center;
-  position: relative;
-}
-
-.nav-menu :deep(.ant-menu) {
-  border-bottom: none !important;
-  background: transparent;
-  position: relative;
-}
-
-.nav-menu :deep(.ant-menu-root) {
-  border-bottom: none !important;
-  background: transparent;
-  position: relative;
-}
-
-.nav-menu :deep(.ant-menu-item) {
-  margin: 0 var(--spacing-sm);
-  padding: 0 var(--spacing-lg);
-  height: 40px;
-  line-height: 40px;
-  border-radius: var(--radius-full);
+  font-size: 14px;
   transition: all var(--transition-normal);
   position: relative;
   overflow: hidden;
-  color: var(--text-secondary);
-  font-weight: 500;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 80px;
-  white-space: nowrap;
-  font-size: var(--text-sm);
-  border-bottom: none !important;
-  border: none !important;
+  gap: 6px;
+  border: 1px solid var(--border-neon);
+  background: rgba(10, 10, 10, 0.8);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
 }
 
-.nav-menu :deep(.ant-menu-item::before) {
+.nav-btn::before {
   content: '';
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-  z-index: -1;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
 }
 
-.nav-menu :deep(.ant-menu-item:hover::before),
-.nav-menu :deep(.ant-menu-item-selected::before) {
-  opacity: 1;
+.nav-btn:hover::before {
+  left: 100%;
 }
 
-.nav-menu :deep(.ant-menu-item:hover),
-.nav-menu :deep(.ant-menu-item-selected) {
-  color: white !important;
+.nav-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-  border-bottom: none !important;
-  border: none !important;
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 10px var(--neon-cyan);
 }
 
-.nav-menu :deep(.ant-menu-item::after) {
-  display: none !important;
+/* 主要按钮样式（选中状态） */
+.nav-btn.ant-btn-primary {
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+  border-color: var(--neon-blue);
+  color: var(--bg-dark);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
 }
 
-.nav-menu :deep(.ant-menu-item .anticon) {
-  margin-right: var(--spacing-sm);
-  font-size: var(--text-lg);
+.nav-btn.ant-btn-primary:hover {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+  color: var(--bg-dark);
 }
 
-/* 右侧用户区域 */
+/* 默认按钮样式（未选中状态） */
+.nav-btn.ant-btn-default {
+  background: rgba(10, 10, 10, 0.8);
+  border-color: var(--border-neon);
+  color: var(--text-secondary);
+}
+
+.nav-btn.ant-btn-default:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+/* 图标样式 */
+.nav-btn .anticon {
+  font-size: 14px;
+  transition: all var(--transition-fast);
+}
+
+.nav-btn:hover .anticon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 5px var(--neon-cyan));
+}
+
+/* 用户操作区域 */
 .header-right {
-  flex-shrink: 0;
-  min-width: 200px;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .user-actions {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: 12px;
 }
 
+.user-not-logged {
+  display: flex;
+  gap: 8px;
+}
+
+.login-btn {
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+  border: none;
+  border-radius: 20px;
+  height: 36px;
+  padding: 0 20px;
+  color: var(--bg-dark);
+  font-weight: 500;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+}
+
+.register-btn {
+  background: transparent;
+  border: 1px solid var(--border-neon);
+  border-radius: 20px;
+  height: 36px;
+  padding: 0 20px;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 已登录用户样式 */
 .user-logged-in {
   display: flex;
   align-items: center;
 }
 
 .user-profile {
-  display: flex !important;
-  align-items: center !important;
-  gap: var(--spacing-sm) !important;
-  padding: var(--spacing-sm) var(--spacing-md) !important;
-  border-radius: var(--radius-full) !important;
-  background: var(--bg-glass) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  cursor: pointer !important;
-  transition: all var(--transition-normal) !important;
-  min-width: 0 !important;
-  height: 40px !important;
-  backdrop-filter: blur(20px) !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid var(--border-neon);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  height: 36px;
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.user-profile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  transition: left var(--transition-slow);
+}
+
+.user-profile:hover::before {
+  left: 100%;
 }
 
 .user-profile:hover {
-  background: rgba(255, 255, 255, 0.95) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-2px);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
 }
 
 .user-avatar {
-  border: 2px solid var(--primary-color) !important;
-  box-shadow: var(--shadow-sm) !important;
-  flex-shrink: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-weight: 600 !important;
-  color: white !important;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
-  width: 32px !important;
-  height: 32px !important;
-  font-size: var(--text-sm) !important;
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+  flex-shrink: 0;
 }
 
 .user-name {
-  font-weight: 500;
   color: var(--text-primary);
-  font-size: var(--text-sm);
+  font-weight: 500;
+  font-size: 14px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
 }
 
 .dropdown-arrow {
   color: var(--text-secondary);
-  font-size: var(--text-xs);
+  font-size: 12px;
   transition: transform var(--transition-fast);
   flex-shrink: 0;
 }
 
 .user-profile:hover .dropdown-arrow {
   transform: rotate(180deg);
+  color: var(--neon-blue);
 }
 
+/* 下拉菜单样式 */
 .user-dropdown {
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  border: 1px solid var(--border-light);
-  padding: var(--spacing-sm) 0;
-  background: var(--bg-glass);
+  background: var(--bg-elevated);
   backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  padding: 8px;
 }
 
 .dropdown-item {
-  padding: var(--spacing-sm) var(--spacing-lg);
-  margin: 0 var(--spacing-sm);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
+  margin: 2px 0;
+  color: var(--text-primary);
   transition: all var(--transition-fast);
-  font-size: var(--text-sm);
 }
 
 .dropdown-item:hover {
-  background: rgba(30, 64, 175, 0.1);
-  transform: translateX(4px);
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neon-blue);
 }
 
 .dropdown-item.logout {
-  color: var(--error-color);
+  color: var(--neon-pink);
 }
 
 .dropdown-item.logout:hover {
-  background: rgba(220, 38, 38, 0.1);
-}
-
-.user-not-logged {
-  display: flex;
-  gap: var(--spacing-sm);
-}
-
-.login-btn {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%) !important;
-  border: none !important;
-  border-radius: var(--radius-full) !important;
-  height: 40px !important;
-  padding: 0 var(--spacing-lg) !important;
-  font-weight: 500 !important;
-  font-size: var(--text-sm) !important;
-  box-shadow: var(--shadow-sm) !important;
-  transition: all var(--transition-normal) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: var(--spacing-sm) !important;
-  color: white !important;
-}
-
-.login-btn:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: var(--shadow-lg) !important;
-  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-dark) 100%) !important;
-}
-
-.register-btn {
-  border: 2px solid var(--primary-color) !important;
-  color: var(--primary-color) !important;
-  background: transparent !important;
-  border-radius: var(--radius-full) !important;
-  height: 40px !important;
-  padding: 0 var(--spacing-lg) !important;
-  font-weight: 500 !important;
-  font-size: var(--text-sm) !important;
-  transition: all var(--transition-normal) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: var(--spacing-sm) !important;
-}
-
-.register-btn:hover {
-  background: var(--primary-color) !important;
-  color: white !important;
-  transform: translateY(-2px) !important;
-  box-shadow: var(--shadow-lg) !important;
-}
-
-/* 动画 */
-@keyframes logoShine {
-  0%, 100% {
-    transform: rotate(45deg) translateX(-100%);
-  }
-  50% {
-    transform: rotate(45deg) translateX(100%);
-  }
+  background: rgba(255, 0, 255, 0.1);
+  color: var(--neon-pink);
 }
 
 /* 响应式设计 */
-@media (max-width: 1200px) {
+@media (max-width: 768px) {
   .header-container {
-    padding: 0 var(--spacing-md);
-    gap: var(--spacing-md);
-  }
-  
-  .header-left {
-    min-width: 180px;
-  }
-  
-  .header-right {
-    min-width: 180px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .header-container {
-    padding: 0 var(--spacing-sm);
-    gap: var(--spacing-sm);
+    padding: 0 16px;
   }
   
   .site-subtitle {
     display: none;
   }
   
-  .nav-menu :deep(.ant-menu-item) {
-    margin: 0 2px;
-    padding: 0 var(--spacing-sm);
-    min-width: 60px;
-    font-size: var(--text-xs);
+  .nav-menu-container {
+    gap: 8px;
   }
   
-  .header-left {
-    min-width: 160px;
+  .nav-btn {
+    padding: 0 12px;
+    font-size: 12px;
+    height: 32px;
+    border-radius: 16px;
   }
   
-  .header-right {
-    min-width: 160px;
+  .nav-btn .anticon {
+    font-size: 12px;
   }
-}
-
-@media (max-width: 768px) {
-  .header-container {
-    height: 64px;
-    padding: 0 var(--spacing-sm);
-    gap: var(--spacing-sm);
+  
+  .user-actions {
+    gap: 8px;
+  }
+  
+  .login-btn,
+  .register-btn {
+    padding: 0 16px;
+    font-size: 14px;
   }
   
   .logo-icon {
@@ -670,96 +653,32 @@ const isUserLoggedIn = computed(() => {
   }
   
   .logo-text {
-    font-size: var(--text-sm);
+    font-size: 16px;
   }
   
   .site-title {
-    font-size: var(--text-lg);
-  }
-  
-  /* 移除导航菜单的隐藏，改为调整样式 */
-  .header-center {
-    display: flex;
-    min-width: 120px;
-  }
-  
-  .nav-menu-container {
-    max-width: 200px;
-  }
-  
-  .nav-menu :deep(.ant-menu-item) {
-    margin: 0 1px;
-    padding: 0 var(--spacing-sm);
-    min-width: 50px;
-    font-size: var(--text-xs);
-    height: 36px;
-    line-height: 36px;
-  }
-  
-  .user-name {
-    display: none;
-  }
-  
-  .register-btn {
-    display: none;
-  }
-  
-  .header-left {
-    min-width: 120px;
-  }
-  
-  .header-right {
-    min-width: 120px;
-  }
-  
-  .user-profile {
-    padding: var(--spacing-xs) var(--spacing-sm);
-    gap: var(--spacing-xs);
-  }
-  
-  .user-avatar {
-    width: 28px;
-    height: 28px;
-    font-size: var(--text-xs);
-  }
-  
-  .login-btn {
-    height: 36px;
-    padding: 0 var(--spacing-md);
-    font-size: var(--text-xs);
+    font-size: 16px;
   }
 }
 
 @media (max-width: 480px) {
-  .header-container {
-    padding: 0 var(--spacing-xs);
-    gap: var(--spacing-xs);
-    height: 56px;
+  .header {
+    height: 64px;
   }
   
-  .header-left {
-    min-width: 100px;
+  .nav-menu-container {
+    gap: 6px;
   }
   
-  .header-right {
-    min-width: 100px;
+  .nav-btn {
+    padding: 0 8px;
+    font-size: 11px;
+    height: 28px;
+    border-radius: 14px;
   }
   
-  .header-center {
-    min-width: 80px;
-  }
-  
-  .nav-menu :deep(.ant-menu-item) {
-    margin: 0;
-    padding: 0 var(--spacing-xs);
-    min-width: 40px;
-    font-size: var(--text-xs);
-    height: 32px;
-    line-height: 32px;
-  }
-  
-  .site-title {
-    font-size: var(--text-base);
+  .nav-btn .anticon {
+    font-size: 11px;
   }
   
   .logo-icon {
@@ -768,26 +687,18 @@ const isUserLoggedIn = computed(() => {
   }
   
   .logo-text {
-    font-size: var(--text-xs);
+    font-size: 14px;
   }
   
-  .user-avatar {
-    width: 24px;
-    height: 24px;
-    font-size: var(--text-xs);
+  .site-title {
+    font-size: 14px;
   }
   
-  .login-btn {
+  .login-btn,
+  .register-btn {
     height: 32px;
-    padding: 0 var(--spacing-sm);
-    font-size: var(--text-xs);
+    padding: 0 12px;
+    font-size: 12px;
   }
-}
-
-/* 滚动时的样式变化 */
-.header.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(40px);
-  box-shadow: var(--shadow-xl);
 }
 </style>

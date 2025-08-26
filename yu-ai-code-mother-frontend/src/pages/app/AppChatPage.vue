@@ -119,6 +119,7 @@
                   :maxlength="1000"
                   @keydown.enter.prevent="sendMessage"
                   :disabled="isGenerating || !isOwner"
+                  class="message-input"
               />
             </a-tooltip>
             <a-textarea
@@ -129,17 +130,32 @@
                 :maxlength="1000"
                 @keydown.enter.prevent="sendMessage"
                 :disabled="isGenerating"
+                class="message-input"
             />
             <div class="input-actions">
               <a-button
+                  v-if="isGenerating"
+                  type="default"
+                  danger
+                  @click="stopGeneration"
+                  class="stop-btn"
+              >
+                <template #icon>
+                  <StopOutlined />
+                </template>
+                停止生成
+              </a-button>
+              <a-button
+                  v-else
                   type="primary"
                   @click="sendMessage"
-                  :loading="isGenerating"
                   :disabled="!isOwner"
+                  class="send-btn"
               >
                 <template #icon>
                   <SendOutlined />
                 </template>
+                发送
               </a-button>
             </div>
           </div>
@@ -237,6 +253,7 @@ import {
   InfoCircleOutlined,
   DownloadOutlined,
   EditOutlined,
+  StopOutlined,
 } from '@ant-design/icons-vue'
 
 const route = useRoute()
@@ -258,6 +275,7 @@ interface Message {
 const messages = ref<Message[]>([])
 const userInput = ref('')
 const isGenerating = ref(false)
+
 const messagesContainer = ref<HTMLElement>()
 
 // 对话历史相关
@@ -477,6 +495,7 @@ const sendMessage = async () => {
 
 // 生成代码 - 使用 EventSource 处理流式响应
 const generateCode = async (userMessage: string, aiMessageIndex: number) => {
+  
   let eventSource: EventSource | null = null
   let streamCompleted = false
 
@@ -500,19 +519,68 @@ const generateCode = async (userMessage: string, aiMessageIndex: number) => {
     let fullContent = ''
 
     // 处理接收到的消息
-    eventSource.onmessage = function (event) {
-      if (streamCompleted) return
+    eventSource.onmessage = async function (event) {
+      if (streamCompleted || !isGenerating.value) return
 
       try {
         // 解析JSON包装的数据
         const parsed = JSON.parse(event.data)
-        const content = parsed.d
+        
+        let content = ''
+        
+        if (parsed.d !== undefined) {
+          // 包装格式，需要进一步解析
+          try {
+            // 尝试解析为JSON对象
+            const messageData = JSON.parse(parsed.d)
+            // 如果是JSON对象，检查消息类型
+            if (messageData.type === 'tool_request') {
+              // 工具调用请求消息
+              content = `\n\n🔧 正在调用工具: ${messageData.name}\n`
+            } else if (messageData.type === 'tool_executed') {
+              // 工具执行结果消息
+              content = `\n✅ 工具执行完成: ${messageData.name}\n`
+            } else if (messageData.type === 'ai_response' || messageData.data) {
+              // AI响应消息
+              content = messageData.data || messageData.content || ''
+            }
+          } catch (e) {
+            // 如果不是JSON，直接使用字符串内容（这是处理过的消息）
+            content = parsed.d
+          }
+        } else {
+          // 直接的消息对象
+          const messageData = parsed
+          if (messageData.type === 'tool_request') {
+            content = `\n\n🔧 正在调用工具: ${messageData.name}\n`
+          } else if (messageData.type === 'tool_executed') {
+            content = `\n✅ 工具执行完成: ${messageData.name}\n`
+          } else if (messageData.type === 'ai_response' || messageData.data) {
+            content = messageData.data || messageData.content || ''
+          }
+        }
 
-        // 拼接内容
-        if (content !== undefined && content !== null) {
-          fullContent += content
-          messages.value[aiMessageIndex].content = fullContent
-          messages.value[aiMessageIndex].loading = false
+        // 更新消息内容
+        if (content !== undefined && content !== null && content !== '') {
+          // 处理换行符，确保正确显示
+          const processedContent = content.replace(/\\n/g, '\n')
+          fullContent += processedContent
+          
+          // 添加时间戳用于调试
+          const timestamp = new Date().toLocaleTimeString('zh-CN', { 
+            hour12: false
+          }) + '.' + new Date().getMilliseconds().toString().padStart(3, '0')
+          console.log(`[${timestamp}] 前端收到消息:`, processedContent.substring(0, 100))
+          
+          // 强制触发Vue响应式更新
+          messages.value[aiMessageIndex] = {
+            ...messages.value[aiMessageIndex],
+            content: fullContent,
+            loading: false
+          }
+          
+          // 强制DOM更新
+          await nextTick()
           scrollToBottom()
         }
       } catch (error) {
@@ -553,9 +621,61 @@ const generateCode = async (userMessage: string, aiMessageIndex: number) => {
         handleError(new Error('SSE连接错误'), aiMessageIndex)
       }
     }
+
+    // 监听停止生成事件
+    const checkStopGeneration = () => {
+      if (!isGenerating.value && eventSource) {
+        eventSource.close()
+        streamCompleted = true
+      } else if (isGenerating.value) {
+        setTimeout(checkStopGeneration, 100)
+      }
+    }
+    checkStopGeneration()
   } catch (error) {
     console.error('创建 EventSource 失败：', error)
     handleError(error, aiMessageIndex)
+  }
+}
+
+// 停止生成
+const stopGeneration = async () => {
+  if (isGenerating.value) {
+    try {
+      // 调用后端停止生成API
+      const res = await request.post('/app/chat/stop/gen', null, {
+        params: {
+          appId: appId.value
+        }
+      })
+      
+      if (res.data.code === 0) {
+        isGenerating.value = false
+        // 更新最后一条AI消息
+        const lastAiMessageIndex = messages.value.length - 1
+        if (lastAiMessageIndex >= 0 && messages.value[lastAiMessageIndex].type === 'ai') {
+          messages.value[lastAiMessageIndex].loading = false
+          if (!messages.value[lastAiMessageIndex].content) {
+            messages.value[lastAiMessageIndex].content = '生成已停止。'
+          }
+        }
+        message.success('已停止生成')
+      } else {
+        message.error('停止生成失败：' + res.data.message)
+      }
+    } catch (error) {
+      console.error('停止生成失败：', error)
+      message.error('停止生成失败，请重试')
+      // 即使API调用失败，也要停止前端状态
+      isGenerating.value = false
+      const lastAiMessageIndex = messages.value.length - 1
+      if (lastAiMessageIndex >= 0 && messages.value[lastAiMessageIndex].type === 'ai') {
+        messages.value[lastAiMessageIndex].loading = false
+        if (!messages.value[lastAiMessageIndex].content) {
+          messages.value[lastAiMessageIndex].content = '生成已停止。'
+        }
+      }
+    }
   }
 }
 
@@ -731,14 +851,18 @@ const getInputPlaceholder = () => {
 }
 
 // 页面加载时获取应用信息
-onMounted(() => {
-  fetchAppInfo()
+onMounted(async () => {
+  await fetchAppInfo()
 
   // 监听 iframe 消息
   window.addEventListener('message', (event) => {
     visualEditor.handleIframeMessage(event)
   })
 })
+
+
+
+
 
 // 清理资源
 onUnmounted(() => {
@@ -752,7 +876,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   padding: 16px;
-  background: #fdfdfd;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
 }
 
 /* 顶部栏 */
@@ -760,7 +884,12 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .header-left {
@@ -771,13 +900,17 @@ onUnmounted(() => {
 
 .code-gen-type-tag {
   font-size: 12px;
+  background: rgba(24, 144, 255, 0.2);
+  border: 1px solid rgba(24, 144, 255, 0.3);
+  color: #1890ff;
 }
 
 .app-name {
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .header-right {
@@ -799,10 +932,12 @@ onUnmounted(() => {
   flex: 2;
   display: flex;
   flex-direction: column;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .messages-container {
@@ -810,6 +945,7 @@ onUnmounted(() => {
   padding: 16px;
   overflow-y: auto;
   scroll-behavior: smooth;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .message-item {
@@ -834,19 +970,24 @@ onUnmounted(() => {
   max-width: 70%;
   padding: 12px 16px;
   border-radius: 12px;
-  line-height: 1.5;
+  line-height: 1.6;
   word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .user-message .message-content {
-  background: #1890ff;
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
   color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(24, 144, 255, 0.3);
 }
 
 .ai-message .message-content {
-  background: #f5f5f5;
-  color: #1a1a1a;
-  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
 }
 
 .message-avatar {
@@ -857,7 +998,12 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #666;
+  color: #ffffff;
+  padding: 8px 12px;
+  background: rgba(24, 144, 255, 0.2);
+  border-radius: 6px;
+  border-left: 3px solid #1890ff;
+  backdrop-filter: blur(5px);
 }
 
 /* 加载更多按钮 */
@@ -870,21 +1016,61 @@ onUnmounted(() => {
 /* 输入区域 */
 .input-container {
   padding: 16px;
-  background: white;
+  background: rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
 }
 
 .input-wrapper {
   position: relative;
 }
 
-.input-wrapper .ant-input {
-  padding-right: 50px;
+.message-input {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transition: all 0.3s;
+  backdrop-filter: blur(5px);
+}
+
+.message-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.message-input:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .input-actions {
   position: absolute;
   bottom: 8px;
   right: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.send-btn {
+  border-radius: 6px;
+  height: 32px;
+  padding: 0 16px;
+}
+
+.stop-btn {
+  border-radius: 6px;
+  height: 32px;
+  padding: 0 16px;
+  background: #ff4d4f;
+  border-color: #ff4d4f;
+  color: white;
+}
+
+.stop-btn:hover {
+  background: #ff7875;
+  border-color: #ff7875;
+  color: white;
 }
 
 /* 右侧预览区域 */
@@ -892,10 +1078,12 @@ onUnmounted(() => {
   flex: 3;
   display: flex;
   flex-direction: column;
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .preview-header {
@@ -903,13 +1091,15 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   padding: 16px;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .preview-header h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
+  color: #ffffff;
 }
 
 .preview-actions {
@@ -929,12 +1119,14 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #666;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .placeholder-icon {
   font-size: 48px;
   margin-bottom: 16px;
+  opacity: 0.8;
 }
 
 .preview-loading {
@@ -943,11 +1135,15 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #666;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .preview-loading p {
   margin-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #1890ff;
 }
 
 .preview-iframe {
@@ -993,67 +1189,86 @@ onUnmounted(() => {
 
   /* 选中元素信息样式 */
   .selected-element-alert {
-    margin: 0 16px;
-  }
+  margin: 0 16px;
+  background: rgba(24, 144, 255, 0.1);
+  border: 1px solid rgba(24, 144, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
 
-  .selected-element-info {
-    line-height: 1.4;
-  }
+.selected-element-info {
+  line-height: 1.4;
+  color: #ffffff;
+}
 
-  .element-header {
-    margin-bottom: 8px;
-  }
+.element-header {
+  margin-bottom: 8px;
+}
 
-  .element-details {
-    margin-top: 8px;
-  }
+.element-details {
+  margin-top: 8px;
+}
 
-  .element-item {
-    margin-bottom: 4px;
-    font-size: 13px;
-  }
+.element-item {
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
 
-  .element-item:last-child {
-    margin-bottom: 0;
-  }
+.element-item:last-child {
+  margin-bottom: 0;
+}
 
-  .element-tag {
-    font-family: 'Monaco', 'Menlo', monospace;
-    font-size: 14px;
-    font-weight: 600;
-    color: #007bff;
-  }
+.element-tag {
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1890ff;
+}
 
-  .element-id {
-    color: #28a745;
-    margin-left: 4px;
-  }
+.element-id {
+  color: #52c41a;
+  margin-left: 4px;
+}
 
-  .element-class {
-    color: #ffc107;
-    margin-left: 4px;
-  }
+.element-class {
+  color: #faad14;
+  margin-left: 4px;
+}
 
-  .element-selector-code {
-    font-family: 'Monaco', 'Menlo', monospace;
-    background: #f6f8fa;
-    padding: 2px 4px;
-    border-radius: 3px;
-    font-size: 12px;
-    color: #d73a49;
-    border: 1px solid #e1e4e8;
-  }
+.element-selector-code {
+  font-family: 'Monaco', 'Menlo', monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #ff7875;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
 
   /* 编辑模式按钮样式 */
-  .edit-mode-active {
-    background-color: #52c41a !important;
-    border-color: #52c41a !important;
-    color: white !important;
-  }
+.edit-mode-active {
+  background-color: #52c41a !important;
+  border-color: #52c41a !important;
+  color: white !important;
+}
 
-  .edit-mode-active:hover {
-    background-color: #73d13d !important;
-    border-color: #73d13d !important;
-  }
+.edit-mode-active:hover {
+  background-color: #73d13d !important;
+  border-color: #73d13d !important;
+}
+
+/* 预览操作按钮样式 */
+.preview-actions .ant-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  backdrop-filter: blur(5px);
+}
+
+.preview-actions .ant-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
 }
 </style>

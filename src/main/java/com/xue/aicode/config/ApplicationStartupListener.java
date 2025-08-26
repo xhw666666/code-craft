@@ -1,10 +1,17 @@
 package com.xue.aicode.config;
 
+
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
 import org.springframework.stereotype.Component;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 应用启动监听器
@@ -67,12 +74,11 @@ public class ApplicationStartupListener implements ApplicationListener<Applicati
         log.info("   JVM内存: {}MB", Runtime.getRuntime().maxMemory() / 1024 / 1024);
         log.info("   操作系统: {}", System.getProperty("os.name") + " " + System.getProperty("os.version"));
         log.info("   用户目录: {}", System.getProperty("user.dir"));
-        log.info("");
-        log.info("🎯 快速访问:");
-        log.info("   健康检查: {}/health", baseUrl);
-        log.info("   测试接口: {}/test/hello", baseUrl);
+        log.info("🎯 首页快速访问:http://localhost:5173");
         log.info("==================================================");
     }
+
+
 
     /**
      * 隐藏数据库密码

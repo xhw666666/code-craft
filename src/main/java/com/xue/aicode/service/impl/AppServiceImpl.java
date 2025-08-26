@@ -26,6 +26,7 @@ import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import com.xue.aicode.model.vo.AppVO;
 import com.xue.aicode.saver.CodeFileSaverTemplate;
 import com.xue.aicode.service.*;
+
 import com.xue.aicode.utils.SpringContextUtil;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
@@ -38,6 +39,8 @@ import java.io.File;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * 应用 服务实现类。
@@ -68,6 +71,10 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
 
     @Resource
     AiCodeGenTypeRoutingService aiCodeGenTypeRoutingService;
+
+
+    // 用于管理正在进行的生成任务
+    private final ConcurrentHashMap<Long, AtomicBoolean> runningTasks = new ConcurrentHashMap<>();
     @Override
     public long addApp(AppAddRequest appAddRequest, HttpServletRequest request) {
         ThrowUtils.throwIf(appAddRequest == null, ErrorCode.PARAMS_ERROR);
@@ -286,12 +293,32 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         }
         //6. 保存用户消息到对话历史
         chatHistoryService.saveUserMessage(appId, message, loginUser.getId());
+        
+        // 注册生成任务
+        registerGenerationTask(appId);
+        
         //整体链路使用 aiCodeGeneratorService
         AiCodeGeneratorService aiCodeGeneratorService = aiCodeGeneratorServiceFactory.getAiCodeGeneratorService(appId, codeGenTypeEnum);
         // 7. 调用 AI 生成代码并收集完整响应
         Flux<String> contentFlux = aiCodeGeneratorFacade.generateAndSaveCodeStream(aiCodeGeneratorService,message, codeGenTypeEnum, appId);
-        // 8. 处理流数据
-        return streamHandlerExecutor.doExecute(contentFlux, chatHistoryService, appId, loginUser, codeGenTypeEnum);
+
+
+        // 8. 处理流数据，添加停止检查
+        return streamHandlerExecutor.doExecute(contentFlux, chatHistoryService, appId, loginUser, codeGenTypeEnum)
+                .doOnNext(chunk -> {
+                    // 检查是否应该停止生成
+                    if (shouldStopGeneration(appId)) {
+                        throw new RuntimeException("生成已被用户停止");
+                    }
+                })
+                .doOnComplete(() -> {
+                    // 生成完成，注销任务
+                    unregisterGenerationTask(appId);
+                })
+                .doOnError(throwable -> {
+                    // 生成出错，注销任务
+                    unregisterGenerationTask(appId);
+                });
     }
 
 
@@ -368,5 +395,50 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
             boolean updated = this.updateById(updateApp);
             ThrowUtils.throwIf(!updated, ErrorCode.OPERATION_ERROR, "更新应用封面字段失败");
         });
+    }
+
+    @Override
+    public boolean stopCodeGeneration(Long appId, User loginUser) {
+        // 1. 验证应用权限
+        App app = this.getById(appId);
+        ThrowUtils.throwIf(app == null, ErrorCode.NOT_FOUND_ERROR, "应用不存在");
+        ThrowUtils.throwIf(!app.getUserId().equals(loginUser.getId()), ErrorCode.NO_AUTH_ERROR, "无权限操作该应用");
+
+        // 2. 检查是否有正在进行的生成任务
+        java.util.concurrent.atomic.AtomicBoolean stopFlag = runningTasks.get(appId);
+        if (stopFlag != null) {
+            // 设置停止标志
+            stopFlag.set(true);
+            // 从管理器中移除
+            runningTasks.remove(appId);
+
+            log.info("已停止应用 {} 的代码生成任务", appId);
+            return true;
+        }
+
+        log.info("应用 {} 没有正在进行的生成任务", appId);
+        return false;
+    }
+
+    /**
+     * 检查是否应该停止生成
+     */
+    private boolean shouldStopGeneration(Long appId) {
+        AtomicBoolean stopFlag = runningTasks.get(appId);
+        return stopFlag != null && stopFlag.get();
+    }
+
+    /**
+     * 注册生成任务
+     */
+    private void registerGenerationTask(Long appId) {
+        runningTasks.put(appId, new AtomicBoolean(false));
+    }
+
+    /**
+     * 注销生成任务
+     */
+    private void unregisterGenerationTask(Long appId) {
+        runningTasks.remove(appId);
     }
 }

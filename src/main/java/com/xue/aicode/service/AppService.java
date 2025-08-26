@@ -128,4 +128,13 @@ public interface AppService extends IService<App> {
     String deployApp(Long appId, User loginUser);
 
     void generateAppScreenshotAsync(Long appId, String appUrl);
+
+    /**
+     * 停止代码生成
+     *
+     * @param appId     应用ID
+     * @param loginUser 登录用户
+     * @return 是否成功停止
+     */
+    boolean stopCodeGeneration(Long appId, User loginUser);
 }

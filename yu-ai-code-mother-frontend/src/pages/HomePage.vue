@@ -186,8 +186,9 @@ onMounted(() => {
     <div class="container">
       <!-- 网站标题和描述 -->
       <div class="hero-section">
-        <h1 class="hero-title">AI 应用生成平台</h1>
-        <p class="hero-description">一句话轻松创建网站应用</p>
+        <h1 class="hero-title">NeonForge</h1>
+        <p class="hero-description">Forge Your AI Dreams</p>
+        <p class="hero-subtitle">一句话轻松创建网站应用</p>
       </div>
 
       <!-- 用户提示词输入框 -->
@@ -322,11 +323,9 @@ onMounted(() => {
   margin: 0;
   padding: 0;
   min-height: 100vh;
-  background:
-    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 8%, #e2e8f0 20%, #cbd5e1 100%),
-    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-primary) 25%, var(--bg-secondary) 50%, var(--bg-tertiary) 75%, var(--bg-primary) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
   position: relative;
   overflow: hidden;
 }
@@ -340,10 +339,10 @@ onMounted(() => {
   right: 0;
   bottom: 0;
   background-image:
-    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(255, 0, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 0, 255, 0.08) 1px, transparent 1px);
   background-size:
     100px 100px,
     100px 100px,
@@ -351,6 +350,7 @@ onMounted(() => {
     20px 20px;
   pointer-events: none;
   animation: gridFloat 20s ease-in-out infinite;
+  z-index: 1;
 }
 
 /* 动态光效 */
@@ -364,14 +364,15 @@ onMounted(() => {
   background:
     radial-gradient(
       600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-      rgba(59, 130, 246, 0.08) 0%,
-      rgba(139, 92, 246, 0.06) 40%,
+      rgba(0, 212, 255, 0.15) 0%,
+      rgba(255, 0, 255, 0.1) 40%,
       transparent 80%
     ),
-    linear-gradient(45deg, transparent 30%, rgba(59, 130, 246, 0.04) 50%, transparent 70%),
-    linear-gradient(-45deg, transparent 30%, rgba(139, 92, 246, 0.04) 50%, transparent 70%);
+    linear-gradient(45deg, transparent 30%, rgba(0, 212, 255, 0.08) 50%, transparent 70%),
+    linear-gradient(-45deg, transparent 30%, rgba(255, 0, 255, 0.08) 50%, transparent 70%);
   pointer-events: none;
   animation: lightPulse 8s ease-in-out infinite alternate;
+  z-index: 1;
 }
 
 @keyframes gridFloat {
@@ -386,10 +387,10 @@ onMounted(() => {
 
 @keyframes lightPulse {
   0% {
-    opacity: 0.3;
+    opacity: 0.4;
   }
   100% {
-    opacity: 0.7;
+    opacity: 0.8;
   }
 }
 
@@ -403,14 +404,12 @@ onMounted(() => {
   box-sizing: border-box;
 }
 
-/* 移除居中光束效果 */
-
 /* 英雄区域 */
 .hero-section {
   text-align: center;
   padding: 80px 0 60px;
   margin-bottom: 28px;
-  color: #1e293b;
+  color: var(--text-primary);
   position: relative;
   overflow: hidden;
 }
@@ -423,10 +422,11 @@ onMounted(() => {
   right: 0;
   bottom: 0;
   background:
-    radial-gradient(ellipse 800px 400px at center, rgba(59, 130, 246, 0.12) 0%, transparent 70%),
-    linear-gradient(45deg, transparent 30%, rgba(139, 92, 246, 0.05) 50%, transparent 70%),
-    linear-gradient(-45deg, transparent 30%, rgba(16, 185, 129, 0.04) 50%, transparent 70%);
+    radial-gradient(ellipse 800px 400px at center, rgba(0, 212, 255, 0.2) 0%, transparent 70%),
+    linear-gradient(45deg, transparent 30%, rgba(255, 0, 255, 0.1) 50%, transparent 70%),
+    linear-gradient(-45deg, transparent 30%, rgba(0, 255, 136, 0.08) 50%, transparent 70%);
   animation: heroGlow 10s ease-in-out infinite alternate;
+  z-index: -1;
 }
 
 @keyframes heroGlow {
@@ -440,21 +440,218 @@ onMounted(() => {
   }
 }
 
-@keyframes rotate {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
+/* 分页样式优化 */
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 32px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+  flex-direction: row !important;
 }
 
+.pagination-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.05), transparent);
+  animation: paginationGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes paginationGlow {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+
+/* 分页文字样式优化 */
+:deep(.ant-pagination) {
+  color: #ffffff !important;
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+}
+
+:deep(.ant-pagination-total-text) {
+  color: #ffffff !important;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8) !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  background: rgba(0, 212, 255, 0.08);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  margin-right: 16px;
+  backdrop-filter: blur(10px);
+  white-space: nowrap !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  min-height: 36px !important;
+}
+
+:deep(.ant-pagination-item) {
+  color: #ffffff !important;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 8px !important;
+  margin: 0 4px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+
+:deep(.ant-pagination-item::before) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+:deep(.ant-pagination-item:hover::before) {
+  left: 100%;
+}
+
+:deep(.ant-pagination-item:hover) {
+  border-color: var(--neon-blue) !important;
+  background: rgba(0, 212, 255, 0.12) !important;
+  color: var(--neon-blue) !important;
+  text-shadow: 0 0 10px var(--neon-blue) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3) !important;
+}
+
+:deep(.ant-pagination-item-active) {
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-cyan) 100%) !important;
+  border-color: var(--neon-blue) !important;
+  color: #000000 !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.6) !important;
+  transform: scale(1.05) !important;
+  font-weight: 600 !important;
+}
+
+:deep(.ant-pagination-prev),
+:deep(.ant-pagination-next) {
+  color: #ffffff !important;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.8) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 8px !important;
+  margin: 0 4px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
+  position: relative !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+
+:deep(.ant-pagination-prev::before),
+:deep(.ant-pagination-next::before) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+:deep(.ant-pagination-prev:hover::before),
+:deep(.ant-pagination-next:hover::before) {
+  left: 100%;
+}
+
+:deep(.ant-pagination-prev:hover),
+:deep(.ant-pagination-next:hover) {
+  color: var(--neon-blue) !important;
+  border-color: var(--neon-blue) !important;
+  background: rgba(0, 212, 255, 0.12) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3) !important;
+}
+
+:deep(.ant-pagination-prev.ant-pagination-disabled),
+:deep(.ant-pagination-next.ant-pagination-disabled) {
+  color: rgba(255, 255, 255, 0.3) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  cursor: not-allowed !important;
+}
+
+:deep(.ant-pagination-prev.ant-pagination-disabled:hover),
+:deep(.ant-pagination-next.ant-pagination-disabled:hover) {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 区域标题样式优化 */
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  color: #ffffff !important;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5), 0 0 30px rgba(0, 0, 0, 0.8) !important;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-cyan));
+  border-radius: 2px;
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* 英雄区域文字优化 */
 .hero-title {
   font-size: 56px;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0 0 20px;
   line-height: 1.2;
-  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #10b981 100%);
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-cyan) 25%, var(--neon-green) 50%, var(--neon-pink) 75%, var(--neon-purple) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -462,6 +659,8 @@ onMounted(() => {
   position: relative;
   z-index: 2;
   animation: titleShimmer 3s ease-in-out infinite;
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.8));
 }
 
 @keyframes titleShimmer {
@@ -476,11 +675,24 @@ onMounted(() => {
 
 .hero-description {
   font-size: 20px;
-  margin: 0;
-  opacity: 0.8;
-  color: #64748b;
+  margin: 0 0 12px;
+  opacity: 1;
+  color: #ffffff !important;
   position: relative;
   z-index: 2;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.5), 0 0 25px rgba(0, 0, 0, 0.8) !important;
+  font-weight: 600 !important;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  margin: 0;
+  opacity: 1;
+  color: #f0f0f0 !important;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.3), 0 0 20px rgba(0, 0, 0, 0.7) !important;
+  font-weight: 500 !important;
 }
 
 /* 输入区域 */
@@ -492,18 +704,21 @@ onMounted(() => {
 
 .prompt-input {
   border-radius: 16px;
-  border: none;
+  border: 1px solid var(--border-neon);
   font-size: 16px;
   padding: 20px 50px 20px 20px;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(10, 10, 10, 0.9);
   backdrop-filter: blur(20px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+  color: var(--text-primary);
+  transition: all var(--transition-normal);
 }
 
 .prompt-input:focus {
-  background: rgba(255, 255, 255, 1);
-  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  background: rgba(10, 10, 10, 1);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.6);
   transform: translateY(-2px);
+  border-color: var(--neon-cyan);
 }
 
 .input-actions {
@@ -515,29 +730,31 @@ onMounted(() => {
   align-items: center;
 }
 
-/* 提交按钮样式 - 与导航按钮保持一致 */
+/* 提交按钮样式 */
 .submit-btn {
   height: 32px !important;
   border-radius: 16px !important;
   padding: 0 12px !important;
   font-size: 13px !important;
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%) !important;
   border: none !important;
-  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.15) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5) !important;
   transition: all 0.3s ease !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   min-width: 32px !important;
+  color: var(--bg-dark) !important;
 }
 
 .submit-btn:hover {
   transform: translateY(-1px) !important;
-  box-shadow: 0 3px 12px rgba(99, 102, 241, 0.25) !important;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.8) !important;
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%) !important;
 }
 
 .submit-btn:focus {
-  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2) !important;
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.8) !important;
 }
 
 /* 快捷按钮 */
@@ -553,9 +770,9 @@ onMounted(() => {
   border-radius: 25px;
   padding: 8px 20px;
   height: auto;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  color: #475569;
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid var(--border-neon);
+  color: var(--text-primary);
   backdrop-filter: blur(15px);
   transition: all 0.3s;
   position: relative;
@@ -569,7 +786,7 @@ onMounted(() => {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
   transition: left 0.5s;
 }
 
@@ -578,23 +795,12 @@ onMounted(() => {
 }
 
 .quick-actions .ant-btn:hover {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(59, 130, 246, 0.4);
-  color: #3b82f6;
+  background: rgba(10, 10, 10, 0.9);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
-}
-
-/* 区域标题 */
-.section {
-  margin-bottom: 60px;
-}
-
-.section-title {
-  font-size: 32px;
-  font-weight: 600;
-  margin-bottom: 32px;
-  color: #1e293b;
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 10px var(--neon-cyan);
 }
 
 /* 我的作品网格 */
@@ -611,13 +817,6 @@ onMounted(() => {
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
   margin-bottom: 32px;
-}
-
-/* 分页 */
-.pagination-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-top: 32px;
 }
 
 /* 响应式设计 */
@@ -641,19 +840,56 @@ onMounted(() => {
 }
 
 /* 登录弹窗样式优化 */
-:deep(.ant-modal-confirm) {
+::deep(.ant-modal-confirm) {
   border-radius: var(--radius-xl);
   overflow: hidden;
+  background: var(--bg-elevated);
+  backdrop-filter: blur(20px);
 }
 
-:deep(.ant-modal-confirm-title) {
+/* 覆盖 AntD 默认白色弹窗背景 - 强制覆盖 */
+::deep(.ant-modal) {
+  backdrop-filter: blur(6px);
+}
+
+::deep(.ant-modal .ant-modal-content) {
+  background: rgba(10, 10, 10, 0.92) !important;
+  border: 1px solid rgba(0, 212, 255, 0.15) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.15) !important;
+}
+
+::deep(.ant-modal .ant-modal-header),
+::deep(.ant-modal .ant-modal-footer) {
+  background: transparent !important;
+  border: none !important;
+}
+
+::deep(.ant-modal-root .ant-modal-mask) {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* 确保确认弹窗内容区域也是深色 */
+::deep(.ant-modal-confirm .ant-modal-confirm-body) {
+  background: transparent !important;
+}
+
+::deep(.ant-modal-confirm .ant-modal-confirm-content) {
+  color: #ffffff !important;
+}
+
+::deep(.ant-modal-confirm .ant-modal-confirm-title) {
+  color: #ffffff !important;
+}
+
+::deep(.ant-modal-confirm-title) {
   font-size: var(--text-xl);
   font-weight: 600;
   color: var(--text-primary);
   text-align: center;
 }
 
-:deep(.ant-modal-confirm-content) {
+::deep(.ant-modal-confirm-content) {
   font-size: var(--text-base);
   color: var(--text-secondary);
   text-align: center;
@@ -661,14 +897,14 @@ onMounted(() => {
   margin: var(--spacing-lg) 0;
 }
 
-:deep(.ant-modal-confirm-btns) {
+::deep(.ant-modal-confirm-btns) {
   display: flex;
   gap: var(--spacing-md);
   justify-content: center;
   margin-top: var(--spacing-xl);
 }
 
-:deep(.ant-modal-confirm-btns .ant-btn) {
+::deep(.ant-modal-confirm-btns .ant-btn) {
   height: 40px;
   padding: 0 var(--spacing-xl);
   border-radius: var(--radius-full);
@@ -677,27 +913,28 @@ onMounted(() => {
   transition: all var(--transition-normal);
 }
 
-:deep(.ant-modal-confirm-btns .ant-btn-primary) {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+::deep(.ant-modal-confirm-btns .ant-btn-primary) {
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
   border: none;
   box-shadow: var(--shadow-sm);
+  color: var(--bg-dark);
 }
 
-:deep(.ant-modal-confirm-btns .ant-btn-primary:hover) {
+::deep(.ant-modal-confirm-btns .ant-btn-primary:hover) {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
-  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
 }
 
-:deep(.ant-modal-confirm-btns .ant-btn-default) {
+::deep(.ant-modal-confirm-btns .ant-btn-default) {
   border: 2px solid var(--border-color);
   color: var(--text-secondary);
   background: transparent;
 }
 
-:deep(.ant-modal-confirm-btns .ant-btn-default:hover) {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
+::deep(.ant-modal-confirm-btns .ant-btn-default:hover) {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
@@ -709,8 +946,9 @@ onMounted(() => {
   background: var(--bg-glass);
   backdrop-filter: blur(20px);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 212, 255, 0.2);
   margin: var(--spacing-lg) 0;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
 }
 
 .login-prompt-content {
@@ -722,6 +960,7 @@ onMounted(() => {
   font-size: var(--text-5xl);
   margin-bottom: var(--spacing-lg);
   animation: bounce 2s infinite;
+  text-shadow: 0 0 20px var(--neon-blue);
 }
 
 .login-prompt h3 {
@@ -729,6 +968,7 @@ onMounted(() => {
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: var(--spacing-md);
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
 }
 
 .login-prompt p {
@@ -739,7 +979,7 @@ onMounted(() => {
 }
 
 .login-prompt-btn {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
   border: none;
   border-radius: var(--radius-full);
   height: 48px;
@@ -748,11 +988,34 @@ onMounted(() => {
   font-weight: 600;
   box-shadow: var(--shadow-lg);
   transition: all var(--transition-normal);
+  color: var(--bg-dark);
 }
 
 .login-prompt-btn:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-xl);
-  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-dark) 100%);
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+}
+
+/* 覆盖 AntD 默认白色弹窗背景 */
+::deep(.ant-modal) {
+  backdrop-filter: blur(6px);
+}
+
+::deep(.ant-modal .ant-modal-content) {
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+}
+
+::deep(.ant-modal .ant-modal-header),
+::deep(.ant-modal .ant-modal-footer) {
+  background: transparent;
+  border: none;
+}
+
+::deep(.ant-modal-root .ant-modal-mask) {
+  background: rgba(0, 0, 0, 0.6);
 }
 </style>
