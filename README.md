@@ -1,6 +1,9 @@
-# CodeCraft AI - AI驱动的代码生成与网站部署平台
 
 <div align="center">
+
+<img src="code-craft-frontend/public/logo.png" alt="CodeCraft AI Logo" width="160" style="margin-top: 24px;" />
+
+<h1>CodeCraft AI - AI驱动的代码生成与网站部署平台</h1>
 
 ![CodeCraft AI Logo](https://img.shields.io/badge/CodeCraft-AI-blue?style=for-the-badge&logo=code)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.4-green?style=for-the-badge&logo=spring-boot)
