@@ -1,5 +1,5 @@
 spring:
   application:
-    name: ai-code
+    name: codecraft-ai
   profiles:
     active: local

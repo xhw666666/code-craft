@@ -27,7 +27,7 @@ public class ApplicationStartupListener implements ApplicationListener<Applicati
     @Value("${server.servlet.context-path:/}")
     private String contextPath;
 
-    @Value("${spring.application.name:ai-code}")
+    @Value("${spring.application.name:codecraft-ai}")
     private String applicationName;
 
     @Value("${spring.datasource.url:}")

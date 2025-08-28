@@ -2,13 +2,13 @@
   <a-layout-header class="header">
     <div class="header-container">
       <!-- 左侧：Logo和网站标题 -->
-      <div class="header-left">
+      <RouterLink to="/" class="header-left">
         <div class="logo-container">
-                  <img src="/new_logo.png" alt="CodeCraft AI Logo" class="logo" />
+                  <img src="/logo.png" alt="CodeCraft AI Logo" class="logo" />
         <div class="logo-glow"></div>
       </div>
       <h1 class="site-title">CodeCraft AI</h1>
-      </div>
+      </RouterLink>
 
       <!-- 中间：导航菜单 -->
       <nav class="nav-menu">

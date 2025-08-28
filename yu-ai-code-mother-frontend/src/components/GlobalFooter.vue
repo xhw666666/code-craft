@@ -4,7 +4,7 @@
       <div class="footer-content">
         <div class="footer-section">
           <div class="footer-brand">
-            <img src="/new_logo.png" alt="CodeCraft AI Logo" class="footer-logo" />
+            <img src="/logo.png" alt="CodeCraft AI Logo" class="footer-logo" />
             <div class="footer-brand-info">
               <h3 class="footer-title">CodeCraft AI</h3>
               <p class="footer-description">AI驱动，代码生成 - 让创意快速落地</p>

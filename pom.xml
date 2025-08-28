@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.xue</groupId>
-    <artifactId>ai-code</artifactId>
+    <artifactId>codecraft-ai</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>ai-code</name>
-    <description>ai-code</description>
+    <name>CodeCraft AI</name>
+    <description>AI-powered code generation and website deployment platform</description>
     <properties>
         <java.version>21</java.version>
     </properties>
@@ -21,7 +21,11 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-
+        <!-- Spring Security Web 依赖（版本需与 Spring Boot 版本兼容） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
