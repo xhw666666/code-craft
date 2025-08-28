@@ -7,7 +7,6 @@ import cn.hutool.core.util.StrUtil;
 import com.mybatisflex.core.paginate.Page;
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.spring.service.impl.ServiceImpl;
-import com.xue.aicode.config.aiServiceFactory.AICodeGenAppNameServiceFactory;
 import com.xue.aicode.config.aiServiceFactory.AiCodeGeneratorServiceFactory;
 import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.constant.UserConstant;
@@ -23,7 +22,7 @@ import com.xue.aicode.model.dto.app.AppAddRequest;
 import com.xue.aicode.model.dto.app.AppQueryRequest;
 import com.xue.aicode.model.dto.app.AppUpdateRequest;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
-import com.xue.aicode.model.vo.AppVO;
+import com.xue.aicode.model.vo.app.AppVO;
 import com.xue.aicode.saver.CodeFileSaverTemplate;
 import com.xue.aicode.service.*;
 
@@ -31,7 +30,6 @@ import com.xue.aicode.utils.SpringContextUtil;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
@@ -52,7 +50,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @Service
 public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppService {
 
-    @Autowired
+    @Resource
     private UserService userService;
 
     @Resource
@@ -60,8 +58,9 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
 
     @Resource
     AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory;
+
     @Resource
-    private ChatHistoryService chatHistoryService;
+    private AppChatHistoryService appChatHistoryService;
 
     @Resource
     StreamHandlerExecutor streamHandlerExecutor;
@@ -136,7 +135,7 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
         }
         
         // 先删除应用相关的对话历史
-        chatHistoryService.deleteChatHistoryByAppId(id);
+        appChatHistoryService.deleteChatHistoryByAppId(id);
         
         boolean result = this.removeById(id);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);
@@ -292,7 +291,7 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
             });
         }
         //6. 保存用户消息到对话历史
-        chatHistoryService.saveUserMessage(appId, message, loginUser.getId());
+        appChatHistoryService.saveUserMessage(appId, message, loginUser.getId());
         
         // 注册生成任务
         registerGenerationTask(appId);
@@ -304,7 +303,7 @@ public class AppServiceImpl extends ServiceImpl<AppMapper, App> implements AppSe
 
 
         // 8. 处理流数据，添加停止检查
-        return streamHandlerExecutor.doExecute(contentFlux, chatHistoryService, appId, loginUser, codeGenTypeEnum)
+        return streamHandlerExecutor.doExecute(contentFlux, appChatHistoryService, appId, loginUser, codeGenTypeEnum)
                 .doOnNext(chunk -> {
                     // 检查是否应该停止生成
                     if (shouldStopGeneration(appId)) {

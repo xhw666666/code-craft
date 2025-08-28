@@ -8,7 +8,6 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 
 
-import com.mybatisflex.core.keygen.KeyGenerators;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,7 +17,7 @@ import lombok.NoArgsConstructor;
  * 对话历史 实体类。
  *
  * @author xuehw
- * @since 2025-08-13
+ * @since 2025-08-27
  */
 @Data
 @Builder
@@ -32,7 +31,7 @@ public class ChatHistory implements Serializable {
     /**
      * id
      */
-    @Id(keyType = KeyType.Generator, value = KeyGenerators.snowFlakeId)
+    @Id(keyType = KeyType.Auto)
     private Long id;
 
     /**
@@ -47,10 +46,10 @@ public class ChatHistory implements Serializable {
     private String messageType;
 
     /**
-     * 应用id
+     * 对话id
      */
-    @Column("appId")
-    private Long appId;
+    @Column("chatId")
+    private Long chatId;
 
     /**
      * 创建用户id

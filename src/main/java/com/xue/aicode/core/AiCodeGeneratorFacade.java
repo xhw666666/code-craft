@@ -5,6 +5,7 @@ import com.xue.aicode.config.aiServiceFactory.AiCodeGeneratorServiceFactory;
 import com.xue.aicode.constant.AppConstant;
 import com.xue.aicode.core.projectBuilder.VueProjectBuilder;
 import com.xue.aicode.entity.aiResponse.AiResponseMessage;
+import com.xue.aicode.entity.aiResponse.FileStructureReadyMessage;
 import com.xue.aicode.entity.aiResponse.ToolExecutedMessage;
 import com.xue.aicode.entity.aiResponse.ToolRequestMessage;
 import com.xue.aicode.exception.BusinessException;
@@ -39,6 +40,7 @@ import java.io.File;
 public class AiCodeGeneratorFacade {
     @Resource
     VueProjectBuilder vueProjectBuilder;
+
     @Resource
     private AiCodeGeneratorServiceFactory aiCodeGeneratorServiceFactory;
     /**
@@ -60,6 +62,12 @@ public class AiCodeGeneratorFacade {
                 // 使用执行器保存代码
                 File savedDir = CodeFileSaverExecutor.executeSaver(parsedResult, codeGenType,appId);
                 log.info("保存成功，路径为：{}", savedDir.getAbsolutePath());
+                
+                // 发送文件结构准备就绪消息
+                String projectPath = savedDir.getName();
+                FileStructureReadyMessage fileStructureReadyMessage = new FileStructureReadyMessage(projectPath, appId, codeGenType.getValue());
+                // 注意：这里我们不能直接发送消息，因为流已经完成
+                // 前端需要通过其他方式获取文件结构信息
             } catch (Exception e) {
                 log.error("保存失败: {}", e.getMessage());
             }
@@ -181,6 +189,7 @@ public class AiCodeGeneratorFacade {
                 TokenStream tokenStream = aiCodeGeneratorService.generateVueProjectCodeStream(appId, userMessage);
                 yield processTokenStream(tokenStream,appId);
             }
+            case CHAT_GEN -> aiCodeGeneratorService.chatWithUser(appId, userMessage);
             default -> {
                 String errorMessage = "不支持的生成类型：" + codeGenTypeEnum.getValue();
                 throw new BusinessException(ErrorCode.SYSTEM_ERROR, errorMessage);

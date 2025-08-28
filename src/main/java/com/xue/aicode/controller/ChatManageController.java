@@ -6,20 +6,19 @@ import com.xue.aicode.common.BaseResponse;
 import com.xue.aicode.common.DeleteRequest;
 import com.xue.aicode.common.ResultUtils;
 import com.xue.aicode.constant.UserConstant;
-import com.xue.aicode.entity.ChatHistory;
+import com.xue.aicode.entity.app.AppChatHistory;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.exception.ThrowUtils;
-import com.xue.aicode.model.dto.chat.ChatHistoryQueryRequest;
-import com.xue.aicode.model.vo.ChatHistoryVO;
-import com.xue.aicode.service.ChatHistoryService;
+import com.xue.aicode.model.dto.app.AppChatHistoryQueryRequest;
+import com.xue.aicode.model.vo.app.AppChatHistoryVO;
+import com.xue.aicode.service.AppChatHistoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -34,7 +33,7 @@ import org.springframework.web.bind.annotation.*;
 public class ChatManageController {
 
     @Resource
-    private ChatHistoryService chatHistoryService;
+    private AppChatHistoryService appChatHistoryService;
 
     /**
      * 管理员分页获取对话历史列表
@@ -44,9 +43,9 @@ public class ChatManageController {
                 content = @Content(schema = @Schema(implementation = Page.class)))
     @PostMapping("/list/page/vo")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public BaseResponse<Page<ChatHistoryVO>> listChatHistoryByPage(@RequestBody ChatHistoryQueryRequest chatHistoryQueryRequest) {
-        ThrowUtils.throwIf(chatHistoryQueryRequest == null, ErrorCode.PARAMS_ERROR);
-        Page<ChatHistoryVO> chatHistoryVOPage = chatHistoryService.listChatHistoryByPage(chatHistoryQueryRequest);
+    public BaseResponse<Page<AppChatHistoryVO>> listChatHistoryByPage(@RequestBody AppChatHistoryQueryRequest appChatHistoryQueryRequest) {
+        ThrowUtils.throwIf(appChatHistoryQueryRequest == null, ErrorCode.PARAMS_ERROR);
+        Page<AppChatHistoryVO> chatHistoryVOPage = appChatHistoryService.listChatHistoryByPage(appChatHistoryQueryRequest);
         return ResultUtils.success(chatHistoryVOPage);
     }
 
@@ -55,14 +54,14 @@ public class ChatManageController {
      */
     @Operation(summary = "管理员查看对话历史详情", description = "管理员根据对话历史ID查看详细信息")
     @ApiResponse(responseCode = "200", description = "获取成功", 
-                content = @Content(schema = @Schema(implementation = ChatHistory.class)))
+                content = @Content(schema = @Schema(implementation = AppChatHistory.class)))
     @GetMapping("/get")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public BaseResponse<ChatHistory> getChatHistoryById(long id) {
+    public BaseResponse<AppChatHistory> getChatHistoryById(long id) {
         ThrowUtils.throwIf(id <= 0, ErrorCode.PARAMS_ERROR);
-        ChatHistory chatHistory = chatHistoryService.getById(id);
-        ThrowUtils.throwIf(chatHistory == null, ErrorCode.NOT_FOUND_ERROR);
-        return ResultUtils.success(chatHistory);
+        AppChatHistory appChatHistory = appChatHistoryService.getById(id);
+        ThrowUtils.throwIf(appChatHistory == null, ErrorCode.NOT_FOUND_ERROR);
+        return ResultUtils.success(appChatHistory);
     }
 
     /**
@@ -77,7 +76,7 @@ public class ChatManageController {
         if (deleteRequest == null || deleteRequest.getId() <= 0) {
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
-        boolean result = chatHistoryService.removeById(deleteRequest.getId());
+        boolean result = appChatHistoryService.removeById(deleteRequest.getId());
         return ResultUtils.success(result);
     }
 
@@ -93,7 +92,7 @@ public class ChatManageController {
         if (deleteRequest == null || deleteRequest.getIds() == null || deleteRequest.getIds().isEmpty()) {
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
-        boolean result = chatHistoryService.removeByIds(deleteRequest.getIds());
+        boolean result = appChatHistoryService.removeByIds(deleteRequest.getIds());
         return ResultUtils.success(result);
     }
 
@@ -107,7 +106,7 @@ public class ChatManageController {
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Boolean> deleteChatHistoryByAppId(@RequestParam Long appId) {
         ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR);
-        boolean result = chatHistoryService.deleteChatHistoryByAppId(appId);
+        boolean result = appChatHistoryService.deleteChatHistoryByAppId(appId);
         return ResultUtils.success(result);
     }
 }

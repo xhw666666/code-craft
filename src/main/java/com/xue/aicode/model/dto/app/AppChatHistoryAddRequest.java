@@ -1,4 +1,4 @@
-package com.xue.aicode.model.dto.chat;
+package com.xue.aicode.model.dto.app;
 
 import lombok.Data;
 
@@ -12,7 +12,7 @@ import java.io.Serializable;
  * @date 2025-08-19
  */
 @Data
-public class ChatHistoryAddRequest implements Serializable {
+public class AppChatHistoryAddRequest implements Serializable {
 
     /**
      * 消息内容

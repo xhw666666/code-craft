@@ -21,9 +21,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AICodeGenAppNameServiceFactory {
 
-    /**
-     * 创建AI代码生成类型路由服务实例
-     */
     @Bean
     public AiCodeGenAppNameService aiCodeGenAppNameService() {
         OpenAiChatModel appNameGenPrototype = SpringContextUtil.getBean("appNameGenPrototype", OpenAiChatModel.class);

@@ -1,4 +1,4 @@
-package com.xue.aicode.model.vo;
+package com.xue.aicode.model.vo.app;
 
 import lombok.Data;
 
@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * @date 2025-08-19
  */
 @Data
-public class ChatHistoryVO implements Serializable {
+public class AppChatHistoryVO implements Serializable {
 
     /**
      * id

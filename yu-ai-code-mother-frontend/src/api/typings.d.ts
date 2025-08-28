@@ -115,6 +115,7 @@ declare namespace API {
     messageType?: string
     appId?: number
     userId?: number
+    type?: number
     createTime?: string
     updateTime?: string
     isDelete?: number
@@ -130,6 +131,7 @@ declare namespace API {
     messageType?: string
     appId?: number
     userId?: number
+    type?: number
     lastCreateTime?: string
   }
 

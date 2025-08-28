@@ -7,7 +7,7 @@ import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.guardrail.PromptSafetyInputGuardrail;
 import com.xue.aicode.model.enums.CodeGenTypeEnum;
 import com.xue.aicode.service.AiCodeGeneratorService;
-import com.xue.aicode.service.ChatHistoryService;
+import com.xue.aicode.service.AppChatHistoryService;
 import com.xue.aicode.tools.FileWriteTool;
 import com.xue.aicode.utils.SpringContextUtil;
 import dev.langchain4j.community.store.memory.chat.redis.RedisChatMemoryStore;
@@ -29,7 +29,7 @@ public class AiCodeGeneratorServiceFactory {
     RedisChatMemoryStore redisChatMemoryStore;
 
     @Resource
-    ChatHistoryService chatHistoryService;
+    AppChatHistoryService appChatHistoryService;
     /**
      * 缓存AiCodeGeneratorService实例
      */
@@ -70,7 +70,7 @@ public class AiCodeGeneratorServiceFactory {
                 .maxMessages(20)
                 .build();
         // 从数据库加载历史对话到记忆中
-        chatHistoryService.loadChatHistoryToMemory(appId, chatMemory, 20);
+        appChatHistoryService.loadChatHistoryToMemory(appId, chatMemory, 20);
         // 根据代码生成类型选择不同的模型配置
         return switch (codeGenType) {
             // Vue 项目生成使用推理模型
@@ -95,8 +95,18 @@ public class AiCodeGeneratorServiceFactory {
                 yield AiServices.builder(AiCodeGeneratorService.class)
                     .chatModel(openAiChatModel)
                     .streamingChatModel(openAiStreamingChatModel)
-                    .chatMemory(chatMemory)
+                    .chatMemoryProvider(memoryId -> chatMemory)
                     .inputGuardrails(new PromptSafetyInputGuardrail())  // 添加输入护轨
+                    .build();
+            }
+            case CHAT_GEN -> {
+                StreamingChatModel openAiStreamingChatModel = SpringContextUtil.getBean("streamingChatModelPrototype", StreamingChatModel.class);
+                ChatModel openAiChatModel = SpringContextUtil.getBean("chatModelPrototype", ChatModel.class);
+                yield AiServices.builder(AiCodeGeneratorService.class)
+                    .chatModel(openAiChatModel)
+                    .streamingChatModel(openAiStreamingChatModel)
+                    .chatMemoryProvider(memoryId -> chatMemory)
+                    .inputGuardrails(new PromptSafetyInputGuardrail())
                     .build();
             }
             default -> throw new BusinessException(ErrorCode.SYSTEM_ERROR,

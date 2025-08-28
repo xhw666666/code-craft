@@ -1,4 +1,4 @@
-package com.xue.aicode.model.dto.chat;
+package com.xue.aicode.model.dto.app;
 
 import com.xue.aicode.common.PageRequest;
 import lombok.Data;
@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
-public class ChatHistoryQueryRequest extends PageRequest implements Serializable {
+public class AppChatHistoryQueryRequest extends PageRequest implements Serializable {
 
     /**
      * id

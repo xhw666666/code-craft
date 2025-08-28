@@ -1,227 +1,95 @@
 package com.xue.aicode.controller;
 
 import com.mybatisflex.core.paginate.Page;
-import com.mybatisflex.core.query.QueryWrapper;
-import com.xue.aicode.annotation.AuthCheck;
-import com.xue.aicode.common.BaseResponse;
-import com.xue.aicode.common.DeleteRequest;
-import com.xue.aicode.common.ResultUtils;
-import com.xue.aicode.constant.UserConstant;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.beans.factory.annotation.Autowired;
 import com.xue.aicode.entity.ChatHistory;
-import com.xue.aicode.entity.user.User;
-import com.xue.aicode.exception.BusinessException;
-import com.xue.aicode.exception.ErrorCode;
-import com.xue.aicode.exception.ThrowUtils;
-import com.xue.aicode.model.dto.chat.ChatHistoryAddRequest;
-import com.xue.aicode.model.dto.chat.ChatHistoryQueryRequest;
-import com.xue.aicode.model.vo.ChatHistoryVO;
 import com.xue.aicode.service.ChatHistoryService;
-import com.xue.aicode.service.UserService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.annotation.Resource;
-import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
+import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 /**
  * 对话历史 控制层。
  *
  * @author xuehw
- * @since 2025-08-13
+ * @since 2025-08-27
  */
-@Tag(name = "对话历史管理", description = "对话历史的增删改查等操作")
 @RestController
 @RequestMapping("/chatHistory")
 public class ChatHistoryController {
 
-    @Resource
+    @Autowired
     private ChatHistoryService chatHistoryService;
 
-    @Resource
-    private UserService userService;
-
     /**
-     * 添加对话历史
-     */
-    @Operation(summary = "添加对话历史", description = "添加新的对话历史记录")
-    @ApiResponse(responseCode = "200", description = "添加成功", 
-                content = @Content(schema = @Schema(implementation = BaseResponse.class)))
-    @PostMapping("/add")
-    public BaseResponse<Long> addChatHistory(@RequestBody ChatHistoryAddRequest chatHistoryAddRequest, HttpServletRequest request) {
-        ThrowUtils.throwIf(chatHistoryAddRequest == null, ErrorCode.PARAMS_ERROR);
-        long chatHistoryId = chatHistoryService.addChatHistory(chatHistoryAddRequest, request);
-        return ResultUtils.success(chatHistoryId);
-    }
-
-    /**
-     * 根据 id 获取对话历史
-     */
-    @Operation(summary = "根据ID获取对话历史", description = "根据对话历史ID获取详细信息")
-    @ApiResponse(responseCode = "200", description = "获取成功", 
-                content = @Content(schema = @Schema(implementation = ChatHistory.class)))
-    @GetMapping("/get")
-    public BaseResponse<ChatHistory> getChatHistoryById(long id) {
-        ThrowUtils.throwIf(id <= 0, ErrorCode.PARAMS_ERROR);
-        ChatHistory chatHistory = chatHistoryService.getChatHistoryById(id);
-        return ResultUtils.success(chatHistory);
-    }
-
-    /**
-     * 根据 id 获取对话历史VO
-     */
-    @Operation(summary = "根据ID获取对话历史VO", description = "根据对话历史ID获取视图对象")
-    @ApiResponse(responseCode = "200", description = "获取成功", 
-                content = @Content(schema = @Schema(implementation = ChatHistoryVO.class)))
-    @GetMapping("/get/vo")
-    public BaseResponse<ChatHistoryVO> getChatHistoryVOById(long id) {
-        BaseResponse<ChatHistory> response = getChatHistoryById(id);
-        ChatHistory chatHistory = response.getData();
-        return ResultUtils.success(chatHistoryService.getChatHistoryVO(chatHistory));
-    }
-
-    /**
-     * 删除对话历史
-     */
-    @Operation(summary = "删除对话历史", description = "用户删除自己的对话历史")
-    @ApiResponse(responseCode = "200", description = "删除成功", 
-                content = @Content(schema = @Schema(implementation = BaseResponse.class)))
-    @PostMapping("/delete")
-    public BaseResponse<Boolean> deleteChatHistory(@RequestBody DeleteRequest deleteRequest, HttpServletRequest request) {
-        if (deleteRequest == null || deleteRequest.getId() <= 0) {
-            throw new BusinessException(ErrorCode.PARAMS_ERROR);
-        }
-        boolean result = chatHistoryService.deleteChatHistory(deleteRequest.getId(), request);
-        return ResultUtils.success(result);
-    }
-
-    /**
-     * 分页获取应用的对话历史（仅应用创建者和管理员可见）
-     */
-    /**
-     * 分页查询某个应用的对话历史（游标查询）
+     * 保存对话历史。
      *
-     * @param appId          应用ID
-     * @param pageSize       页面大小
-     * @param lastCreateTime 最后一条记录的创建时间
-     * @param request        请求
-     * @return 对话历史分页
+     * @param chatHistory 对话历史
+     * @return {@code true} 保存成功，{@code false} 保存失败
      */
-    @GetMapping("/app/{appId}")
-    public BaseResponse<Page<ChatHistory>> listAppChatHistory(@PathVariable Long appId,
-                                                              @RequestParam(defaultValue = "10") int pageSize,
-                                                              @RequestParam(required = false) LocalDateTime lastCreateTime,
-                                                              HttpServletRequest request) {
-        User loginUser = userService.getLoginUser(request);
-        Page<ChatHistory> result = chatHistoryService.listAppChatHistoryByPage(appId, pageSize, lastCreateTime, loginUser);
-        return ResultUtils.success(result);
-    }
-
-
-    /**
-     * 管理员删除对话历史
-     */
-    @Operation(summary = "管理员删除对话历史", description = "管理员删除任意对话历史")
-    @ApiResponse(responseCode = "200", description = "删除成功", 
-                content = @Content(schema = @Schema(implementation = BaseResponse.class)))
-    @PostMapping("/admin/delete")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public BaseResponse<Boolean> deleteChatHistoryByAdmin(@RequestBody DeleteRequest deleteRequest) {
-        if (deleteRequest == null || deleteRequest.getId() <= 0) {
-            throw new BusinessException(ErrorCode.PARAMS_ERROR);
-        }
-        boolean result = chatHistoryService.removeById(deleteRequest.getId());
-        return ResultUtils.success(result);
+    @PostMapping("save")
+    public boolean save(@RequestBody ChatHistory chatHistory) {
+        return chatHistoryService.save(chatHistory);
     }
 
     /**
-     * 管理员分页查询所有对话历史
+     * 根据主键删除对话历史。
      *
-     * @param chatHistoryQueryRequest 查询请求
-     * @return 对话历史分页
+     * @param id 主键
+     * @return {@code true} 删除成功，{@code false} 删除失败
      */
-    @PostMapping("/admin/list/page/vo")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public BaseResponse<Page<ChatHistory>> listAllChatHistoryByPageForAdmin(@RequestBody ChatHistoryQueryRequest chatHistoryQueryRequest) {
-        ThrowUtils.throwIf(chatHistoryQueryRequest == null, ErrorCode.PARAMS_ERROR);
-        long pageNum = chatHistoryQueryRequest.getPageNum();
-        long pageSize = chatHistoryQueryRequest.getPageSize();
-        // 查询数据
-        QueryWrapper queryWrapper = chatHistoryService.getQueryWrapper(chatHistoryQueryRequest);
-        Page<ChatHistory> result = chatHistoryService.page(Page.of(pageNum, pageSize), queryWrapper);
-        return ResultUtils.success(result);
+    @DeleteMapping("remove/{id}")
+    public boolean remove(@PathVariable Long id) {
+        return chatHistoryService.removeById(id);
     }
 
     /**
-     * 管理员根据 id 查看对话历史详情
+     * 根据主键更新对话历史。
+     *
+     * @param chatHistory 对话历史
+     * @return {@code true} 更新成功，{@code false} 更新失败
      */
-    @Operation(summary = "管理员查看对话历史详情", description = "管理员根据对话历史ID查看详细信息")
-    @ApiResponse(responseCode = "200", description = "获取成功", 
-                content = @Content(schema = @Schema(implementation = ChatHistory.class)))
-    @GetMapping("/admin/get")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public BaseResponse<ChatHistory> getChatHistoryByIdByAdmin(long id) {
-        ThrowUtils.throwIf(id <= 0, ErrorCode.PARAMS_ERROR);
-        ChatHistory chatHistory = chatHistoryService.getById(id);
-        ThrowUtils.throwIf(chatHistory == null, ErrorCode.NOT_FOUND_ERROR);
-        return ResultUtils.success(chatHistory);
+    @PutMapping("update")
+    public boolean update(@RequestBody ChatHistory chatHistory) {
+        return chatHistoryService.updateById(chatHistory);
     }
 
     /**
-     * 保存用户消息
+     * 查询所有对话历史。
+     *
+     * @return 所有数据
      */
-    @Operation(summary = "保存用户消息", description = "保存用户发送的消息")
-    @ApiResponse(responseCode = "200", description = "保存成功", 
-                content = @Content(schema = @Schema(implementation = BaseResponse.class)))
-    @PostMapping("/save/user/message")
-    public BaseResponse<Long> saveUserMessage(@RequestParam Long appId, 
-                                             @RequestParam String message, 
-                                             HttpServletRequest request) {
-        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR);
-        ThrowUtils.throwIf(message == null || message.trim().isEmpty(), ErrorCode.PARAMS_ERROR);
-        
-        User loginUser = userService.getLoginUser(request);
-        long chatHistoryId = chatHistoryService.saveUserMessage(appId, message, loginUser.getId());
-        return ResultUtils.success(chatHistoryId);
+    @GetMapping("list")
+    public List<ChatHistory> list() {
+        return chatHistoryService.list();
     }
 
     /**
-     * 保存AI消息
+     * 根据主键获取对话历史。
+     *
+     * @param id 对话历史主键
+     * @return 对话历史详情
      */
-    @Operation(summary = "保存AI消息", description = "保存AI回复的消息")
-    @ApiResponse(responseCode = "200", description = "保存成功", 
-                content = @Content(schema = @Schema(implementation = BaseResponse.class)))
-    @PostMapping("/save/ai/message")
-    public BaseResponse<Long> saveAiMessage(@RequestParam Long appId, 
-                                           @RequestParam String message, 
-                                           HttpServletRequest request) {
-        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR);
-        ThrowUtils.throwIf(message == null || message.trim().isEmpty(), ErrorCode.PARAMS_ERROR);
-        
-        User loginUser = userService.getLoginUser(request);
-        long chatHistoryId = chatHistoryService.saveAiMessage(appId, message, loginUser.getId());
-        return ResultUtils.success(chatHistoryId);
+    @GetMapping("getInfo/{id}")
+    public ChatHistory getInfo(@PathVariable Long id) {
+        return chatHistoryService.getById(id);
     }
 
     /**
-     * 保存错误消息
+     * 分页查询对话历史。
+     *
+     * @param page 分页对象
+     * @return 分页对象
      */
-    @Operation(summary = "保存错误消息", description = "保存AI回复失败的错误信息")
-    @ApiResponse(responseCode = "200", description = "保存成功", 
-                content = @Content(schema = @Schema(implementation = BaseResponse.class)))
-    @PostMapping("/save/error/message")
-    public BaseResponse<Long> saveErrorMessage(@RequestParam Long appId, 
-                                              @RequestParam String message, 
-                                              HttpServletRequest request) {
-        ThrowUtils.throwIf(appId == null || appId <= 0, ErrorCode.PARAMS_ERROR);
-        ThrowUtils.throwIf(message == null || message.trim().isEmpty(), ErrorCode.PARAMS_ERROR);
-        
-        User loginUser = userService.getLoginUser(request);
-        long chatHistoryId = chatHistoryService.saveErrorMessage(appId, message, loginUser.getId());
-        return ResultUtils.success(chatHistoryId);
+    @GetMapping("page")
+    public Page<ChatHistory> page(Page<ChatHistory> page) {
+        return chatHistoryService.page(page);
     }
+
 }

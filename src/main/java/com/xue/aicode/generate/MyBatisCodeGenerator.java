@@ -15,7 +15,7 @@ public class MyBatisCodeGenerator {
 
     public static void main(String[] args) {
         // 获取数据源信息
-        Dict dict = YamlUtil.loadByPath("application.yml");
+        Dict dict = YamlUtil.loadByPath("application-local.yml");
         Map<String, Object> dataSourceConfig = dict.getByPath("spring.datasource");
         String url = String.valueOf(dataSourceConfig.get("url"));
         String username = String.valueOf(dataSourceConfig.get("username"));
@@ -70,7 +70,7 @@ public class MyBatisCodeGenerator {
         // 设置生成时间和字符串为空，避免多余的代码改动
         globalConfig.getJavadocConfig()
                 .setAuthor("xuehw")
-                .setSince("2025-08-13");
+                .setSince("2025-08-27");
         return globalConfig;
     }
 }

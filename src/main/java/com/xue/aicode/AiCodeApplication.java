@@ -5,6 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.mybatis.spring.annotation.MapperScan;
 
 /**
  * 主程序入口
@@ -18,8 +19,10 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 @EnableAspectJAutoProxy(exposeProxy = true)
 @SpringBootApplication(exclude = {RedisEmbeddingStoreAutoConfiguration.class})
 @EnableCaching
+@MapperScan("com.xue.aicode.mapper")
 public class AiCodeApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(AiCodeApplication.class, args);
-    }}
+    }
+}

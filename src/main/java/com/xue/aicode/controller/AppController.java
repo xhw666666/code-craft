@@ -17,7 +17,7 @@ import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.exception.ThrowUtils;
 import com.xue.aicode.model.dto.app.*;
-import com.xue.aicode.model.vo.AppVO;
+import com.xue.aicode.model.vo.app.AppVO;
 import com.xue.aicode.service.*;
 import com.xue.aicode.core.JsonMessageStreamHandler;
 import com.xue.aicode.utils.SpringContextUtil;
@@ -34,12 +34,10 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.MediaType;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import com.xue.aicode.entity.app.App;
 import reactor.core.publisher.Flux;
 
 import java.io.File;
-import java.nio.file.Files;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -60,6 +58,8 @@ public class AppController {
     private UserService userService;
     @Resource
     private ProjectDownloadService projectDownloadService;
+    @Resource
+    private AppChatHistoryService appChatHistoryService;
 
 
     /**

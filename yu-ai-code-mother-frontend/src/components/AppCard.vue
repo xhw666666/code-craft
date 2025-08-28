@@ -1,128 +1,65 @@
 <template>
   <div class="app-card" :class="{ 'app-card--featured': featured }">
     <div class="app-preview">
-      <img v-if="app.cover" :src="app.cover" :alt="app.appName" class="app-cover" />
+      <img v-if="app.cover" :src="app.cover" :alt="app.appName" />
       <div v-else class="app-placeholder">
-        <div class="placeholder-icon">
-          <span>🤖</span>
-        </div>
-        <p class="placeholder-text">AI应用</p>
+        <div class="placeholder-icon">🤖</div>
+        <div class="placeholder-text">AI应用</div>
       </div>
-      
-      <!-- 特色标签 -->
-      <div v-if="featured" class="featured-badge">
-        <StarFilled />
-        <span>精选</span>
-      </div>
-      
-      <!-- 应用状态指示器 -->
-      <div class="app-status">
-        <div class="status-dot" :class="{ 'status-active': app.deployKey }"></div>
-        <span class="status-text">{{ app.deployKey ? '已部署' : '开发中' }}</span>
-      </div>
-      
-      <!-- 操作按钮遮罩 -->
       <div class="app-overlay">
         <div class="overlay-content">
-          <a-space direction="vertical" size="middle">
-            <a-button 
-              type="primary" 
-              @click="handleViewChat"
-              class="action-btn view-chat-btn"
-              size="large"
-            >
-              <MessageOutlined />
+          <a-space size="middle">
+            <a-button type="primary" size="large" @click="handleViewChat" class="action-btn">
+              <template #icon>
+                <span class="btn-icon">💬</span>
+              </template>
               查看对话
             </a-button>
-            <a-button 
-              v-if="app.deployKey" 
-              type="default" 
-              @click="handleViewWork"
-              class="action-btn view-work-btn"
-              size="large"
-            >
-              <EyeOutlined />
+            <a-button v-if="app.deployKey" type="default" size="large" @click="handleViewWork" class="action-btn">
+              <template #icon>
+                <span class="btn-icon">🌐</span>
+              </template>
               查看作品
             </a-button>
           </a-space>
         </div>
       </div>
+      <!-- 应用标签 -->
+      <div class="app-tags" v-if="app.codeGenType">
+        <span class="app-tag">{{ app.codeGenType }}</span>
+      </div>
     </div>
     
     <div class="app-info">
-      <div class="app-header">
-        <div class="app-avatar">
-          <a-avatar 
-            :src="app.user?.userAvatar" 
-            :size="48"
-            class="user-avatar"
-          >
-            {{ app.user?.userName?.charAt(0) || 'U' }}
-          </a-avatar>
-          <div class="avatar-status" :class="{ 'online': app.user?.id }"></div>
-        </div>
-        
+      <div class="app-info-left">
+        <a-avatar :src="app.user?.userAvatar" :size="48" class="user-avatar">
+          {{ app.user?.userName?.charAt(0) || 'U' }}
+        </a-avatar>
+      </div>
+      <div class="app-info-right">
+        <h3 class="app-title">{{ app.appName || '未命名应用' }}</h3>
+        <p class="app-author">
+          {{ app.user?.userName || (featured ? '官方' : '未知用户') }}
+        </p>
         <div class="app-meta">
-          <h3 class="app-title" :title="app.appName || '未命名应用'">
-            {{ app.appName || '未命名应用' }}
-          </h3>
-          <p class="app-author">
-            <UserOutlined />
-            {{ app.user?.userName || (featured ? '官方' : '未知用户') }}
-          </p>
-          <div class="app-tags">
-            <a-tag v-if="featured" color="gold" class="featured-tag">精选</a-tag>
-            <a-tag v-if="app.deployKey" color="green" class="deployed-tag">已部署</a-tag>
-            <a-tag v-else color="blue" class="developing-tag">开发中</a-tag>
-          </div>
+          <span class="meta-item">
+            <span class="meta-icon">📅</span>
+            {{ formatTime(app.createTime) }}
+          </span>
         </div>
       </div>
-      
-      <div class="app-footer">
-        <div class="app-stats">
-          <div class="stat-item">
-            <ClockCircleOutlined />
-            <span>{{ formatTime(app.createTime) }}</span>
-          </div>
-          <div class="stat-item" v-if="app.updateTime">
-            <SyncOutlined />
-            <span>{{ formatTime(app.updateTime) }}</span>
-          </div>
-        </div>
-        
-        <div class="app-actions">
-          <a-button 
-            type="text" 
-            size="small"
-            @click="handleViewChat"
-            class="quick-action-btn"
-          >
-            <MessageOutlined />
-          </a-button>
-          <a-button 
-            v-if="app.deployKey"
-            type="text" 
-            size="small"
-            @click="handleViewWork"
-            class="quick-action-btn"
-          >
-            <EyeOutlined />
-          </a-button>
-        </div>
-      </div>
+    </div>
+    
+    <!-- 特色标识 -->
+    <div v-if="featured" class="featured-badge">
+      <span class="badge-text">精选</span>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { 
-  StarFilled, 
-  MessageOutlined, 
-  EyeOutlined, 
-  UserOutlined,
-  ClockCircleOutlined,
-  SyncOutlined
-} from '@ant-design/icons-vue'
+import { formatDistanceToNow } from 'date-fns'
+import { zhCN } from 'date-fns/locale'
 
 interface Props {
   app: API.AppVO
@@ -148,85 +85,72 @@ const handleViewWork = () => {
   emit('view-work', props.app)
 }
 
-// 格式化时间
-const formatTime = (time: string | number | undefined) => {
-  if (!time) return '未知'
-  const date = new Date(time)
-  const now = new Date()
-  const diff = now.getTime() - date.getTime()
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24))
-  
-  if (days === 0) return '今天'
-  if (days === 1) return '昨天'
-  if (days < 7) return `${days}天前`
-  if (days < 30) return `${Math.floor(days / 7)}周前`
-  if (days < 365) return `${Math.floor(days / 30)}个月前`
-  return `${Math.floor(days / 365)}年前`
+const formatTime = (time: string | number | Date | undefined) => {
+  if (!time) return '刚刚'
+  try {
+    const date = new Date(time)
+    return formatDistanceToNow(date, { addSuffix: true, locale: zhCN })
+  } catch {
+    return '刚刚'
+  }
 }
 </script>
 
 <style scoped>
 .app-card {
-  background: var(--bg-elevated);
-  backdrop-filter: blur(20px);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
   overflow: hidden;
-  transition: all var(--transition-normal);
-  position: relative;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-
-.app-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, transparent, rgba(0, 212, 255, 0.05), transparent);
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-  pointer-events: none;
-}
-
-.app-card:hover::before {
-  opacity: 1;
+  position: relative;
+  transform-style: preserve-3d;
 }
 
 .app-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--neon-blue);
-  box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+  transform: translateY(-12px) rotateX(5deg);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
 .app-card--featured {
-  border-color: var(--neon-pink);
-  box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+  border: 2px solid rgba(79, 70, 229, 0.3);
+  box-shadow: 
+    0 4px 20px rgba(79, 70, 229, 0.15),
+    0 1px 3px rgba(79, 70, 229, 0.1);
 }
 
 .app-card--featured:hover {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 50px rgba(0, 212, 255, 0.6);
+  border-color: rgba(79, 70, 229, 0.5);
+  box-shadow: 
+    0 20px 60px rgba(79, 70, 229, 0.2),
+    0 8px 25px rgba(79, 70, 229, 0.15);
 }
 
-/* 应用预览区域 */
 .app-preview {
-  position: relative;
   height: 200px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  background: var(--bg-tertiary);
+  position: relative;
 }
 
-.app-cover {
+.app-preview img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-normal);
+  transition: transform 0.4s ease;
 }
 
-.app-card:hover .app-cover {
+.app-card:hover .app-preview img {
   transform: scale(1.05);
 }
 
@@ -234,91 +158,38 @@ const formatTime = (time: string | number | undefined) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 100%;
-  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
-  color: var(--text-secondary);
+  gap: 12px;
+  color: #94a3b8;
 }
 
 .placeholder-icon {
   font-size: 48px;
-  margin-bottom: 8px;
-  animation: bounce 2s infinite;
+  opacity: 0.7;
 }
 
 .placeholder-text {
   font-size: 14px;
-  margin: 0;
   font-weight: 500;
+  opacity: 0.8;
 }
 
-/* 特色标签 */
-.featured-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
-  color: var(--bg-dark);
-  padding: 4px 8px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
-  animation: neonPulse 2s ease-in-out infinite;
-}
-
-/* 应用状态指示器 */
-.app-status {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(10, 10, 10, 0.8);
-  backdrop-filter: blur(10px);
-  padding: 4px 8px;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-tertiary);
-  transition: all var(--transition-fast);
-}
-
-.status-dot.status-active {
-  background: var(--neon-green);
-  box-shadow: 0 0 10px var(--neon-green);
-  animation: neonPulse 2s ease-in-out infinite;
-}
-
-.status-text {
-  font-size: 12px;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-/* 操作按钮遮罩 */
 .app-overlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(10, 10, 10, 0.9);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(
+    135deg,
+    rgba(79, 70, 229, 0.9) 0%,
+    rgba(124, 58, 237, 0.9) 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: opacity var(--transition-normal);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
 }
 
 .app-card:hover .app-overlay {
@@ -327,82 +198,69 @@ const formatTime = (time: string | number | undefined) => {
 
 .overlay-content {
   text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.4s ease;
+}
+
+.app-card:hover .overlay-content {
+  transform: translateY(0);
 }
 
 .action-btn {
-  border-radius: 20px;
-  height: 40px;
-  padding: 0 20px;
-  font-weight: 500;
-  transition: all var(--transition-normal);
+  border-radius: 12px;
+  font-weight: 600;
   border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
 }
 
-.view-chat-btn {
-  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
-  color: var(--bg-dark);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
-}
-
-.view-chat-btn:hover {
-  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 100%);
+.action-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
-.view-work-btn {
-  background: transparent;
-  border: 1px solid var(--neon-green);
-  color: var(--neon-green);
+.btn-icon {
+  font-size: 16px;
+  margin-right: 4px;
 }
 
-.view-work-btn:hover {
-  background: var(--neon-green);
-  color: var(--bg-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+.app-tags {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-/* 应用信息区域 */
+.app-tag {
+  background: rgba(255, 255, 255, 0.9);
+  color: #475569;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
 .app-info {
   padding: 20px;
-  background: var(--bg-elevated);
-}
-
-.app-header {
   display: flex;
+  align-items: flex-start;
   gap: 16px;
-  margin-bottom: 16px;
 }
 
-.app-avatar {
-  position: relative;
+.app-info-left {
   flex-shrink: 0;
 }
 
 .user-avatar {
-  border: 2px solid var(--neon-blue);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.avatar-status {
-  position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--text-tertiary);
-  border: 2px solid var(--bg-elevated);
-}
-
-.avatar-status.online {
-  background: var(--neon-green);
-  box-shadow: 0 0 10px var(--neon-green);
-  animation: neonPulse 2s ease-in-out infinite;
-}
-
-.app-meta {
+.app-info-right {
   flex: 1;
   min-width: 0;
 }
@@ -410,129 +268,86 @@ const formatTime = (time: string | number | undefined) => {
 .app-title {
   font-size: 18px;
   font-weight: 700;
-  margin: 0 0 8px;
-  color: #ffffff !important;
-  line-height: 1.3;
+  margin: 0 0 6px;
+  color: #1e293b;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8) !important;
+  line-height: 1.3;
 }
 
 .app-author {
   font-size: 14px;
-  color: #f0f0f0 !important;
-  margin: 0 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  text-shadow: 0 0 6px rgba(0, 0, 0, 0.7) !important;
-  font-weight: 500 !important;
+  color: #64748b;
+  margin: 0 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
 }
 
-.app-tags {
+.app-meta {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.featured-tag {
-  background: linear-gradient(135deg, var(--neon-pink) 0%, var(--neon-purple) 100%);
-  border: none;
-  color: #000000 !important;
-  font-weight: 600 !important;
-  box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
-  text-shadow: none !important;
-}
-
-.deployed-tag {
-  background: linear-gradient(135deg, var(--neon-green) 0%, var(--accent-color) 100%);
-  border: none;
-  color: #000000 !important;
-  font-weight: 600 !important;
-  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
-  text-shadow: none !important;
-}
-
-.developing-tag {
-  background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-cyan) 100%);
-  border: none;
-  color: #000000 !important;
-  font-weight: 600 !important;
-  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
-  text-shadow: none !important;
-}
-
-/* 应用底部 */
-.app-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-color);
-}
-
-.app-stats {
-  display: flex;
-  gap: 16px;
-}
-
-.stat-item {
+.meta-item {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-size: 12px;
-  color: #f0f0f0 !important;
-  text-shadow: 0 0 6px rgba(0, 0, 0, 0.7) !important;
-  font-weight: 500 !important;
+  color: #94a3b8;
+  font-weight: 500;
 }
 
-.stat-item .anticon {
-  color: var(--neon-blue);
-  filter: drop-shadow(0 0 4px var(--neon-blue));
+.meta-icon {
+  font-size: 12px;
 }
 
-.quick-action-btn {
-  color: var(--neon-blue) !important;
-  border: none;
-  background: transparent;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: all var(--transition-fast);
-  text-shadow: 0 0 6px rgba(0, 212, 255, 0.5) !important;
-  font-weight: 500 !important;
+.featured-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+  animation: badgePulse 2s ease-in-out infinite;
 }
 
-.quick-action-btn:hover {
-  color: var(--neon-cyan) !important;
-  background: rgba(0, 212, 255, 0.1);
-  transform: translateY(-1px);
-  text-shadow: 0 0 10px var(--neon-cyan) !important;
-}
-
-/* 霓虹脉冲动画 */
-@keyframes neonPulse {
+@keyframes badgePulse {
   0%, 100% {
-    opacity: 1;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.7;
+    transform: scale(1.05);
   }
 }
 
-/* 弹跳动画 */
-@keyframes bounce {
-  0%, 20%, 53%, 80%, 100% {
-    transform: translateY(0);
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app-card {
+    border-radius: 16px;
   }
-  40%, 43% {
-    transform: translateY(-10px);
+  
+  .app-preview {
+    height: 160px;
   }
-  70% {
-    transform: translateY(-5px);
+  
+  .app-info {
+    padding: 16px;
   }
-  90% {
-    transform: translateY(-2px);
+  
+  .app-title {
+    font-size: 16px;
+  }
+  
+  .app-meta {
+    gap: 8px;
   }
 }
 </style>

@@ -57,42 +57,42 @@ ChatHistory 模块提供了完整的对话历史管理功能，包括对话历�
 
 #### 1. 添加对话历史
 ```
-POST /chatHistory/add
+POST /appChatHistory/add
 ```
 
 #### 2. 获取对话历史
 ```
-GET /chatHistory/get?id={id}
+GET /appChatHistory/get?id={id}
 ```
 
 #### 3. 获取对话历史VO
 ```
-GET /chatHistory/get/vo?id={id}
+GET /appChatHistory/get/vo?id={id}
 ```
 
 #### 4. 删除对话历史
 ```
-POST /chatHistory/delete
+POST /appChatHistory/delete
 ```
 
 #### 5. 分页获取应用的对话历史
 ```
-POST /chatHistory/app/{appId}/list/page/vo
+POST /appChatHistory/app/{appId}/list/page/vo
 ```
 
 #### 6. 保存用户消息
 ```
-POST /chatHistory/save/user/message?appId={appId}&message={message}
+POST /appChatHistory/save/user/message?appId={appId}&message={message}
 ```
 
 #### 7. 保存AI消息
 ```
-POST /chatHistory/save/ai/message?appId={appId}&message={message}
+POST /appChatHistory/save/ai/message?appId={appId}&message={message}
 ```
 
 #### 8. 保存错误消息
 ```
-POST /chatHistory/save/error/message?appId={appId}&message={message}
+POST /appChatHistory/save/error/message?appId={appId}&message={message}
 ```
 
 ### 管理员接口
@@ -149,10 +149,10 @@ const loadChatHistory = async (appId) => {
   
   const result = await response.json();
   if (result.code === 0) {
-    const chatHistory = result.data.records;
-    if (chatHistory.length > 0) {
+    const appChatHistory = result.data.records;
+    if (appChatHistory.length > 0) {
       // 有历史记录，直接展示
-      displayChatHistory(chatHistory);
+      displayChatHistory(appChatHistory);
     } else {
       // 没有历史记录，发送初始化提示词
       sendInitialPrompt(appId);

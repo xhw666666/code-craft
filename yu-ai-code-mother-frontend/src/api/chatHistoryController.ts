@@ -29,6 +29,7 @@ export async function listAppChatHistory(
     params: {
       // pageSize has a default value: 10
       pageSize: '10',
+      type: 0, // 网站生成历史
       ...queryParams,
     },
     ...(options || {}),

@@ -8,7 +8,7 @@ import com.xue.aicode.entity.user.User;
 import com.xue.aicode.model.dto.app.AppAddRequest;
 import com.xue.aicode.model.dto.app.AppQueryRequest;
 import com.xue.aicode.model.dto.app.AppUpdateRequest;
-import com.xue.aicode.model.vo.AppVO;
+import com.xue.aicode.model.vo.app.AppVO;
 import jakarta.servlet.http.HttpServletRequest;
 import reactor.core.publisher.Flux;
 

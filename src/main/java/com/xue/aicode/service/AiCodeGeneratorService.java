@@ -6,6 +6,7 @@ import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.TokenStream;
 import dev.langchain4j.service.UserMessage;
+import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Flux;
 
 public interface AiCodeGeneratorService {
@@ -53,4 +54,6 @@ public interface AiCodeGeneratorService {
      */
     @SystemMessage(fromResource = "prompt/codegen-vue-project-system-prompt.txt")
     TokenStream generateVueProjectCodeStream(@MemoryId long appId, @UserMessage String userMessage);
+
+    Flux<String> chatWithUser(@MemoryId long appId,@UserMessage String userMessage);
 }

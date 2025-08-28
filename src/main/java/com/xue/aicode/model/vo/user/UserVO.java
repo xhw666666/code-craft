@@ -1,4 +1,4 @@
-package com.xue.aicode.model.vo;
+package com.xue.aicode.model.vo.user;
 
 import lombok.Data;
 

@@ -4,15 +4,12 @@ import cn.hutool.core.io.FileUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
-import com.xue.aicode.constant.AppConstant;
-import com.xue.aicode.core.projectBuilder.VueProjectBuilder;
 import com.xue.aicode.entity.aiResponse.*;
 import com.xue.aicode.entity.user.User;
 import com.xue.aicode.exception.BusinessException;
 import com.xue.aicode.exception.ErrorCode;
 import com.xue.aicode.exception.ThrowUtils;
-import com.xue.aicode.service.ChatHistoryService;
-import jakarta.annotation.Resource;
+import com.xue.aicode.service.AppChatHistoryService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.View;
@@ -46,13 +43,13 @@ public class JsonMessageStreamHandler {
      * 解析 JSON 消息并重组为完整的响应格式
      *
      * @param originFlux         原始流
-     * @param chatHistoryService 聊天历史服务
+     * @param appChatHistoryService 聊天历史服务
      * @param appId              应用ID
      * @param loginUser          登录用户
      * @return 处理后的流
      */
     public Flux<String> handle(Flux<String> originFlux,
-                               ChatHistoryService chatHistoryService,
+                               AppChatHistoryService appChatHistoryService,
                                long appId, User loginUser) {
         //创建一个用于保存对话历史的字符串构建器
         StringBuilder chatHistoryStringBuilder = new StringBuilder();
@@ -70,11 +67,11 @@ public class JsonMessageStreamHandler {
                 })
                 .doOnComplete(() -> {
                     //将收集到的消息存储到数据库中
-                    chatHistoryService.saveAiMessage(appId, chatHistoryStringBuilder.toString(), loginUser.getId());
+                    appChatHistoryService.saveAiMessage(appId, chatHistoryStringBuilder.toString(), loginUser.getId());
                 })
                 .doOnError(error ->{
                     String errMessage = "AI回复失败" + error.getMessage();
-                    chatHistoryService.saveErrorMessage(appId, errMessage, loginUser.getId());
+                    appChatHistoryService.saveErrorMessage(appId, errMessage, loginUser.getId());
                 });
     }
 
