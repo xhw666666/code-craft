@@ -91,13 +91,7 @@ CREATE DATABASE codecraft_ai CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 3. **配置应用**
-```bash
-# 复制配置文件
-cp src/main/resources/application-local.yml.example src/main/resources/application-local.yml
-
-# 编辑配置文件
-vim src/main/resources/application-local.yml
-```
+编辑 `src/main/resources/application.yml`，设置数据库、Redis、端口等（示例见下方“配置说明”）。
 
 4. **启动应用**
 ```bash
@@ -112,20 +106,27 @@ mvn spring-boot:run
 
 1. **进入前端目录**
 ```bash
-cd yu-ai-code-mother-frontend
+cd code-craft-frontend
 ```
 
-2. **安装依赖**
+2. **配置环境变量**
+在项目根目录创建 `.env.local`（或 `.env.development`），示例：
+```bash
+VITE_DEPLOY_DOMAIN=http://localhost
+VITE_API_BASE_URL=http://localhost:8123/api
+```
+
+3. **安装依赖**
 ```bash
 npm install
 ```
 
-3. **启动开发服务器**
+4. **启动开发服务器**
 ```bash
 npm run dev
 ```
 
-4. **构建生产版本**
+5. **构建生产版本**
 ```bash
 npm run build
 ```
@@ -136,13 +137,13 @@ npm run build
 
 启动应用后，访问以下地址查看 API 文档：
 
-- **Knife4j 文档**: http://localhost:8123/api/doc.html
-- **OpenAPI JSON**: http://localhost:8123/api/v3/api-docs
-- **OpenAPI YAML**: http://localhost:8123/api/v3/api-docs.yaml
+- **Knife4j 文档**: http://localhost:8123/doc.html
+- **OpenAPI JSON**: http://localhost:8123/v3/api-docs
+- **OpenAPI YAML**: http://localhost:8123/v3/api-docs.yaml
 
 ### 架构文档
 
-- **详细架构文档**: [docs/architecture.md](docs/architecture.md) - 包含完整的系统架构设计、技术选型、部署方案等详细信息
+- **详细架构文档**: 暂未提供（将包含完整的系统架构设计、技术选型、部署方案等）
 
 ### 主要接口
 
@@ -192,7 +193,7 @@ spring:
 server:
   port: 8123
   servlet:
-    context-path: /api
+    context-path: /
 
 # AI 服务配置
 ai:
@@ -206,9 +207,9 @@ ai:
 ### 前端配置
 
 ```typescript
-// src/config/api.ts
-export const API_BASE_URL = 'http://localhost:8123/api'
-export const WS_BASE_URL = 'ws://localhost:8123/api'
+// src/config/env.ts
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8123/api'
+export const DEPLOY_DOMAIN = import.meta.env.VITE_DEPLOY_DOMAIN || 'http://localhost'
 ```
 
 ## 🏗️ 系统架构
@@ -539,17 +540,19 @@ codecraft-ai/
 │   │       ├── application.yml   # 主配置文件
 │   │       └── banner.txt        # 启动横幅
 │   └── test/                     # 测试代码
-├── yu-ai-code-mother-frontend/   # 前端项目
+├── code-craft-frontend/          # 前端项目
 │   ├── src/
 │   │   ├── components/           # Vue 组件
-│   │   ├── views/                # 页面视图
+│   │   ├── pages/                # 页面视图
 │   │   ├── api/                  # API 接口
-│   │   ├── store/                # 状态管理
+│   │   ├── stores/               # 状态管理
+│   │   ├── router/               # 路由
+│   │   ├── layouts/              # 布局
+│   │   ├── assets/               # 静态资源
+│   │   ├── config/               # 配置
 │   │   └── utils/                # 工具函数
 │   ├── package.json
 │   └── vite.config.ts
-├── docs/                         # 文档目录
-│   └── architecture.md           # 详细架构文档
 ├── pom.xml                       # Maven 配置
 ├── package.json                  # Node.js 配置
 └── README.md                     # 项目文档
